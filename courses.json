@@ -25,5 +25,14 @@
     "chapters": 7,
     "path": "courses/gcp-professional-architect/index.html",
     "icon": "assets/icons/gcp-arch-mark.png"
+  },
+  {
+    "slug": "bb-agentic-ide",
+    "title": "bb: the Agentic IDE",
+    "description": "Run every coding agent in one workspace with bb, the free, open source, local-first agentic IDE. Covers installation, connecting providers including fully free/local models, using Claude as a primary agent, running agents side by side, opening files in an external editor, browser automation, and connecting tools like Google Docs via MCP.",
+    "tags": ["bb", "agentic ide", "claude code", "opencode", "mcp", "free ai", "vs code", "browser automation"],
+    "chapters": 6,
+    "path": "courses/bb-agentic-ide/index.html",
+    "icon": "assets/icons/bb-mark.png"
   }
 ]

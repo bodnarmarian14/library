@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>bb: the Agentic IDE</title>
+<meta name="claude:search" content="A beginner-friendly interactive course on bb (getbb.app), the free, open source, local-first agentic IDE that orchestrates multiple coding agent CLIs (Claude Code, Codex, OpenCode and more) in one workspace. Covers installation, connecting providers including fully free/local models, using Claude as a primary agent, running agents side by side, opening files in an external editor like VS Code, browser automation, and connecting other tools such as Google Docs via MCP servers.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0a);--ink:light-dark(#0a0a0a,#f2f2f2);--field:light-dark(#fbe3d6,#2a1710);--on:light-dark(#0a0a0a,#f3a983);--soft:light-dark(#f2f2f2,#191919);--mute:light-dark(#555,#adadad);--line:light-dark(#d4d4d4,#363636);--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--head:'Space Grotesk',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0;text-wrap:balance}
+p,ul,ol{margin:0 0 1em;max-width:88ch}li{margin-bottom:.4em}a{color:inherit;text-underline-offset:3px}
+button{font:600 15px/1.2 Inter,system-ui,sans-serif;color:inherit;background:none;border:1.5px solid var(--ink);border-radius:8px;padding:0 16px;min-height:44px;cursor:pointer}
+button[aria-pressed=true],button.main{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+code{font-family:var(--mono);font-size:.88em;background:var(--soft);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}
+pre{font:14px/1.55 var(--mono);background:var(--soft);padding:16px;border-radius:8px;margin:0 0 1em;overflow-x:auto}
+pre.ask{white-space:pre-wrap;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#top{min-height:65px;display:flex;gap:16px;align-items:center;padding:10px max(4vw,16px);border-bottom:1.5px solid var(--ink);position:sticky;top:0;background:var(--bg);z-index:5}
+#top a{font:700 18px var(--head);text-decoration:none;white-space:nowrap}
+#toLibrary{font:600 14px Inter,system-ui,sans-serif!important;color:var(--mute);padding-right:16px;margin-right:2px;border-right:1px solid var(--line)}
+#toLibrary:hover{color:var(--ink)}
+#prog{flex:1;display:flex;gap:10px;align-items:center;justify-content:flex-end;font-size:14px;color:var(--mute);white-space:nowrap}
+#prog i{display:block;width:min(160px,22vw);height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+#prog b{display:block;height:100%;width:0;background:var(--ink);transition:width .4s}
+#home .hero{background:var(--field);color:var(--on);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:4vw;align-items:center;padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.hero h1{font-size:clamp(34px,5vw,52px);margin-bottom:18px}.hero p{font-size:18px;max-width:44ch}
+.loop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.loop svg{width:100%;height:auto;display:block}.loop .log{margin:0;padding:0;list-style:none;font:14px/1.45 var(--mono);height:300px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.loop .log li{margin:0;padding:7px 0;border-top:1px solid currentColor;animation:in .35s}.loop .log b{display:block;font-family:Inter,sans-serif}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.loop circle,.loop text{transition:fill .3s}.loop .orb{transform-origin:200px 200px;transition:transform .8s cubic-bezier(.6,0,.3,1)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:14px}.ctl button{border-color:currentColor}.ctl button.main{background:var(--on);color:var(--field);border-color:var(--on)}
+@media(max-width:820px){#home .hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.loop{grid-template-columns:minmax(0,1fr)}.loop svg{max-width:300px;margin:auto}.loop .log{height:180px}}
+</style>
+<header id="top"><a id="toLibrary" href="../../index.html" title="Back to Library">← Library</a><a href="#">bb: Agentic IDE</a><span id="prog"><span id="ptxt"></span><i><b></b></i></span><button id="menu" aria-expanded="false">Lessons</button></header>
+<button id="reopen" hidden aria-label="Open contents menu">☰ Contents</button>
+
+<main id="home">
+<section class="hero"><div><h1>Run every coding agent in one workspace with bb</h1>
+<p>Setup, free models, using Claude as your main agent, opening files in your own editor, browser automation, and connecting tools like Google Docs — all in bb, the free, open source, local-first agentic IDE.</p>
+<div class="row"><button class="main" id="start">Start lesson one</button></div></div>
+<div class="play" data-loop="build"></div></section>
+<style>
+.map{padding:clamp(32px,5vw,64px) max(4vw,16px);max-width:1320px;margin:auto}.map h2{font-size:32px;margin-bottom:8px}
+.map section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 32px;border-top:2px solid var(--ink);padding:20px 0}
+.map h3{font-size:22px}.map section p{color:var(--mute);margin:6px 0 0;font-size:15.5px}
+.map ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:0 24px;max-width:none}
+.map li{margin:0}.map li a{display:flex;min-height:44px;align-items:center;text-decoration:none;gap:10px}.map li a:hover{text-decoration:underline}
+.tick{flex:none;width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%}.ok .tick{background:currentColor;box-shadow:inset 0 0 0 3px var(--bg)}
+@media(max-width:640px){.map section{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="map"><h2>What you will learn</h2><p>Go in order if you are new to bb. Jump to any lesson if you are not. Progress is saved in this browser.</p><div id="map"></div></div>
+</main>
+
+<style>
+#course{display:grid;grid-template-columns:280px minmax(0,1fr)}
+#course.side-closed{grid-template-columns:0 minmax(0,1fr)!important}
+#side{grid-column:1;border-right:1px solid var(--line);padding:16px 12px 60px max(2vw,16px);position:sticky;top:65px;height:calc(100vh - 65px);overflow-y:auto;font-size:15px}
+#lessons{grid-column:2}
+#side.closed{display:none}
+#side .side-head{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+#side .side-head strong{font:700 13px var(--head);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+#side .side-head .row{gap:6px}
+#side .side-head button{height:28px;width:28px;padding:0;font-size:14px;line-height:1;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:7px;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s,border-color .15s}
+#side .side-head button:hover{background:var(--soft);color:var(--ink);border-color:var(--mute)}
+#side details{margin:0}
+#side summary{list-style:none;cursor:pointer;font-weight:700;font-size:15px;min-height:36px;display:flex;align-items:center;gap:8px;padding:5px 4px;border-radius:6px}
+#side summary::-webkit-details-marker{display:none}
+#side summary::before{content:"▸";font-size:12px;flex:none;transition:transform .15s}
+#side details[open]>summary::before{transform:rotate(90deg)}
+#side summary:hover{background:var(--soft)}
+#side h3{font-size:15px;margin:18px 0 4px}#side a{display:flex;gap:10px;align-items:center;min-height:38px;padding:5px 8px 5px 26px;text-decoration:none;border-radius:6px;line-height:1.3}#side .tick{width:14px;height:14px}
+#side a:hover{background:var(--soft)}#side a[aria-current]{background:var(--field);color:var(--on);font-weight:600}
+#reopen{position:fixed;top:78px;left:0;z-index:4;border-radius:0 8px 8px 0;border-left:0;background:var(--bg)}
+article{padding:clamp(24px,4vw,52px) max(4vw,16px) 72px;max-width:1240px;margin-inline:auto}
+article>h2{font-size:clamp(32px,4.4vw,46px);margin-bottom:16px}article>h2:focus-visible{outline:0}article{scroll-margin-top:200px}article .lead{font-size:19px;line-height:1.5}article h3{font-size:23px;margin:34px 0 12px}
+.crumb{color:var(--mute);font-size:15px;margin-bottom:10px}
+.stage{background:var(--field);color:var(--on);border-radius:12px;padding:clamp(16px,3vw,28px);margin:26px 0}.stage h3{margin:0 0 14px;font-size:20px}.stage p{margin:12px 0 0}.stage .note{font-size:14px}.stage button{border-color:currentColor}.stage button[aria-pressed=true]{background:var(--on);color:var(--field)}
+.stage code{background:none;padding:0}
+.flow{position:relative;display:flex;gap:clamp(10px,3vw,36px)}.flow>div{flex:1;border:1.5px solid currentColor;border-radius:8px;padding:14px 8px;text-align:center;font-weight:600;font-size:15px;line-height:1.25;display:flex;align-items:center;justify-content:center;min-height:76px;transition:background .3s,color .3s}
+.flow>div.on{background:var(--on);color:var(--field)}.flow>i{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--on);border:3px solid var(--field);left:0;top:0;transition:transform .7s cubic-bezier(.6,0,.3,1)}
+.cap{min-height:3.3em;font-size:16.5px}@media(max-width:560px){.cap{min-height:5em}}
+.term{background:#0a0a0a;color:#eee;font:14px/1.6 var(--mono);border-radius:8px;padding:16px;height:300px;overflow:auto}.term div{animation:in .3s;white-space:pre-wrap;overflow-wrap:anywhere}.term .u{color:#f3a983;font-weight:600}.term .t{color:#a5a5a5}
+.bar{display:grid;grid-template-columns:minmax(84px,130px) minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:15px}.bar i{display:block;height:20px;border-radius:4px;background:var(--on);transition:width .6s;min-width:3px}.bar span:last-child{font-variant-numeric:tabular-nums}
+.ex{border:2px solid var(--ink);border-radius:12px;padding:clamp(16px,3vw,28px);margin:36px 0 24px}.ex h3{margin:0 0 6px}.ex .where{font-size:15px;color:var(--mute)}details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}summary::before{content:"+";font:700 22px var(--head);margin-right:10px}details[open] summary::before{content:"–"}
+.quiz{background:var(--soft);border-radius:12px;padding:clamp(16px,3vw,28px)}.quiz h3{margin:0 0 6px}.quiz button{display:block;width:100%;text-align:left;padding:10px 14px;margin-top:8px;font-weight:500;line-height:1.4;background:var(--bg);border-color:var(--line)}.quiz .yes{background:var(--field);color:var(--on);border-color:currentColor}.quiz .no{text-decoration:line-through;color:var(--mute)}.quiz .why{margin:14px 0 0}
+.next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px 28px}.two h4{margin:0 0 6px;font:700 18px var(--head)}
+.tbl{overflow-x:auto;margin-bottom:1em}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.stage th,.stage td{border-color:currentColor}
+.copy{margin:-4px 0 0}
+.note-box{background:var(--soft);border-radius:10px;padding:14px 18px;font-size:15px;margin:0 0 1em}
+input[type=range]{width:100%;height:44px;accent-color:var(--on)}
+#menu{display:none}
+@media(max-width:899px){#course{grid-template-columns:minmax(0,1fr)}#menu{display:block}#reopen{display:none}#side{display:none;grid-column:1}#lessons{grid-column:1}#side.open{display:block;position:fixed;inset:65px 0 0;height:auto;background:var(--bg);z-index:4;border:0;padding-right:16px}#side a{min-height:44px}#prog i{display:none}}
+@media(max-width:560px){.flow{flex-direction:column;gap:14px}.flow>div{min-height:50px;padding:10px}.bar{grid-template-columns:78px minmax(0,1fr) auto}table{font-size:14px}}
+</style>
+<div id="course"><nav id="side" aria-label="Lessons"></nav><div id="lessons">
+
+<article id="bb-what" data-ch="0" data-t="What bb actually is">
+<h2>What bb actually is</h2>
+<p class="lead">bb (getbb.app) describes itself as "the agent IDE that builds itself" — a free, open source, local-first workspace for running coding agents.</p>
+<div class="note-box">bb is new and moves fast. The shape of things here (which providers are listed, exact menu wording) is accurate as of writing, but always check <a href="https://github.com/get-bb/bb">bb's own GitHub repo</a> for the current state if something doesn't match what you see.</div>
+<h3>The core idea</h3>
+<p>bb doesn't replace Claude Code, Codex, or any other coding agent — it <i>orchestrates</i> them. Each agent is still its own full CLI tool, with its own login and its own model. bb gives them a shared workspace: projects, threads (conversations), and a plugin system, all running locally on your machine.</p>
+<h3>Why run it instead of just the CLIs directly</h3>
+<ul>
+<li>One place to see every thread, across every agent, instead of juggling terminal tabs.</li>
+<li>Run more than one agent on related work at the same time, and compare them.</li>
+<li>A plugin marketplace for extra tools, without each agent needing to support them individually.</li>
+</ul>
+<div class="quiz" data-a="1">
+<h3>Does bb replace Claude Code with its own model?</h3>
+<button>Yes — bb has its own built-in model</button>
+<button>No — bb runs the Claude Code CLI you already have, as one of several agents</button>
+<p class="why" hidden>bb is an orchestration layer. It picks up the Claude Code CLI (or Codex, OpenCode, and others) that you already have installed and authenticated — it doesn't ship its own model.</p>
+</div>
+</article>
+
+<article id="bb-install" data-ch="0" data-t="Installing bb">
+<h2>Installing bb</h2>
+<p class="lead">Installation is the same first step regardless of your OS, with a couple of platform-specific notes.</p>
+<div class="play" data-term="bbinstall"></div>
+<h3>The universal way</h3>
+<pre class="cmd">npx bb-app@latest</pre>
+<p>This works on macOS, Linux, and Windows (inside WSL2). It starts a local server and opens bb's own web app at <code>http://localhost:38886</code> — everything runs on your machine, nothing is uploaded anywhere.</p>
+<h3>Platform notes</h3>
+<div class="tbl"><table><tr><th>Platform</th><th>Note</th></tr>
+<tr><td>macOS (Apple Silicon)</td><td>A native desktop app is also available directly from GitHub releases</td></tr>
+<tr><td>macOS (Intel), Linux</td><td>Use the <code>npx</code> command above</td></tr>
+<tr><td>Windows</td><td>Install WSL2 first, then run the same <code>npx</code> command from your WSL2 (Linux) shell</td></tr>
+</table></div>
+<p>Requirements: Node.js 22.19, 24, or 26; Git; and at least one supported agent CLI already installed.</p>
+<div class="quiz" data-a="0">
+<h3>Where does bb's data and processing happen?</h3>
+<button>Locally, on your own machine</button>
+<button>On bb's own cloud servers</button>
+<p class="why" hidden>bb describes itself as local-first — the server, the agents, and your projects all run on your machine, reachable at a localhost address.</p>
+</div>
+</article>
+
+<article id="bb-first-run" data-ch="0" data-t="First run: your first agent and project">
+<h2>First run: your first agent and project</h2>
+<p class="lead">The first time you open bb, a setup guide walks you through four things.</p>
+<ol>
+<li><b>Connect an agent</b> — bb checks for a CLI you already have authenticated (Claude Code is the easiest first choice if you already use Claude Code).</li>
+<li><b>Add a project</b> — point bb at a local folder, the same way you'd open a project in any editor.</li>
+<li><b>Pick plugins</b> — optional extras from the marketplace; you can always add more later.</li>
+<li><b>Set up devices</b> — if you want to reach this bb instance from your phone or another machine.</li>
+</ol>
+<p>If you skip past something, bb lets you replay this onboarding later from its settings — you don't need to get it perfect the first time.</p>
+<div class="ex"><h3>Exercise: your first thread</h3>
+<p>Open a project, start a new thread, and assign it to whichever agent you connected.</p>
+<details><summary>Hint</summary><p>A "thread" in bb is just a conversation with one agent, scoped to one project — the same mental model as opening a new chat, but tied to a specific codebase.</p></details>
+<details><summary>Check your answer</summary><p>There's no single right answer here — the goal is just to notice that creating a thread feels like starting a chat, and that it's scoped to the project you picked. If you can see the agent respond inside bb's interface, you've done it.</p></details>
+</div>
+</article>
+
+<article id="bb-concepts" data-ch="0" data-t="Core concepts: agents, threads, plugins">
+<h2>Core concepts: agents, threads, plugins</h2>
+<p class="lead">Three words you'll see constantly in bb, and what each one actually means.</p>
+<div class="play" data-flow="bbarch"></div>
+<div class="tbl"><table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Agent</td><td>A coding agent CLI bb can hand work to — Claude Code, Codex, OpenCode, and others</td></tr>
+<tr><td>Thread</td><td>One conversation with one agent, scoped to a project — bb's unit of work</td></tr>
+<tr><td>Plugin</td><td>An add-on from the marketplace (500+ available) that extends what bb or a thread can do</td></tr>
+</table></div>
+<div class="quiz" data-a="1">
+<h3>If you want to run Claude Code and Codex on two different parts of the same project at once, what do you create?</h3>
+<button>One thread, and switch the agent back and forth</button>
+<button>Two threads, each assigned to a different agent</button>
+<p class="why" hidden>A thread is tied to one agent. Running two agents in parallel on related work means two separate threads, both scoped to the same project.</p>
+</div>
+</article>
+
+<article id="bb-providers" data-ch="1" data-t="The provider list, and how authentication works">
+<h2>The provider list, and how authentication works</h2>
+<p class="lead">This is the single most important thing to understand about bb: it does not manage API keys or billing for you.</p>
+<h3>Bring your own CLI</h3>
+<p>bb "uses the provider CLI you already have authenticated." For each one, you install and log into the CLI exactly as its own documentation describes, and bb detects and uses that existing login.</p>
+<div class="tbl"><table><tr><th>Provider</th><th>How you authenticate</th></tr>
+<tr><td>Claude Code</td><td>Install Claude Code and sign in per its own docs</td></tr>
+<tr><td>Codex</td><td>Install the Codex CLI, then run <code>codex login</code></td></tr>
+<tr><td>OpenCode</td><td>Install via npm — works with free models out of the box, no login required</td></tr>
+<tr><td>Grok Build</td><td>Install, then <code>grok login</code></td></tr>
+<tr><td>Others (Pi, Hermes, Antigravity, fx...)</td><td>Each has its own sign-in command — check bb's current docs for the full list</td></tr>
+</table></div>
+<div class="quiz" data-a="0">
+<h3>Does connecting a new provider in bb require a bb-specific account or API key?</h3>
+<button>No — you authenticate with that provider's own CLI, and bb detects it</button>
+<button>Yes — bb issues its own API keys per provider</button>
+<p class="why" hidden>bb has no billing or key-issuing layer of its own. Every provider is authenticated independently, the same way you'd use that CLI without bb at all.</p>
+</div>
+</article>
+
+<article id="bb-claude-provider" data-ch="1" data-t="Connecting Claude Code">
+<h2>Connecting Claude Code</h2>
+<p class="lead">If you already use Claude Code outside of bb, this is the easiest provider to add — there's nothing new to set up.</p>
+<div class="play" data-term="providerlogin"></div>
+<p>During bb's first-run setup, choosing "Connect an agent → Claude Code" checks for an existing, authenticated Claude Code CLI on your machine. If it's already logged in, bb picks it up immediately. If not, follow Claude Code's own install and login steps first, then return to bb.</p>
+<div class="quiz" data-a="1">
+<h3>You log out of Claude Code entirely (outside of bb). What happens to a bb thread assigned to Claude Code?</h3>
+<button>Nothing — bb keeps its own separate session</button>
+<button>It stops working, since bb was relying on that same login</button>
+<p class="why" hidden>bb doesn't hold a separate session — it detects and uses the CLI's own authentication. Logging out of Claude Code logs it out everywhere, including inside bb.</p>
+</div>
+</article>
+
+<article id="bb-opencode-free" data-ch="1" data-t="OpenCode and free/local models">
+<h2>OpenCode and free/local models</h2>
+<p class="lead">If the goal is to try bb without paying for anything or signing up anywhere, OpenCode is the provider built for exactly that.</p>
+<h3>Two free paths</h3>
+<ul>
+<li><b>Free rotating models, no account.</b> OpenCode ships with a rotating set of zero-cost models that need no sign-in at all — you can be running an agent within a minute of installing.</li>
+<li><b>Fully local models.</b> OpenCode auto-discovers local model servers like Ollama, LM Studio, or vLLM running on your machine, so you can run an agent with no per-token cost and nothing leaving your computer.</li>
+</ul>
+<div class="quiz" data-a="0">
+<h3>You want to try bb with zero signup and zero cost, today. Which provider fits best?</h3>
+<button>OpenCode</button>
+<button>Codex</button>
+<p class="why" hidden>OpenCode works out of the box with free models requiring no account — the lowest-friction way to try bb at all.</p>
+</div>
+<h3>What this means for you</h3>
+<ul><li>You can genuinely use bb for free, indefinitely, through OpenCode — paid providers like Claude Code or Codex are an upgrade, not a requirement.</li></ul>
+</article>
+
+<article id="bb-choosing" data-ch="1" data-t="Choosing the right agent for a task">
+<h2>Choosing the right agent for a task</h2>
+<p class="lead">With several agents connected, the question becomes which one to assign a given thread to.</p>
+<div class="row" id="agentpick"></div>
+<p id="agentout" class="cap" aria-live="polite"></p>
+<div class="quiz" data-a="1">
+<h3>You want to compare how two different agents approach the same tricky bug. What do you do?</h3>
+<button>Ask one agent, then ask the same agent again if you're unsure</button>
+<button>Open two threads on the same project, one per agent, with the same task</button>
+<p class="why" hidden>Running the same task on two separate threads, each with a different agent, is exactly the side-by-side comparison bb is built to make easy.</p>
+</div>
+</article>
+
+<article id="bb-providers-exercise" data-ch="1" data-t="Exercise: set up two providers">
+<h2>Exercise: set up two providers</h2>
+<p class="lead">A concrete setup task, not just reading.</p>
+<div class="ex"><h3>Exercise</h3>
+<p>Connect two providers to bb: one that you already pay for or have an account with (e.g. Claude Code), and OpenCode for a completely free option. Create one thread on each, with the same simple prompt.</p>
+<details><summary>Hint</summary><p>You don't need a real project for this — a scratch folder is enough to test that both agents respond.</p></details>
+<details><summary>Check your answer</summary><p>Success looks like: two threads, two different agents, both responding inside bb's interface, with zero new accounts created for the OpenCode one.</p></details>
+</div>
+</article>
+
+<article id="bb-claude-primary" data-ch="2" data-t="Claude Code as your primary agent">
+<h2>Claude Code as your primary agent</h2>
+<p class="lead">For most everyday coding work, Claude Code is a strong default agent to assign most threads to — bb just gives it a shared home alongside everything else.</p>
+<h3>What changes, what doesn't</h3>
+<p>Inside bb, a Claude Code thread behaves like Claude Code itself — same model, same tool access, same conversation style. What bb adds is the surrounding workspace: seeing it next to other agents' threads, the plugin system, and remote/mobile access to the same thread.</p>
+<div class="quiz" data-a="0">
+<h3>Does using Claude Code through bb change which model or tools Claude Code itself uses?</h3>
+<button>No — it's the same Claude Code CLI underneath, just inside bb's workspace</button>
+<button>Yes — bb substitutes its own tool layer</button>
+<p class="why" hidden>bb hands the thread to the real Claude Code CLI. The agent's own behavior is unchanged; bb only adds the surrounding workspace.</p>
+</div>
+</article>
+
+<article id="bb-multi-agent" data-ch="2" data-t="Running agents side by side">
+<h2>Running agents side by side</h2>
+<p class="lead">One of bb's actual reasons to exist: more than one agent, working at the same time, without you juggling terminal windows.</p>
+<h3>A realistic split</h3>
+<ul>
+<li>Claude Code on the main feature work.</li>
+<li>OpenCode (free) on a quick, low-stakes cleanup task in parallel.</li>
+<li>Both visible as separate threads in the same project, so you can check on either one without losing your place.</li>
+</ul>
+<div class="quiz" data-a="1">
+<h3>Two agents are both mid-task on unrelated files in the same project. Is that a problem?</h3>
+<button>Yes, bb only allows one agent to work at a time</button>
+<button>Not inherently — separate threads on unrelated files can run independently</button>
+<p class="why" hidden>Threads are independent. The real risk is two agents editing the <i>same</i> files at once, which is a merge-conflict risk regardless of bb — not something specific to running multiple agents.</p>
+</div>
+</article>
+
+<article id="bb-compare" data-ch="2" data-t="Comparing two agents on the same task">
+<h2>Comparing two agents on the same task</h2>
+<p class="lead">When you're not sure which agent will do better, asking both is often faster than guessing.</p>
+<p>Give the exact same prompt to two threads, each on a different agent, and compare the diffs they produce before picking one to actually merge. This costs more (two agents running instead of one) but is cheap insurance before a change you care about.</p>
+<div class="quiz" data-a="0">
+<h3>You're about to let an agent make a change you're nervous about. What's a low-risk way to build confidence first?</h3>
+<button>Run it on two agents and compare their diffs before applying either</button>
+<button>Just pick your usual agent and apply it immediately</button>
+<p class="why" hidden>Comparing two independent attempts surfaces disagreements — if both agents reach the same conclusion, that's a good signal; if they don't, you've learned something before committing to either.</p>
+</div>
+</article>
+
+<article id="bb-compare-exercise" data-ch="2" data-t="Exercise: run one task on two agents">
+<h2>Exercise: run one task on two agents</h2>
+<p class="lead">Put the comparison technique into practice.</p>
+<div class="ex"><h3>Exercise</h3>
+<p>Pick a small, real task (fix a typo in a README, add a simple test). Open two threads on two different agents, with the same prompt, and compare what each produces.</p>
+<details><summary>Hint</summary><p>Keep the task genuinely small — the goal is to notice <i>how</i> they differ, not to spend a long time on it.</p></details>
+<details><summary>Check your answer</summary><p>There's no single right answer — but you should come away with one concrete observation about where the two agents' approaches differed, even on a simple task.</p></details>
+</div>
+</article>
+
+<article id="bb-open-in" data-ch="3" data-t="Open in your preferred app: wiring up VS Code">
+<h2>Open in your preferred app: wiring up VS Code</h2>
+<p class="lead">bb doesn't ship a VS Code extension — instead, it has a generic "open in your preferred app" setting you can point at VS Code.</p>
+<h3>How it works</h3>
+<p>bb's settings let you configure a <b>file opener</b>: which application should open when you ask to view a file outside bb itself, triggered with <code>Mod+O</code> ("open in preferred app"). Pointing this at VS Code's own command-line launcher (<code>code</code>) means any file bb is looking at can be opened in VS Code with one shortcut.</p>
+<div class="note-box">This is a general-purpose "open elsewhere" setting, not a dedicated VS Code integration — it works the same way for any editor you'd rather use.</div>
+<div class="quiz" data-a="1">
+<h3>Does bb have a dedicated VS Code extension?</h3>
+<button>Yes, install it from the VS Code marketplace</button>
+<button>No — you configure VS Code as your preferred external app instead</button>
+<p class="why" hidden>As of writing, bb has no VS Code extension. The "open in preferred app" file-opener setting is the honest way to get a file from bb into VS Code.</p>
+</div>
+</article>
+
+<article id="bb-browser" data-ch="3" data-t="Browser automation: letting an agent drive a browser">
+<h2>Browser automation: letting an agent drive a browser</h2>
+<p class="lead">Unlike VS Code integration, browser automation is a real, documented bb capability — run from the desktop host.</p>
+<p>An agent with browser automation available can open a page, click through a flow, and check the result — useful for testing a web app end-to-end instead of only reading its code. This needs bb's desktop host (not available from a pure mobile/remote session), since it's actually driving a real browser on your machine.</p>
+<div class="quiz" data-a="0">
+<h3>You're connected to bb remotely from your phone. Can you use browser automation from there?</h3>
+<button>No — it needs a desktop host to actually drive a browser</button>
+<button>Yes, identically to the desktop experience</button>
+<p class="why" hidden>bb's own platform notes are explicit: desktop browser automation needs a desktop host. A phone has no host daemon to drive a real browser from.</p>
+</div>
+</article>
+
+<article id="bb-browser-exercise" data-ch="3" data-t="Exercise: have an agent test a page in the browser">
+<h2>Exercise: have an agent test a page in the browser</h2>
+<p class="lead">A practical use of browser automation: verifying a change actually works, not just that it compiles.</p>
+<div class="ex"><h3>Exercise</h3>
+<p>On a small web project (even a single static HTML page), ask an agent to open it in a browser, check that a specific element is visible, and report back.</p>
+<details><summary>Hint</summary><p>Be specific in the prompt about what "working" means — "the page loads" is weaker than "the submit button is visible and clicking it shows a confirmation message."</p></details>
+<details><summary>Check your answer</summary><p>Success looks like a report back describing what the agent actually saw in the browser — not just a claim that the code "should" work, which is the whole point of giving it browser access.</p></details>
+</div>
+</article>
+
+<article id="bb-what-mcp" data-ch="4" data-t="What MCP servers are, and why bb uses .mcp.json">
+<h2>What MCP servers are, and why bb uses .mcp.json</h2>
+<p class="lead">MCP (Model Context Protocol) is the standard way an agent reaches tools outside itself — and bb uses the same convention Claude Code does.</p>
+<div class="play" data-flow="mcpflow"></div>
+<h3>The mechanism</h3>
+<p>A project or thread folder can include a <code>.mcp.json</code> file declaring one or more MCP servers. bb starts those servers alongside the agent, and the agent can then call whatever tools that server exposes — reading a file, querying an API, or reaching an external service.</p>
+<div class="quiz" data-a="1">
+<h3>What decides which external tools a bb thread's agent can reach beyond its own CLI?</h3>
+<button>Whatever bb bundles by default, nothing configurable</button>
+<button>The MCP servers declared in that project/thread's <code>.mcp.json</code></button>
+<p class="why" hidden>Extra tool access comes from MCP servers you declare in <code>.mcp.json</code> — the same file Claude Code itself reads, which is why it carries over naturally into bb.</p>
+</div>
+</article>
+
+<article id="bb-docs-mcp" data-ch="4" data-t="Connecting Google Docs, Drive and other tools">
+<h2>Connecting Google Docs, Drive and other tools</h2>
+<p class="lead">bb has no built-in Google Docs feature — the honest answer is that this, like most "connect an external tool" questions, goes through MCP.</p>
+<h3>How it actually works</h3>
+<p>The MCP ecosystem has community and first-party servers for many tools — document platforms, project trackers, chat tools — each exposing a small set of actions (read a doc, create a page, send a message). You add the one you need to a project's <code>.mcp.json</code>, the same way you'd add one for Claude Code directly.</p>
+<div class="note-box">Specific MCP server packages change fast. Rather than naming one here that might be outdated by the time you read this, search for an actively maintained MCP server for the tool you want (e.g. "Google Docs MCP server") and treat this lesson as the mechanism, not a fixed list.</div>
+<div class="quiz" data-a="0">
+<h3>You want an agent in bb to read and edit a Google Doc. What's the mechanism, not a specific product?</h3>
+<button>Add a Google Docs MCP server to the project's <code>.mcp.json</code></button>
+<button>Wait for bb to ship built-in Google Docs support</button>
+<p class="why" hidden>Like VS Code, this isn't a feature bb builds in directly — it's exactly what the general-purpose MCP mechanism is for.</p>
+</div>
+</article>
+
+<article id="bb-mcp-exercise" data-ch="4" data-t="Exercise: wire up one MCP server">
+<h2>Exercise: wire up one MCP server</h2>
+<p class="lead">Go from reading about <code>.mcp.json</code> to actually having one.</p>
+<div class="ex"><h3>Exercise</h3>
+<p>Pick any MCP server you find useful (a filesystem one is a safe, simple first choice if you don't have a specific external tool in mind yet). Add it to a project's <code>.mcp.json</code>, start a thread, and ask the agent to use one of that server's tools.</p>
+<details><summary>Hint</summary><p>Most MCP servers' own README shows the exact JSON snippet to paste into <code>.mcp.json</code> — you rarely need to write it from scratch.</p></details>
+<details><summary>Check your answer</summary><p>Success looks like the agent successfully calling a tool that didn't exist before you added the server — proof the wiring actually took effect, not just that the file parsed.</p></details>
+</div>
+</article>
+
+<article id="bb-project" data-ch="5" data-t="Practice project: two agents, one free model, one MCP tool">
+<h2>Practice project: two agents, one free model, one MCP tool</h2>
+<p class="lead">Everything from this course, in one small project.</p>
+<h3>Stage 1: set up</h3>
+<pre class="ask">Set up bb with two agents: one I already have an account with, and OpenCode for a free option.
+Create a scratch project folder for this exercise.</pre>
+<h3>Stage 2: split the work</h3>
+<pre class="ask">In one thread, assign my primary agent a small real task on this project.
+In a second thread, assign OpenCode (free) a different, unrelated small task on the same project.</pre>
+<h3>Stage 3: connect a tool</h3>
+<pre class="ask">Add one MCP server to this project's .mcp.json, and ask the agent in one of the threads to use a tool from it.
+Tell me which tool it called and what it returned.</pre>
+<h3>Stage 4: review</h3>
+<pre class="ask">Summarize what each of the two threads produced, and whether the MCP tool call actually worked.</pre>
+</article>
+
+<article id="bb-checklist" data-ch="5" data-t="Final checklist">
+<h2>Final checklist</h2>
+<p class="lead">A short list to confirm you've actually used each piece, not just read about it.</p>
+<div class="stage"><h3>Have you...</h3><div id="fin"></div><p class="cap" id="finout" aria-live="polite"></p></div>
+<h3>Go further</h3>
+<ul>
+<li><a href="https://getbb.app/">bb's own site</a></li>
+<li><a href="https://github.com/get-bb/bb">bb on GitHub</a> — the source of truth for the current provider list and docs</li>
+<li><a href="https://academy.claude.com/">Claude Academy</a>, with free courses such as Claude Code 101</li>
+</ul>
+</article>
+
+</div></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const CH=[['Getting started','What bb is, installing it, and the first run.'],['Connecting agents and models','Every provider is bring-your-own-CLI — including fully free ones.'],['Using Claude (and more than one agent)','Claude Code as a primary agent, plus running agents side by side.'],['Editor and browser workflows','Opening files in your editor of choice, and letting an agent drive a browser.'],['Connecting other tools with MCP','The same .mcp.json mechanism Claude Code uses, for Google Docs and more.'],['Practice project and checklist','Put it together, and a final checklist.']];
+const arts=$$('article'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const KEY='bb-course-v1';let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+
+/* step player shared by all animations */
+function player(el,view,n,draw,ms=2600,loop=false){
+  let i=0,t=0;const c=document.createElement('div');c.className='ctl';
+  c.innerHTML='<button class="main">Play</button><button>Next step</button><span></span>';
+  el.append(view,c);const [p,nx]=$$('button',c),s=$('span',c);
+  const show=k=>{i=k;draw(i);s.textContent=`Step ${i+1} of ${n}`;if(!t)p.textContent=i===n-1?'Replay':'Play'};
+  const stop=()=>{clearInterval(t);t=0;p.textContent=i===n-1?'Replay':'Play'};
+  const play=()=>{if(i===n-1)show(0);t=setInterval(()=>{if(i===n-1){if(loop)return show(0);return stop()}show(i+1);if(i===n-1&&!loop)stop()},ms);p.textContent='Pause'};
+  p.onclick=()=>t?stop():play();nx.onclick=()=>{stop();show((i+1)%n)};
+  show(0);el.api={start(){show(0);if(!calm&&!t)play()},stop};
+}
+const div=(c)=>{const d=document.createElement('div');d.className=c;return d};
+
+/* think / act / observe / done? */
+const LOOPS={
+build:{g:'Ship a feature with an agent',s:['A "/healthz endpoint" task comes in. Think about which agent fits.','Assign it to Claude Code — a familiar, well-scoped change.','The agent edits the code and runs the existing tests.','Not done yet — one test needs a fixture update too.','The agent updates the fixture and reruns the suite.','All tests pass; the agent opens a diff for you to review.','You review and approve the diff inside bb.','Done. The thread keeps the full record of what changed and why.']}};
+function loop(el){
+  const D=LOOPS[el.dataset.loop],N=[['Think',200,70],['Act',330,200],['Observe',200,330],['Done?',70,200]];
+  const v=div('loop');v.innerHTML=`<svg viewBox="0 0 400 400" role="img" aria-label="A loop: think, act, observe, check if done"><circle cx="200" cy="200" r="130" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><g class="orb"><circle cx="200" cy="70" r="66" fill="none" stroke="currentColor" stroke-width="4"/></g>${N.map(a=>`<circle class="n" cx="${a[1]}" cy="${a[2]}" r="55" stroke="currentColor" stroke-width="3"/><text x="${a[1]}" y="${a[2]+7}" text-anchor="middle" font-size="21" font-weight="600">${a[0]}</text>`).join('')}<text x="200" y="192" text-anchor="middle" font-size="16" fill="currentColor">Goal</text><text x="200" y="216" text-anchor="middle" font-size="19" font-weight="600" fill="currentColor">${D.g}</text></svg><ul class="log"></ul>`;
+  const c=$$('.n',v),t=$$('text',v),l=$('.log',v),o=$('.orb',v);
+  player(el,v,D.s.length,i=>{o.style.transform=`rotate(${i*90}deg)`;c.forEach((x,k)=>{const on=k===i%4;x.style.fill=on?'var(--on)':'var(--field)';t[k].style.fill=on?'var(--field)':'var(--on)'});
+    if(i&&l.children.length===i)l.insertAdjacentHTML('beforeend',`<li><b>${N[i%4][0]}</b>${D.s[i]}</li>`);
+    else l.innerHTML=D.s.slice(0,i+1).map((s,k)=>`<li><b>${N[k%4][0]}</b>${s}</li>`).join('')},2300,true);
+}
+/* flows */
+const FLOWS={
+bbarch:[['Your task','bb','Agent CLI','Model provider'],[[0,'You type a task into a thread in bb — a chat scoped to one agent.'],[1,'bb hands the task to whichever agent CLI that thread is assigned to.'],[2,'That CLI (Claude Code, Codex, OpenCode...) is a full coding agent on its own — bb doesn\'t re-implement it.'],[3,'The CLI calls its model provider and streams the result back through bb.']]],
+mcpflow:[['Thread','.mcp.json','MCP server','External tool'],[[0,'A thread\'s project folder can include a .mcp.json file declaring one or more MCP servers.'],[1,'bb starts that server alongside the agent — the same mechanism Claude Code itself uses.'],[2,'The MCP server exposes tools the agent can call: read a file, query an API, edit a document.'],[3,'For something like Google Docs, the MCP server holds the credentials and makes the call — the agent just asks for the result.']]]};
+function flow(el){
+  const [N,S]=FLOWS[el.dataset.flow],v=document.createElement('div');v.innerHTML=`<div class="flow">${N.map(n=>`<div>${n}</div>`).join('')}<i></i></div><p class="cap" aria-live="polite"></p>`;
+  const f=$('.flow',v),b=$$('.flow>div',v),d=$('i',v),p=$('.cap',v);let cur=0;
+  const put=()=>{const x=b[cur];d.style.transform=`translate(${x.offsetLeft+x.offsetWidth/2-9}px,${x.offsetTop-9}px)`};
+  player(el,v,S.length,i=>{cur=S[i][0];b.forEach((x,k)=>x.classList.toggle('on',k===cur));put();p.innerHTML=S[i][1]},3600);
+  const ro=new ResizeObserver(put);ro.observe(f)}
+/* terminal */
+const TERMS={
+bbinstall:[['u','$ npx bb-app@latest'],['t','Starting bb on http://localhost:38886 ...'],['o','Open that address in your browser — this is bb\'s own web app, running entirely on your machine.'],['u','(first run) Connect an agent → pick Claude Code'],['t','Checking for an authenticated Claude Code CLI ... found.'],['o','bb picked up your existing Claude Code login — nothing new to authenticate.']],
+providerlogin:[['u','$ codex login'],['t','Opening browser to sign in to ChatGPT ...\nLogged in as you@example.com'],['o','Codex is now authenticated — bb will detect this the next time you assign a thread to it.'],['u','$ opencode'],['t','No provider configured. Using free model: "Hy4 flash" (no account needed).'],['o','OpenCode works out of the box with a rotating set of free models — nothing to sign in for at all.']]};
+function term(el){const S=TERMS[el.dataset.term],v=div('term');v.tabIndex=0;player(el,v,S.length,i=>{const h=s=>`<div class="${s[0]}">${s[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</div>`;if(i&&v.children.length===i)v.insertAdjacentHTML('beforeend',h(S[i]));else v.innerHTML=S.slice(0,i+1).map(h).join('');v.scrollTop=v.scrollHeight},1900)}
+$$('.play').forEach(e=>{const d=e.dataset;d.loop?loop(e):d.flow?flow(e):term(e)});
+
+/* choice buttons */
+const choose=(box,items,fn,start=0)=>{box.innerHTML=items.map(t=>`<button aria-pressed="false">${t}</button>`).join('');const b=$$('button',box),go=i=>{b.forEach((x,k)=>x.setAttribute('aria-pressed',k===i));fn(i)};b.forEach((x,i)=>x.onclick=()=>go(i));go(start)};
+const AW=[['A quick one-off bug fix in a familiar language','<b>Claude Code.</b> A strong default for everyday coding work, and the one most people already have authenticated.'],['You want to try something with zero setup and no account','<b>OpenCode with a free model.</b> No sign-in, no API key — nothing to configure first.'],['You already pay for ChatGPT and want to use that subscription','<b>Codex.</b> Rides on the account you already have.'],['You want every byte to stay on your own machine','<b>OpenCode pointed at a local Ollama model.</b> No data leaves your computer, and no per-token bill.']];
+choose($('#agentpick'),AW.map(w=>w[0]),i=>$('#agentout').innerHTML=AW[i][1]);
+
+/* final checklist, saved */
+{const F=['Installed bb and completed the first-run setup','Connected at least one free provider (OpenCode) with zero signup','Run the same task on two different agents and compared results','Set my preferred external app (e.g. VS Code) as the file opener','Added one MCP server to a project\'s .mcp.json and used one of its tools'];done._fin=done._fin||[];
+$('#fin').innerHTML=F.map((f,i)=>`<label style="display:flex;gap:12px;align-items:center;min-height:44px"><input type="checkbox" id="fin${i}" style="width:22px;height:22px;flex:none;accent-color:var(--on)"${done._fin[i]?' checked':''}><span>${f}</span></label>`).join('');
+const d=()=>{const n=$$('#fin input').filter(x=>x.checked).length;$('#finout').innerHTML=n===F.length?'<b>You\'ve actually used bb</b>, not just read about it — the best place to be before relying on it for real work.':`${n} of ${F.length} complete.`};
+$('#fin').onchange=()=>{done._fin=$$('#fin input').map(x=>x.checked);save();d()};d()}
+
+/* copy, quizzes */
+$$('article pre.ask:not(#built),article pre.cmd').forEach(p=>{const r=div('row copy');r.style.marginBottom='18px';r.innerHTML=`<button>Copy${p.matches('.ask')?' prompt':''}</button>`;p.after(r);const b=$('button',r),t=b.textContent;
+b.onclick=async()=>{try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied'}catch(e){const s=getSelection();s.selectAllChildren(p);b.textContent='Selected, now press Ctrl+C or Cmd+C'}setTimeout(()=>b.textContent=t,2200)}});
+$$('.quiz').forEach(q=>{const b=$$('button',q),a=+q.dataset.a,w=$('.why',q);w.setAttribute('aria-live','polite');const txt=w.innerHTML;b.forEach((x,i)=>x.onclick=()=>{x.classList.add(i===a?'yes':'no');w.hidden=false;w.innerHTML=i===a?'<b>Correct.</b> '+txt:'<b>Not quite.</b> Try another answer.'})});
+
+/* navigation */
+arts.forEach((a,i)=>{const c=document.createElement('p');c.className='crumb';c.textContent=`Chapter ${+a.dataset.ch+1}: ${CH[a.dataset.ch][0]}`;a.prepend(c);$('h2',a).tabIndex=-1;
+const n=div('next');n.innerHTML=(i?'<button>Previous</button>':'<span></span>')+`<button class="main">${i<arts.length-1?'Mark done and continue':'Finish the course'}</button>`;a.append(n);
+if(i)$('button',n).onclick=()=>location.hash=arts[i-1].id;$('.main',n).onclick=()=>{done[a.id]=1;save();nav();location.hash=i<arts.length-1?arts[i+1].id:''}});
+const links=(c,cur)=>arts.filter(a=>+a.dataset.ch===c).map(a=>[a,`<a href="#${a.id}"${done[a.id]?' class="ok"':''}${a.id===cur?' aria-current="page"':''}><span class="tick"></span><span>${a.dataset.t}${done[a.id]?'<span style="position:absolute;clip-path:inset(50%)"> (done)</span>':''}</span></a>`][1]);
+function setCollapseLabel(){const b=$('#collapseAll');if(!b)return;const allOpen=$$('#side details').every(d=>d.open);b.textContent=allOpen?'▾':'▸';const label=allOpen?'Collapse all chapters':'Expand all chapters';b.title=label;b.setAttribute('aria-label',label)}
+function nav(){const cur=location.hash.slice(1);done._collapsed=done._collapsed||[];
+$('#side').innerHTML='<div class="side-head"><strong>Contents</strong><span class="row"><button id="collapseAll" type="button"></button><button id="sideClose" type="button" title="Close" aria-label="Close contents menu">✕</button></span></div>'
++CH.map((c,i)=>`<details data-i="${i}"${done._collapsed.includes(i)?'':' open'}><summary>${i+1}. ${c[0]}</summary>${links(i,cur).join('')}</details>`).join('');
+$('#map').innerHTML=CH.map((c,i)=>`<section><div><h3>${i+1}. ${c[0]}</h3><p>${c[1]}</p></div><ul>${links(i).map(l=>`<li>${l}</li>`).join('')}</ul></section>`).join('');
+const n=arts.filter(a=>done[a.id]).length;$('#ptxt').textContent=innerWidth<520?`${n}/${arts.length}`:`${n} of ${arts.length} done`;$('#prog b').style.width=n/arts.length*100+'%';
+const nx=arts.find(a=>!done[a.id]);$('#start').textContent=n===0?'Start lesson one':nx?'Continue: '+nx.dataset.t:'Start again from lesson one';$('#start').onclick=()=>location.hash=(nx||arts[0]).id;
+$$('#side details').forEach(d=>d.ontoggle=()=>{const i=+d.dataset.i;done._collapsed=done._collapsed.filter(x=>x!==i);if(!d.open)done._collapsed.push(i);save();setCollapseLabel()});
+$('#collapseAll').onclick=()=>{const allOpen=$$('#side details').every(d=>d.open);$$('#side details').forEach(d=>d.open=!allOpen);done._collapsed=allOpen?CH.map((_,i)=>i):[];save();setCollapseLabel()};
+setCollapseLabel();
+$('#sideClose').onclick=closeSide}
+const menu=$('#menu'),side=$('#side'),course=$('#course'),reopen=$('#reopen'),shut=()=>{side.classList.remove('open');menu.setAttribute('aria-expanded',false)};
+menu.onclick=()=>menu.setAttribute('aria-expanded',side.classList.toggle('open'));
+side.onclick=e=>{if(e.target.closest('a'))shut()};
+function closeSide(){if(innerWidth<900){shut();return}course.classList.add('side-closed');side.classList.add('closed');reopen.hidden=false}
+function openSide(){course.classList.remove('side-closed');side.classList.remove('closed');reopen.hidden=true}
+reopen.onclick=openSide;
+function route(first){const a=arts.find(x=>x.id===location.hash.slice(1));
+$('#home').hidden=!!a;$('#lessons').hidden=!a;$('#course').style.gridTemplateColumns=a?'':'0 0';side.style.visibility=a||innerWidth<900?'':'hidden';$('#course').style.height=a?'':'0';$('#course').style.overflow=a?'':'hidden';
+arts.forEach(x=>x.hidden=x!==a);$$('.play').forEach(p=>p.api.stop());nav();shut();
+const p=$('.play',a||$('#home'));if(p)p.api.start();
+if(!first){const up=()=>scrollTo(0,0);up();requestAnimationFrame(up);if(a)$('h2',a).focus({preventScroll:true});}
+const c=$('#side [aria-current]');if(c&&innerWidth>=900)side.scrollTop=Math.max(0,c.offsetTop-200)}
+addEventListener('hashchange',()=>route());route(true);
+}
+</script>
+</body></html>
