@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Google Cloud Professional Architect</title>
+<meta name="claude:search" content="A beginner-friendly interactive exam-prep course for the Google Cloud Professional Cloud Architect certification. Covers all six exam domains — architecture design, infrastructure provisioning, security and compliance, cost and migration, implementation, and reliability — with scenario-based practice, decision-tree exercises, hints, an original case study, and a mixed practice exam.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0a);--ink:light-dark(#0a0a0a,#f2f2f2);--field:light-dark(#fbe3d6,#2a1710);--on:light-dark(#0a0a0a,#f3a983);--soft:light-dark(#f2f2f2,#191919);--mute:light-dark(#555,#adadad);--line:light-dark(#d4d4d4,#363636);--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--head:'Space Grotesk',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0;text-wrap:balance}
+p,ul,ol{margin:0 0 1em;max-width:88ch}li{margin-bottom:.4em}a{color:inherit;text-underline-offset:3px}
+button{font:600 15px/1.2 Inter,system-ui,sans-serif;color:inherit;background:none;border:1.5px solid var(--ink);border-radius:8px;padding:0 16px;min-height:44px;cursor:pointer}
+button[aria-pressed=true],button.main{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+code{font-family:var(--mono);font-size:.88em;background:var(--soft);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}
+pre{font:14px/1.55 var(--mono);background:var(--soft);padding:16px;border-radius:8px;margin:0 0 1em;overflow-x:auto}
+pre.ask{white-space:pre-wrap;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#top{min-height:65px;display:flex;gap:16px;align-items:center;padding:10px max(4vw,16px);border-bottom:1.5px solid var(--ink);position:sticky;top:0;background:var(--bg);z-index:5}
+#top a{font:700 18px var(--head);text-decoration:none;white-space:nowrap}
+#prog{flex:1;display:flex;gap:10px;align-items:center;justify-content:flex-end;font-size:14px;color:var(--mute);white-space:nowrap}
+#prog i{display:block;width:min(160px,22vw);height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+#prog b{display:block;height:100%;width:0;background:var(--ink);transition:width .4s}
+#home .hero{background:var(--field);color:var(--on);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:4vw;align-items:center;padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.hero h1{font-size:clamp(34px,5vw,52px);margin-bottom:18px}.hero p{font-size:18px;max-width:44ch}
+.loop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.loop svg{width:100%;height:auto;display:block}.loop .log{margin:0;padding:0;list-style:none;font:14px/1.45 var(--mono);height:300px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.loop .log li{margin:0;padding:7px 0;border-top:1px solid currentColor;animation:in .35s}.loop .log b{display:block;font-family:Inter,sans-serif}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.loop circle,.loop text{transition:fill .3s}.loop .orb{transform-origin:200px 200px;transition:transform .8s cubic-bezier(.6,0,.3,1)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:14px}.ctl button{border-color:currentColor}.ctl button.main{background:var(--on);color:var(--field);border-color:var(--on)}
+@media(max-width:820px){#home .hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.loop{grid-template-columns:minmax(0,1fr)}.loop svg{max-width:300px;margin:auto}.loop .log{height:180px}}
+</style>
+<header id="top"><a href="#">GCP Professional Architect</a><span id="prog"><span id="ptxt"></span><i><b></b></i></span><button id="menu" aria-expanded="false">Lessons</button></header>
+<button id="reopen" hidden aria-label="Open contents menu">☰ Contents</button>
+
+<main id="home">
+<section class="hero"><div><h1>Prepare for the Google Cloud Professional Architect exam</h1>
+<p>Six exam domains, scenario-based practice, hints when you're stuck, an original case study, and a mixed practice exam at the end.</p>
+<div class="row"><button class="main" id="start">Start lesson one</button></div></div>
+<div class="play" data-loop="outage"></div></section>
+<style>
+.map{padding:clamp(32px,5vw,64px) max(4vw,16px);max-width:1320px;margin:auto}.map h2{font-size:32px;margin-bottom:8px}
+.map section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 32px;border-top:2px solid var(--ink);padding:20px 0}
+.map h3{font-size:22px}.map section p{color:var(--mute);margin:6px 0 0;font-size:15.5px}
+.map ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:0 24px;max-width:none}
+.map li{margin:0}.map li a{display:flex;min-height:44px;align-items:center;text-decoration:none;gap:10px}.map li a:hover{text-decoration:underline}
+.tick{flex:none;width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%}.ok .tick{background:currentColor;box-shadow:inset 0 0 0 3px var(--bg)}
+@media(max-width:640px){.map section{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="map"><h2>What you will learn</h2><p>Go in order if you are new to this exam. Jump to any lesson if you are not. Progress is saved in this browser.</p><div id="map"></div></div>
+</main>
+
+<style>
+#course{display:grid;grid-template-columns:280px minmax(0,1fr)}
+#course.side-closed{grid-template-columns:0 minmax(0,1fr)!important}
+#side{grid-column:1;border-right:1px solid var(--line);padding:16px 12px 60px max(2vw,16px);position:sticky;top:65px;height:calc(100vh - 65px);overflow-y:auto;font-size:15px}
+#lessons{grid-column:2}
+#side.closed{display:none}
+#side .side-head{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+#side .side-head strong{font:700 13px var(--head);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+#side .side-head .row{gap:6px}
+#side .side-head button{height:28px;width:28px;padding:0;font-size:14px;line-height:1;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:7px;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s,border-color .15s}
+#side .side-head button:hover{background:var(--soft);color:var(--ink);border-color:var(--mute)}
+#side details{margin:0}
+#side summary{list-style:none;cursor:pointer;font-weight:700;font-size:15px;min-height:36px;display:flex;align-items:center;gap:8px;padding:5px 4px;border-radius:6px}
+#side summary::-webkit-details-marker{display:none}
+#side summary::before{content:"▸";font-size:12px;flex:none;transition:transform .15s}
+#side details[open]>summary::before{transform:rotate(90deg)}
+#side summary:hover{background:var(--soft)}
+#side h3{font-size:15px;margin:18px 0 4px}#side a{display:flex;gap:10px;align-items:center;min-height:38px;padding:5px 8px 5px 26px;text-decoration:none;border-radius:6px;line-height:1.3}#side .tick{width:14px;height:14px}
+#side a:hover{background:var(--soft)}#side a[aria-current]{background:var(--field);color:var(--on);font-weight:600}
+#reopen{position:fixed;top:78px;left:0;z-index:4;border-radius:0 8px 8px 0;border-left:0;background:var(--bg)}
+article{padding:clamp(24px,4vw,52px) max(4vw,16px) 72px;max-width:1240px;margin-inline:auto}
+article>h2{font-size:clamp(32px,4.4vw,46px);margin-bottom:16px}article>h2:focus-visible{outline:0}article{scroll-margin-top:200px}article .lead{font-size:19px;line-height:1.5}article h3{font-size:23px;margin:34px 0 12px}
+.crumb{color:var(--mute);font-size:15px;margin-bottom:10px}
+.stage{background:var(--field);color:var(--on);border-radius:12px;padding:clamp(16px,3vw,28px);margin:26px 0}.stage h3{margin:0 0 14px;font-size:20px}.stage p{margin:12px 0 0}.stage .note{font-size:14px}.stage button{border-color:currentColor}.stage button[aria-pressed=true]{background:var(--on);color:var(--field)}
+.stage code{background:none;padding:0}
+.flow{position:relative;display:flex;gap:clamp(10px,3vw,36px)}.flow>div{flex:1;border:1.5px solid currentColor;border-radius:8px;padding:14px 8px;text-align:center;font-weight:600;font-size:15px;line-height:1.25;display:flex;align-items:center;justify-content:center;min-height:76px;transition:background .3s,color .3s}
+.flow>div.on{background:var(--on);color:var(--field)}.flow>i{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--on);border:3px solid var(--field);left:0;top:0;transition:transform .7s cubic-bezier(.6,0,.3,1)}
+.cap{min-height:3.3em;font-size:16.5px}@media(max-width:560px){.cap{min-height:5em}}
+.term{background:#0a0a0a;color:#eee;font:14px/1.6 var(--mono);border-radius:8px;padding:16px;height:300px;overflow:auto}.term div{animation:in .3s;white-space:pre-wrap;overflow-wrap:anywhere}.term .u{color:#f3a983;font-weight:600}.term .t{color:#a5a5a5}
+.bar{display:grid;grid-template-columns:minmax(84px,130px) minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:15px}.bar i{display:block;height:20px;border-radius:4px;background:var(--on);transition:width .6s;min-width:3px}.bar span:last-child{font-variant-numeric:tabular-nums}
+.ex{border:2px solid var(--ink);border-radius:12px;padding:clamp(16px,3vw,28px);margin:36px 0 24px}.ex h3{margin:0 0 6px}.ex .where{font-size:15px;color:var(--mute)}details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}summary::before{content:"+";font:700 22px var(--head);margin-right:10px}details[open] summary::before{content:"–"}
+.quiz{background:var(--soft);border-radius:12px;padding:clamp(16px,3vw,28px)}.quiz h3{margin:0 0 6px}.quiz button{display:block;width:100%;text-align:left;padding:10px 14px;margin-top:8px;font-weight:500;line-height:1.4;background:var(--bg);border-color:var(--line)}.quiz .yes{background:var(--field);color:var(--on);border-color:currentColor}.quiz .no{text-decoration:line-through;color:var(--mute)}.quiz .why{margin:14px 0 0}
+.next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px 28px}.two h4{margin:0 0 6px;font:700 18px var(--head)}
+.tbl{overflow-x:auto;margin-bottom:1em}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.stage th,.stage td{border-color:currentColor}
+.copy{margin:-4px 0 0}
+.case{background:var(--soft);border-radius:12px;padding:clamp(16px,3vw,28px);margin:20px 0}
+input[type=range]{width:100%;height:44px;accent-color:var(--on)}
+#menu{display:none}
+@media(max-width:899px){#course{grid-template-columns:minmax(0,1fr)}#menu{display:block}#reopen{display:none}#side{display:none;grid-column:1}#lessons{grid-column:1}#side.open{display:block;position:fixed;inset:65px 0 0;height:auto;background:var(--bg);z-index:4;border:0;padding-right:16px}#side a{min-height:44px}#prog i{display:none}}
+@media(max-width:560px){.flow{flex-direction:column;gap:14px}.flow>div{min-height:50px;padding:10px}.bar{grid-template-columns:78px minmax(0,1fr) auto}table{font-size:14px}}
+</style>
+<div id="course"><nav id="side" aria-label="Lessons"></nav><div id="lessons">
+
+<article id="arch-requirements" data-ch="0" data-t="Business and technical requirements">
+<h2>Business and technical requirements</h2>
+<p class="lead">Nearly every exam question hides at least one requirement inside a sentence that reads like filler. Learning to spot them is most of the exam.</p>
+<h3>Functional vs. non-functional</h3>
+<p>A <b>functional</b> requirement says what the system must do ("customers can check out with a credit card"). A <b>non-functional</b> requirement says how well it must do it — availability, latency, cost, compliance. Exam scenarios usually bury several non-functional requirements in the narrative, not in a bulleted list.</p>
+<h3>Reading between the lines</h3>
+<ul>
+<li>"...used by customers across Europe and the US..." → likely a multi-region requirement.</li>
+<li>"...auditors need a complete history of every change..." → an audit logging requirement.</li>
+<li>"...the team has never used Kubernetes..." → a steer away from GKE, even if it looks technically elegant.</li>
+<li>"...must stay within existing data center compliance boundaries..." → a data residency requirement.</li>
+</ul>
+<div class="quiz" data-a="1">
+<h3>A scenario says: "the solution must keep working even if an entire region becomes unavailable." Which non-functional requirement is this?</h3>
+<button>Scalability</button>
+<button>Availability</button>
+<button>Cost efficiency</button>
+<p class="why" hidden>Surviving the loss of an entire region is an availability (and disaster recovery) requirement — it says nothing about handling more load, which would be scalability.</p>
+</div>
+<h3>What this means for you</h3>
+<ul>
+<li><b>Underline every adjective and constraint</b> in a scenario before picking a service — "small team," "minimal ops," "must be global" are all requirements in disguise.</li>
+<li><b>The best technical answer isn't always the right exam answer</b> — if it violates a stated constraint (team size, compliance, cost), it's wrong.</li>
+</ul>
+</article>
+
+<article id="arch-compute" data-ch="0" data-t="Choosing compute: VMs, containers, serverless">
+<h2>Choosing compute: VMs, containers, serverless</h2>
+<p class="lead">The exam loves "which compute option fits this scenario" questions. One table gets you most of the way there.</p>
+<div class="tbl"><table><tr><th>Option</th><th>Best fit</th></tr>
+<tr><td>Compute Engine</td><td>Full control of the OS, custom kernels, lift-and-shift of existing VMs</td></tr>
+<tr><td>GKE</td><td>Complex microservices, custom scheduling, portability across clouds — worth the added ops cost</td></tr>
+<tr><td>Cloud Run</td><td>Stateless containers, scale-to-zero, a small team that wants the least possible ops</td></tr>
+<tr><td>App Engine</td><td>Simple web apps deployed straight from source, least new tooling to learn</td></tr>
+</table></div>
+<h3>Try it yourself</h3>
+<div class="row" id="computepick"></div>
+<p id="computeout" class="cap" aria-live="polite"></p>
+<div class="quiz" data-a="2">
+<h3>A six-person team with no container experience needs a simple internal CRUD app running by next week. Best fit?</h3>
+<button>GKE</button>
+<button>Compute Engine, self-managed</button>
+<button>App Engine</button>
+<p class="why" hidden>App Engine deploys straight from source with no cluster, no container tooling, and almost no ops — exactly what "no experience, one week" calls for.</p>
+</div>
+</article>
+
+<article id="arch-data" data-ch="0" data-t="Choosing storage and databases">
+<h2>Choosing storage and databases</h2>
+<p class="lead">Just as many questions turn on picking the right data service. The trick is matching the <i>shape</i> of the data to the service.</p>
+<div class="tbl"><table><tr><th>Option</th><th>Best fit</th></tr>
+<tr><td>Cloud SQL</td><td>Relational, regional, the simplest managed MySQL/PostgreSQL/SQL Server</td></tr>
+<tr><td>Cloud Spanner</td><td>Relational <i>and</i> globally distributed with strong consistency — for extreme availability targets</td></tr>
+<tr><td>Firestore</td><td>NoSQL documents, realtime sync, mobile/web clients, offline support</td></tr>
+<tr><td>BigQuery</td><td>Analytics over huge datasets — not built for transactional updates</td></tr>
+<tr><td>Cloud Storage (Standard/Nearline/Coldline/Archive)</td><td>Object storage, chosen by <i>how often</i> you expect to read it back</td></tr>
+</table></div>
+<h3>Try it yourself</h3>
+<div class="row" id="datapick"></div>
+<p id="dataout" class="cap" aria-live="polite"></p>
+<div class="quiz" data-a="0">
+<h3>Backups must be kept for 7 years for compliance, and will almost never be read. Which storage class?</h3>
+<button>Archive</button>
+<button>Standard</button>
+<button>Nearline</button>
+<p class="why" hidden>Archive has the lowest storage cost of all the classes, in exchange for the highest retrieval cost and latency — the right trade for data you expect to basically never touch.</p>
+</div>
+</article>
+
+<article id="arch-exercise" data-ch="0" data-t="Exercise: pick the right services">
+<h2>Exercise: pick the right services</h2>
+<p class="lead">One scenario, two decisions. Write your answer down before you open the hint.</p>
+<div class="ex"><h3>Exercise</h3>
+<p>A news publisher gets huge, unpredictable traffic spikes whenever a story goes viral, and otherwise very little traffic. They want to store every published article's full text and metadata for fast lookups by article ID, and run occasional analytics over five years of reader engagement data.</p>
+<details><summary>Hint</summary><p>Two separate decisions here: one for serving traffic, one for the two different data needs (lookup vs. analytics). Don't force one service to do both.</p></details>
+<details><summary>Check your answer</summary><p><b>Compute:</b> Cloud Run — spiky, unpredictable traffic with scale-to-zero is its ideal case. <b>Lookup data:</b> Firestore, keyed by article ID, for fast point lookups. <b>Analytics:</b> export engagement events into BigQuery rather than querying the lookup store directly.</p></details>
+</div>
+</article>
+
+<article id="infra-network" data-ch="1" data-t="VPCs, subnets and connectivity">
+<h2>VPCs, subnets and connectivity</h2>
+<p class="lead">Networking questions are rarely about packets — they're about which Google Cloud networking primitive matches the requirement.</p>
+<h3>The core pieces</h3>
+<p>A <b>VPC</b> is global; its <b>subnets</b> are regional. Firewall rules are defined at the VPC level and apply by tags/service accounts, not by subnet. <b>VPC Peering</b> connects two VPCs directly (including across projects) without needing a VPN. <b>Cloud NAT</b> lets private instances reach the internet outbound without a public IP. <b>Cloud Interconnect</b>/<b>Cloud VPN</b> connect your on-premises network to a VPC.</p>
+<div class="quiz" data-a="1">
+<h3>A subnet in <code>us-central1</code> and a subnet in <code>europe-west1</code>, in the same VPC — can instances in each reach each other by private IP by default?</h3>
+<button>No, that needs VPC Peering</button>
+<button>Yes — a VPC's subnets, across any region, are part of one routing domain</button>
+<p class="why" hidden>A VPC is a single global resource. Subnets in different regions are still part of the same VPC, and route to each other by default.</p>
+</div>
+<h3>What this means for you</h3>
+<ul>
+<li><b>One VPC can already span the globe</b> — don't reach for Peering just to connect regions inside the same VPC.</li>
+<li><b>Peering is for separate VPCs</b> (different projects, different teams, or a shared-services VPC).</li>
+</ul>
+</article>
+
+<article id="infra-iam" data-ch="1" data-t="IAM: who can do what, where">
+<h2>IAM: who can do what, where</h2>
+<p class="lead">IAM questions are almost always about the hierarchy and least privilege, not the mechanics of granting a role.</p>
+<div class="play" data-flow="iamflow"></div>
+<h3>The hierarchy</h3>
+<p>Resources sit under <b>projects</b>, which sit under <b>folders</b>, which sit under the <b>organization</b>. IAM allow policies are additive as you go up: a role granted at the folder level applies to every project inside it. There is no way to deny at a lower level what's allowed above it with a basic allow policy — that's what <b>deny policies</b> and <b>org policies</b> are for.</p>
+<div class="play" data-term="gcloudiam"></div>
+<div class="quiz" data-a="0">
+<h3>A service account only needs to publish messages to one Pub/Sub topic. What role should it get?</h3>
+<button>A custom or predefined role scoped to exactly that (e.g. <code>roles/pubsub.publisher</code> on that topic)</button>
+<button><code>roles/editor</code> on the project, to avoid permission issues later</button>
+<p class="why" hidden>Least privilege: grant exactly the permission needed, on the narrowest resource that makes sense. <code>Editor</code> on a service account is a very common real-world (and exam) red flag.</p>
+</div>
+</article>
+
+<article id="infra-iac" data-ch="1" data-t="Infrastructure as code">
+<h2>Infrastructure as code</h2>
+<p class="lead">The exam cares less about Terraform syntax and more about <i>why</i> you'd use it.</p>
+<h3>Idempotency</h3>
+<div class="play" data-term="terraform"></div>
+<p>Running the same configuration twice produces the same result — it only changes what actually drifted from the declared state. That's what makes infrastructure as code safe to re-run, and why it's preferred over manual <code>gcloud</code> commands or clicking in the console for anything you'll need to reproduce.</p>
+<div class="quiz" data-a="1">
+<h3>A team manages infrastructure by hand in the console, and nobody is sure what's actually deployed anymore. What's the recommended fix?</h3>
+<button>Hire someone to document the console state once</button>
+<button>Adopt infrastructure as code so the configuration itself is the documentation</button>
+<p class="why" hidden>Written-once documentation goes stale immediately. Infrastructure as code keeps the declared state and the actual state in sync by construction.</p>
+</div>
+</article>
+
+<article id="infra-exercise" data-ch="1" data-t="Exercise: design a VPC">
+<h2>Exercise: design a VPC</h2>
+<p class="lead">A design question with more than one defensible answer — the reasoning matters as much as the layout.</p>
+<div class="ex"><h3>Exercise</h3>
+<p>A company has a public-facing web tier, an internal application tier, and a database tier that must never be reachable from the internet. All three need to communicate with each other.</p>
+<details><summary>Hint</summary><p>Think in terms of subnets plus firewall rules scoped by tag or service account — not separate VPCs for each tier.</p></details>
+<details><summary>Check your answer</summary><p>One VPC, three subnets (web/app/db), each tier tagged accordingly. Firewall rules allow web→app and app→db on the specific needed ports, and explicitly deny any ingress to the db tier from outside the VPC. The web tier sits behind a load balancer with a public IP; app and db tiers have no public IPs, reaching the internet (if needed at all) only via Cloud NAT.</p></details>
+</div>
+</article>
+
+<article id="sec-shared" data-ch="2" data-t="The shared responsibility model">
+<h2>The shared responsibility model</h2>
+<p class="lead">One of the most tested ideas on the exam: responsibility for security shifts depending on how managed the service is — but never disappears entirely on either side.</p>
+<div class="play" data-flow="shared"></div>
+<div class="quiz" data-a="1">
+<h3>Who patches the guest operating system on a Compute Engine VM?</h3>
+<button>Google — it's fully managed</button>
+<button>You — Compute Engine is infrastructure, so the guest OS is your responsibility</button>
+<p class="why" hidden>On Compute Engine, Google manages the hardware and hypervisor; you manage the guest OS and everything above it. That responsibility shifts to Google on more managed services like Cloud Run or Cloud SQL.</p>
+</div>
+<h3>What this means for you</h3>
+<ul>
+<li><b>Choosing a more managed service</b> (Cloud Run over Compute Engine) is itself a security decision — it's less for you to patch.</li>
+<li><b>You always own your data and who can access it</b>, no matter which service you pick.</li>
+</ul>
+</article>
+
+<article id="sec-data" data-ch="2" data-t="Protecting data">
+<h2>Protecting data</h2>
+<p class="lead">Encryption questions on the exam almost always come down to one choice: whose keys.</p>
+<h3>Encryption at rest and in transit</h3>
+<p>Google Cloud encrypts data at rest <i>by default</i>, with Google-managed keys, on virtually every storage service. Two steps up from that: <b>CMEK</b> (Customer-Managed Encryption Keys, via Cloud KMS) lets you control and rotate the keys yourself, while Google still performs the encryption. A step further still, <b>CSEK</b> (customer-supplied keys) means you provide the actual key material.</p>
+<h3>Sensitive data discovery</h3>
+<p><b>Cloud DLP</b> (Data Loss Prevention) scans data to find and classify sensitive information like credit card numbers or national ID numbers, and can redact or tokenize it.</p>
+<div class="quiz" data-a="1">
+<h3>A requirement says the company must be able to revoke Google's ability to use an encryption key without deleting the underlying data. Which approach?</h3>
+<button>Default Google-managed encryption</button>
+<button>CMEK — you control the key's lifecycle in Cloud KMS</button>
+<p class="why" hidden>With CMEK, disabling or destroying the key in Cloud KMS effectively makes the data unreadable, under your control — something default encryption doesn't give you.</p>
+</div>
+</article>
+
+<article id="sec-compliance" data-ch="2" data-t="Compliance and audit">
+<h2>Compliance and audit</h2>
+<p class="lead">Compliance questions are usually really asking: "where is the evidence, and how long is it kept?"</p>
+<h3>Cloud Audit Logs</h3>
+<p><b>Admin Activity logs</b> (who changed what configuration) are captured automatically and can't be disabled. <b>Data Access logs</b> (who read or wrote data) must usually be turned on explicitly, because of their volume. For long retention (years, for an audit), export logs to a <b>log sink</b> — typically BigQuery or Cloud Storage, since the default retention in Cloud Logging itself is much shorter.</p>
+<h3>Data residency</h3>
+<p>Resource location constraints (an org policy) can restrict where resources are allowed to be created at all — useful when a requirement says data must never leave a specific set of regions.</p>
+<div class="quiz" data-a="0">
+<h3>Auditors need every IAM policy change kept for 7 years. What's missing if you only rely on Cloud Logging's default retention?</h3>
+<button>An export to a long-term sink (BigQuery/Cloud Storage) — default retention is much shorter than 7 years</button>
+<button>Nothing — Cloud Logging keeps everything forever by default</button>
+<p class="why" hidden>Cloud Logging's default retention is measured in weeks, not years. Any multi-year retention requirement needs an explicit export/sink.</p>
+</div>
+</article>
+
+<article id="sec-exercise" data-ch="2" data-t="Exercise: secure a public app">
+<h2>Exercise: secure a public app</h2>
+<p class="lead">Put shared responsibility, encryption and audit together.</p>
+<div class="ex"><h3>Exercise</h3>
+<p>A public web app handles customer payment details. The security team requires: company-controlled encryption keys, protection against common web attacks, and a 7-year audit trail of every access to the payment data.</p>
+<details><summary>Hint</summary><p>That's three separate Google Cloud features, one per requirement — don't try to solve all three with one setting.</p></details>
+<details><summary>Check your answer</summary><p><b>Keys:</b> CMEK via Cloud KMS for the data store. <b>Web attack protection:</b> Cloud Armor in front of the global load balancer (WAF rules, rate limiting). <b>Audit trail:</b> enable Data Access logs for the data store and export them to a long-term sink for 7-year retention.</p></details>
+</div>
+</article>
+
+<article id="opt-cost" data-ch="3" data-t="Cost optimization">
+<h2>Cost optimization</h2>
+<p class="lead">Cost questions test whether you can match a pricing model to a usage pattern — not whether you've memorized prices.</p>
+<div class="play" data-loop="costspike"></div>
+<h3>The main levers</h3>
+<ul>
+<li><b>Committed Use Discounts</b> — a discount for committing to steady usage over 1 or 3 years. Fits predictable, 24/7 workloads.</li>
+<li><b>Rightsizing</b> — Recommender flags over-provisioned VMs so you can downsize them.</li>
+<li><b>Labels + Budget alerts</b> — label every resource by team/project, set budget alerts, and export billing data to BigQuery to analyze it.</li>
+</ul>
+<div class="play" data-term="bq"></div>
+<div class="quiz" data-a="2">
+<h3>A workload runs 24/7 with steady, predictable usage for the foreseeable future. Which pricing lever fits best?</h3>
+<button>Preemptible/Spot VMs</button>
+<button>On-demand pricing, as-is</button>
+<button>Committed Use Discounts</button>
+<p class="why" hidden>Spot VMs fit interruptible, flexible workloads — the opposite of "steady and predictable." Committed Use Discounts are built exactly for stable, long-running usage.</p>
+</div>
+</article>
+
+<article id="opt-migration" data-ch="3" data-t="Migration strategies: the 6 Rs">
+<h2>Migration strategies: the 6 Rs</h2>
+<p class="lead">A classic framework for "how do we move this to the cloud," and a frequent exam topic.</p>
+<div class="tbl"><table><tr><th>Strategy</th><th>What it means</th></tr>
+<tr><td>Rehost</td><td>Lift-and-shift, as-is, usually onto Compute Engine — fastest, least benefit from cloud-native features</td></tr>
+<tr><td>Replatform</td><td>Small optimizations during the move (e.g. swap a self-managed DB for Cloud SQL) without a full rewrite</td></tr>
+<tr><td>Refactor / Re-architect</td><td>Redesign to be cloud-native (e.g. microservices on GKE) — slowest, highest long-term payoff</td></tr>
+<tr><td>Repurchase</td><td>Replace with a SaaS product entirely</td></tr>
+<tr><td>Retire</td><td>Turn it off — it's no longer needed</td></tr>
+<tr><td>Retain</td><td>Keep it where it is, for now</td></tr>
+</table></div>
+<div class="quiz" data-a="0">
+<h3>A company needs to vacate a data center in six weeks and has no time for a redesign. Which strategy?</h3>
+<button>Rehost</button>
+<button>Refactor</button>
+<p class="why" hidden>A hard deadline with no time for redesign is the textbook case for rehosting — move it as-is, optimize later.</p>
+</div>
+</article>
+
+<article id="opt-exercise" data-ch="3" data-t="Exercise: cut the bill">
+<h2>Exercise: cut the bill</h2>
+<p class="lead">A short, realistic cost scenario.</p>
+<div class="ex"><h3>Exercise</h3>
+<p>A billing review finds: a batch job that can tolerate interruptions is running on full-price on-demand VMs; a production database VM is running at 15% average CPU; and nobody can tell which team owns the spend in a shared project.</p>
+<details><summary>Hint</summary><p>Three separate findings, three separate fixes — look for the pricing model, the sizing, and the organizational fix.</p></details>
+<details><summary>Check your answer</summary><p><b>Batch job:</b> move to Spot VMs — it tolerates interruption, so this is close to free savings. <b>Database VM:</b> rightsize it based on actual utilization (the Recommender will suggest a size). <b>Ownership:</b> split the shared project per team, or at minimum apply consistent labels and review the billing export by label.</p></details>
+</div>
+</article>
+
+<article id="impl-cicd" data-ch="4" data-t="CI/CD on Google Cloud">
+<h2>CI/CD on Google Cloud</h2>
+<p class="lead">Implementation questions check that you know the pipeline shape, not a specific tool's flags.</p>
+<div class="play" data-flow="cicdflow"></div>
+<p><b>Cloud Build</b> runs your build/test steps from a trigger (a push, a tag, a schedule). A passing build's image goes into <b>Artifact Registry</b>, the private store for container images and packages. A separate deploy step — not the build itself — rolls that exact, already-tested image out to Cloud Run, GKE, or wherever it runs.</p>
+<div class="quiz" data-a="1">
+<h3>Why push a tested image to Artifact Registry before deploying, instead of building directly on the production target?</h3>
+<button>It's required by Google Cloud's terms of service</button>
+<button>So the exact artifact that was tested is the exact artifact that gets deployed — no "it passed, but something changed" gap</button>
+<p class="why" hidden>Separating build from deploy guarantees the thing you tested is bit-for-bit the thing running in production — a core CI/CD principle, not a Google-specific rule.</p>
+</div>
+</article>
+
+<article id="impl-integration" data-ch="4" data-t="Messaging and integration">
+<h2>Messaging and integration</h2>
+<p class="lead">When a scenario says two systems need to talk without being tightly coupled, this is the lesson that answers it.</p>
+<h3>Pub/Sub</h3>
+<p>A publisher sends a message to a <b>topic</b>; any number of <b>subscriptions</b> can independently receive a copy. Publishers and subscribers never need to know about each other — exactly what "decouple these services" is asking for.</p>
+<h3>Cloud Tasks</h3>
+<p>For work that one specific service needs to do later, reliably, with retries and rate limiting — closer to a managed queue of jobs than a broadcast.</p>
+<div class="quiz" data-a="0">
+<h3>An order service needs to notify three independent downstream systems (billing, shipping, analytics) whenever an order is placed, without knowing anything about them. Best fit?</h3>
+<button>Pub/Sub, one topic, three subscriptions</button>
+<button>The order service calls each of the three systems directly by API</button>
+<p class="why" hidden>Direct calls couple the order service to the existence and uptime of all three downstream systems. Pub/Sub lets it publish once and stay ignorant of who's listening — exactly what "independent downstream systems" calls for.</p>
+</div>
+</article>
+
+<article id="impl-exercise" data-ch="4" data-t="Exercise: choose a deployment strategy">
+<h2>Exercise: choose a deployment strategy</h2>
+<p class="lead">Rollout strategy questions turn on risk tolerance and rollback speed.</p>
+<div class="play" data-flow="bluegreen"></div>
+<div class="ex"><h3>Exercise</h3>
+<p>A payments service needs its next release validated on a small slice of real traffic before going to everyone, with the ability to detect problems and back out automatically.</p>
+<details><summary>Hint</summary><p>This isn't "all traffic switches at once" — that's the other pattern.</p></details>
+<details><summary>Check your answer</summary><p>A canary deployment: route a small percentage of traffic to the new version, watch error rate/latency against the old version, and automatically roll back (or halt the rollout) if it degrades — then gradually increase traffic once it's proven healthy.</p></details>
+</div>
+</article>
+
+<article id="rel-slo" data-ch="5" data-t="SLIs, SLOs and error budgets">
+<h2>SLIs, SLOs and error budgets</h2>
+<p class="lead">Reliability questions have their own vocabulary, and the exam expects you to use it precisely.</p>
+<h3>The three terms</h3>
+<p>An <b>SLI</b> (indicator) is a measurement — "percentage of requests served in under 300ms." An <b>SLO</b> (objective) is the target for that measurement — "99.9% of requests under 300ms, over 30 days." An <b>SLA</b> (agreement) is an external promise, usually with a financial penalty, almost always set looser than your internal SLO.</p>
+<h3>Error budgets</h3>
+<p>If your SLO is 99.9%, your <b>error budget</b> is the remaining 0.1% — a quota you're allowed to "spend" on risk (releases, experiments). Burn through it, and the rule is usually to slow down and focus on reliability before shipping new features.</p>
+<div class="quiz" data-a="1">
+<h3>A team's SLO is 99.9% availability over 30 days, and they've already had 0.1% downtime this month from a bad release. What should happen next?</h3>
+<button>Nothing — the SLO hasn't technically been missed yet</button>
+<button>The error budget for this period is used up — prioritize reliability work over new releases until it recovers</button>
+<p class="why" hidden>An exhausted error budget is a signal to pause risky changes, not a free pass to keep spending it — that's the entire point of tracking it.</p>
+</div>
+</article>
+
+<article id="rel-observability" data-ch="5" data-t="Observability">
+<h2>Observability</h2>
+<p class="lead">"How would you know?" is one of the exam's favorite follow-up questions to any architecture.</p>
+<h3>The three Google Cloud tools</h3>
+<p><b>Cloud Monitoring</b> — metrics, dashboards, uptime checks, alerting policies. <b>Cloud Logging</b> — structured and unstructured logs, searchable, exportable to sinks. <b>Error Reporting</b> — automatically groups and surfaces application exceptions from your logs.</p>
+<div class="play" data-term="gcloudcompute"></div>
+<div class="quiz" data-a="0">
+<h3>A requirement says "page an engineer within 5 minutes if error rate exceeds 2%." What implements this?</h3>
+<button>A Cloud Monitoring alerting policy with a notification channel</button>
+<button>Checking Cloud Logging manually every few minutes</button>
+<p class="why" hidden>Any requirement with "page/alert me if X" is implemented with an alerting policy tied to a metric threshold — manual checking doesn't scale and isn't reliable.</p>
+</div>
+</article>
+
+<article id="rel-dr" data-ch="5" data-t="Backup, DR and multi-region">
+<h2>Backup, DR and multi-region</h2>
+<p class="lead">Two numbers define almost every disaster recovery requirement on the exam.</p>
+<div class="play" data-flow="dr"></div>
+<h3>RPO and RTO</h3>
+<p><b>RPO</b> (Recovery Point Objective) — how much data you can afford to lose, measured in time since the last good backup/replica. <b>RTO</b> (Recovery Time Objective) — how long you can afford to be down before service is restored. A lower number on either one almost always costs more to achieve.</p>
+<div class="quiz" data-a="1">
+<h3>A requirement says "at most 5 minutes of data may be lost in a disaster." Which number is that?</h3>
+<button>RTO</button>
+<button>RPO</button>
+<p class="why" hidden>Data loss, measured in time, is RPO. Time-to-restore-service is RTO — a different requirement, often confused with this one on the exam.</p>
+</div>
+</article>
+
+<article id="rel-exercise" data-ch="5" data-t="Exercise: design for reliability">
+<h2>Exercise: design for reliability</h2>
+<p class="lead">Put SLOs, observability and DR together into one small design.</p>
+<div class="ex"><h3>Exercise</h3>
+<p>A checkout service needs: an RPO of under 1 minute, an RTO of under 10 minutes, and an automatic page to on-call if the error rate exceeds 1% for more than 5 minutes.</p>
+<details><summary>Hint</summary><p>Three separate requirements map to three separate, specific Google Cloud configurations.</p></details>
+<details><summary>Check your answer</summary><p><b>RPO under 1 minute:</b> a database with continuous/near-real-time replication to a secondary region (e.g. Spanner, or Cloud SQL with cross-region read replicas and a tested promotion plan). <b>RTO under 10 minutes:</b> a global load balancer already configured to fail over to the healthy region, tested regularly — not a manual runbook alone. <b>Alerting:</b> a Cloud Monitoring alerting policy on the error-rate SLI, threshold 1% sustained 5 minutes, routed to an on-call notification channel.</p></details>
+</div>
+</article>
+
+<article id="case-howto" data-ch="6" data-t="How the real exam uses case studies">
+<h2>How the real exam uses case studies</h2>
+<p class="lead">The real Professional Cloud Architect exam includes a small number of official, published case studies (fictional companies with detailed requirements), and several questions reference one of them directly.</p>
+<p>Google publishes the real case studies in full ahead of time on the official certification page, so you can and should read them before exam day — there's no advantage to seeing them cold. The next two lessons use an original scenario, written for this course, so you can practice the same skill: extracting requirements from a long narrative and matching them to services.</p>
+<h3>How to read one under time pressure</h3>
+<ul>
+<li>Read the requirements section first, then skim the narrative — you often don't need every detail.</li>
+<li>List every constraint as a short phrase before looking at the answer options.</li>
+<li>Re-read the specific question's scenario snippet — case-study questions often add one extra constraint not in the main brief.</li>
+</ul>
+</article>
+
+<article id="case-study" data-ch="6" data-t="Case study: Nimbus Retail">
+<h2>Case study: Nimbus Retail</h2>
+<p class="lead">An original practice scenario — read it once, and try to list every requirement before moving to the next lesson's questions.</p>
+<div class="case">
+<p><b>Company overview.</b> Nimbus Retail runs an e-commerce platform from a single on-premises data center. During last year's peak sales event, a database bottleneck took the site down for six hours. They are migrating to Google Cloud.</p>
+<p><b>Requirements.</b></p>
+<ul>
+<li>The checkout service must keep working even if an entire Google Cloud region fails.</li>
+<li>The analytics team wants to run ad-hoc SQL over five years of order history and get results in seconds, not hours.</li>
+<li>Security requires that encryption keys for customer payment data be controlled by Nimbus, not just Google's defaults.</li>
+<li>The engineering team is six people, none with Kubernetes experience, and wants to minimize day-to-day operations.</li>
+<li>Finance wants monthly cost visibility broken out by team, down to the project level.</li>
+</ul>
+</div>
+<p>Before continuing: write down, in one line each, which Google Cloud service or pattern you'd reach for per requirement. The next lesson walks through each one.</p>
+</article>
+
+<article id="case-questions" data-ch="6" data-t="Case study questions">
+<h2>Case study questions</h2>
+<p class="lead">Five questions, one per Nimbus Retail requirement. Try each before opening its answer.</p>
+<div class="ex"><h3>1. Compute for checkout</h3>
+<p>Given the team's size and lack of Kubernetes experience, which compute option fits the checkout service?</p>
+<details><summary>Hint</summary><p>Re-read the requirement about team size and experience — it rules out one popular-sounding answer.</p></details>
+<details><summary>Check your answer</summary><p>Cloud Run (or App Engine). Both run in multiple regions behind a global load balancer for the availability requirement, with far less operational burden than GKE for a six-person team with no Kubernetes background.</p></details>
+</div>
+<div class="ex"><h3>2. Analytics over five years of data</h3>
+<p>Which service fits "ad-hoc SQL over five years of history, in seconds"?</p>
+<details><summary>Check your answer</summary><p>BigQuery. It's purpose-built for exactly this: large historical datasets, ad-hoc analytical SQL, fast results — not a transactional database.</p></details>
+</div>
+<div class="ex"><h3>3. Payment data encryption</h3>
+<p>Which approach satisfies "Nimbus controls the keys, not just Google's defaults"?</p>
+<details><summary>Check your answer</summary><p>Customer-Managed Encryption Keys (CMEK) via Cloud KMS — Nimbus controls key creation, rotation and revocation, while Google still performs the encryption.</p></details>
+</div>
+<div class="ex"><h3>4. Surviving a full region failure</h3>
+<p>How do you architect checkout to survive an entire region going down?</p>
+<details><summary>Hint</summary><p>This needs both a compute answer and a data answer — one isn't enough on its own.</p></details>
+<details><summary>Check your answer</summary><p>Deploy the checkout service in at least two regions behind a Global External Load Balancer, with health checks driving automatic failover. Back it with a database that replicates across regions with a tested RPO/RTO (Spanner, or Cloud SQL cross-region replicas with a documented promotion plan) — compute redundancy alone doesn't help if the database is single-region.</p></details>
+</div>
+<div class="ex"><h3>5. Per-team cost visibility</h3>
+<p>How does Finance get monthly cost broken out by team, to the project level?</p>
+<details><summary>Check your answer</summary><p>A folder per team (or similar project structure) with consistent labeling, and the billing export enabled to BigQuery so Finance can query and build their own cost dashboards by project/label.</p></details>
+</div>
+</article>
+
+<article id="practice-exam" data-ch="6" data-t="Practice exam: mixed questions">
+<h2>Practice exam: mixed questions</h2>
+<p class="lead">Ten questions, mixed across all six domains, in exam style. No hints on these — the real thing won't have any either.</p>
+<div class="quiz" data-a="1">
+<h3>1. Which service is relational, globally distributed, and strongly consistent?</h3>
+<button>Cloud SQL</button>
+<button>Cloud Spanner</button>
+<button>Firestore</button>
+<p class="why" hidden>Cloud SQL is regional. Spanner is the only one that's relational, horizontally scalable, and globally strongly consistent.</p>
+</div>
+<div class="quiz" data-a="2">
+<h3>2. A service account should be granted:</h3>
+<button>The broadest role available, to avoid future permission errors</button>
+<button>Owner, so it never gets blocked</button>
+<button>Only the permissions it needs for its specific job</button>
+<p class="why" hidden>Least privilege — the core IAM principle tested throughout the exam.</p>
+</div>
+<div class="quiz" data-a="0">
+<h3>3. A company must vacate a data center in six weeks with no time to redesign anything. Best migration strategy?</h3>
+<button>Rehost</button>
+<button>Refactor</button>
+<p class="why" hidden>A hard deadline with no redesign time is the textbook rehost (lift-and-shift) case.</p>
+</div>
+<div class="quiz" data-a="1">
+<h3>4. Malicious traffic from one country is hitting your public app behind a global load balancer. What do you configure?</h3>
+<button>A VPC firewall rule</button>
+<button>A Cloud Armor security policy</button>
+<button>A new subnet</button>
+<p class="why" hidden>Cloud Armor sits at the load balancer edge and can filter by criteria like geography — a VPC firewall rule operates at a different layer and isn't the right tool here.</p>
+</div>
+<div class="quiz" data-a="1">
+<h3>5. RPO measures:</h3>
+<button>How long until service is restored</button>
+<button>How much data you can afford to lose, in time</button>
+<button>Monthly cost of the recovery environment</button>
+<p class="why" hidden>RPO = Recovery Point Objective = acceptable data loss, measured in time. RTO is the restore-time one.</p>
+</div>
+<div class="quiz" data-a="0">
+<h3>6. A team needs to deploy containers with zero server or cluster management. Best fit?</h3>
+<button>Cloud Run</button>
+<button>GKE Standard</button>
+<button>Compute Engine with Docker installed</button>
+<p class="why" hidden>Cloud Run is fully serverless — no nodes, no cluster to manage, unlike GKE Standard or self-managed Compute Engine.</p>
+</div>
+<div class="quiz" data-a="0">
+<h3>7. An architecture review finds an application's service account has the Owner role. This is:</h3>
+<button>A least-privilege violation — scope it down to exactly what the app needs</button>
+<button>Standard practice and not a concern</button>
+<p class="why" hidden>Owner on an application service account is one of the most common real findings (and exam red flags) — it should be scoped to a predefined or custom role matching its actual job.</p>
+</div>
+<div class="quiz" data-a="1">
+<h3>8. IAM policy change history must be kept for 7 years for an audit. The default Cloud Logging retention is:</h3>
+<button>7 years, matching most compliance needs</button>
+<button>Much shorter — you need an export to a long-term sink</button>
+<p class="why" hidden>Default retention is measured in weeks; any multi-year requirement needs an explicit export to BigQuery or Cloud Storage.</p>
+</div>
+<div class="quiz" data-a="2">
+<h3>9. A workload runs 24/7 with steady, predictable usage for the next three years. Best cost lever?</h3>
+<button>Spot VMs</button>
+<button>On-demand pricing</button>
+<button>Committed Use Discounts</button>
+<p class="why" hidden>Steady, predictable, long-term usage is exactly what Committed Use Discounts are priced for.</p>
+</div>
+<div class="quiz" data-a="1">
+<h3>10. "Push a small percentage of traffic to a new version, watch its error rate, and automatically roll back if it degrades" describes:</h3>
+<button>A blue/green deployment</button>
+<button>A canary deployment</button>
+<button>A rehost migration</button>
+<p class="why" hidden>Gradual traffic + automatic rollback on a degraded signal is the definition of a canary deployment, distinct from an all-at-once blue/green cutover.</p>
+</div>
+</article>
+
+<article id="exam-tips" data-ch="6" data-t="Exam-day hints and final checklist">
+<h2>Exam-day hints and final checklist</h2>
+<p class="lead">A few habits that matter more than any single fact.</p>
+<h3>Hints you can use during the real exam</h3>
+<ul>
+<li><b>Eliminate first.</b> At least one option usually violates an explicit, stated constraint — cross it off before comparing the rest.</li>
+<li><b>Prefer the managed option</b> when a requirement mentions a small team or "minimize operations," unless something explicitly rules it out.</li>
+<li><b>Watch for two correct-sounding answers</b> that differ only in scope (regional vs. global, project vs. organization) — re-read the requirement for exactly that detail.</li>
+<li><b>Budget your time</b> — case-study questions take longer; don't let one question eat the time for five easier ones.</li>
+</ul>
+<h3>Use Claude as a study partner</h3>
+<p>Active recall — explaining an idea out loud, or defending an answer — sticks better than re-reading. Try asking Claude to quiz you on a domain you're shaky on:</p>
+<pre class="ask">Quiz me on Google Cloud Professional Architect exam domain 3 (security and compliance).
+Ask me one scenario-based question at a time, don't give the answer until I respond, and tell me which exact requirement in your scenario pointed to it.</pre>
+<div class="stage"><h3>Are you ready?</h3><div id="fin"></div><p class="cap" id="finout" aria-live="polite"></p></div>
+<h3>Go further</h3>
+<ul>
+<li><a href="https://cloud.google.com/certification/cloud-architect">Official Professional Cloud Architect certification page</a> — read the real, published case studies here before exam day.</li>
+<li><a href="https://cloud.google.com/architecture/framework">Google Cloud Architecture Framework</a></li>
+<li><a href="https://academy.claude.com/">Claude Academy</a>, with free courses such as Claude Code 101</li>
+</ul>
+</article>
+
+</div></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const CH=[['Scoping the architecture','Requirements, compute choices and data/storage choices.'],['Provisioning the infrastructure','Networking, IAM and infrastructure as code.'],['Security and compliance','Shared responsibility, data protection and audits.'],['Optimizing cost and process','Cost control and migration strategy, the 6 Rs.'],['Managing implementation','CI/CD and messaging/integration on Google Cloud.'],['Ensuring reliability','SLOs, observability, backup and disaster recovery.'],['Case study and practice exam','A full scenario, a mixed practice exam, and exam-day hints.']];
+const arts=$$('article'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const KEY='gcp-arch-course-v1';let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+
+/* step player shared by all animations */
+function player(el,view,n,draw,ms=2600,loop=false){
+  let i=0,t=0;const c=document.createElement('div');c.className='ctl';
+  c.innerHTML='<button class="main">Play</button><button>Next step</button><span></span>';
+  el.append(view,c);const [p,nx]=$$('button',c),s=$('span',c);
+  const show=k=>{i=k;draw(i);s.textContent=`Step ${i+1} of ${n}`;if(!t)p.textContent=i===n-1?'Replay':'Play'};
+  const stop=()=>{clearInterval(t);t=0;p.textContent=i===n-1?'Replay':'Play'};
+  const play=()=>{if(i===n-1)show(0);t=setInterval(()=>{if(i===n-1){if(loop)return show(0);return stop()}show(i+1);if(i===n-1&&!loop)stop()},ms);p.textContent='Pause'};
+  p.onclick=()=>t?stop():play();nx.onclick=()=>{stop();show((i+1)%n)};
+  show(0);el.api={start(){show(0);if(!calm&&!t)play()},stop};
+}
+const div=(c)=>{const d=document.createElement('div');d.className=c;return d};
+
+/* troubleshooting loop: think / act / observe / done? */
+const LOOPS={
+scale:{g:'Fix the scaling bottleneck',s:['Checkout is slow under load. Check instance health.','Open Cloud Monitoring: CPU and load balancer backend latency.','CPU is pegged at 100% on a fixed-size managed instance group.','Found the cause, not fixed yet.','There is no autoscaling policy attached to the group.','Attach an autoscaling policy targeting 60% CPU utilization.','New instances spin up and latency drops back to normal.','Fixed. Document the policy in the architecture doc.']},
+costspike:{g:'Find the cost spike',s:['This month\'s bill is 3x normal. Check the billing export.','Query the BigQuery billing export, grouped by project and SKU.','One dev project accounts for 70% of the increase.','Found where, not why yet.','A forgotten high-memory instance has been running idle for three weeks.','Stop the instance, add a budget alert for that project.','Daily spend for that project drops back to near zero.','Fixed. Recommend labels and budget alerts on every project.']},
+outage:{g:'Handle a regional outage',s:['The primary region is unreachable. Check load balancer health.','Open Cloud Monitoring\'s uptime checks for both regions.','Backend health checks are failing only in the primary region.','Confirmed: a regional failure, not a single service.','Traffic should already be shifting to the healthy region.','Verify the global load balancer is routing 100% of traffic to the secondary region.','Error rate in the secondary region is normal; users are unaffected.','Handled. The multi-region design did its job — write the postmortem.']}};
+function loop(el){
+  const D=LOOPS[el.dataset.loop],N=[['Think',200,70],['Act',330,200],['Observe',200,330],['Done?',70,200]];
+  const v=div('loop');v.innerHTML=`<svg viewBox="0 0 400 400" role="img" aria-label="A loop: think, act, observe, check if done"><circle cx="200" cy="200" r="130" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><g class="orb"><circle cx="200" cy="70" r="66" fill="none" stroke="currentColor" stroke-width="4"/></g>${N.map(a=>`<circle class="n" cx="${a[1]}" cy="${a[2]}" r="55" stroke="currentColor" stroke-width="3"/><text x="${a[1]}" y="${a[2]+7}" text-anchor="middle" font-size="21" font-weight="600">${a[0]}</text>`).join('')}<text x="200" y="192" text-anchor="middle" font-size="16" fill="currentColor">Goal</text><text x="200" y="216" text-anchor="middle" font-size="19" font-weight="600" fill="currentColor">${D.g}</text></svg><ul class="log"></ul>`;
+  const c=$$('.n',v),t=$$('text',v),l=$('.log',v),o=$('.orb',v);
+  player(el,v,D.s.length,i=>{o.style.transform=`rotate(${i*90}deg)`;c.forEach((x,k)=>{const on=k===i%4;x.style.fill=on?'var(--on)':'var(--field)';t[k].style.fill=on?'var(--field)':'var(--on)'});
+    if(i&&l.children.length===i)l.insertAdjacentHTML('beforeend',`<li><b>${N[i%4][0]}</b>${D.s[i]}</li>`);
+    else l.innerHTML=D.s.slice(0,i+1).map((s,k)=>`<li><b>${N[k%4][0]}</b>${s}</li>`).join('')},2300,true);
+}
+/* flows */
+const FLOWS={
+shared:[['Facilities & network','Host & hypervisor','OS & runtime','Your app & data'],[[0,'Google always owns physical security, the network backbone and the hardware.'],[1,'On Compute Engine, Google patches the hypervisor — you still manage the guest OS yourself.'],[2,'On a managed service like Cloud Run or Cloud SQL, Google also manages the OS and runtime patching.'],[3,'Whatever the service, you always own your application logic, your data, and who has access to it.']]],
+iamflow:[['Request','Policy evaluation','Resource'],[[0,'A user or service account asks to perform an action on a resource.'],[1,'IAM evaluates every policy binding on the resource, its project, its folder, and the organization above it.'],[2,'If any binding at any level allows the action, it\'s permitted — allow policies are additive up the hierarchy.']]],
+cicdflow:[['Commit','Cloud Build','Artifact Registry','Deploy'],[[0,'A push to the repository triggers a build.'],[1,'Cloud Build runs tests, builds a container image, and runs any required checks.'],[2,'A passing image is pushed to Artifact Registry, tagged with the commit SHA.'],[3,'A deploy step rolls that exact image out to Cloud Run, GKE, or wherever it runs.']]],
+bluegreen:[['Old version','New version','Traffic'],[[0,'Before a release, 100% of traffic goes to the old version.'],[1,'The new version is deployed alongside it, fully live but receiving no traffic yet.'],[2,'Traffic cuts over — all at once (blue/green) or gradually with monitoring (canary) — and the old version stays ready for instant rollback.']]],
+dr:[['Primary region','Replication','Secondary region'],[[0,'Normal operation: all traffic and writes go to the primary region.'],[1,'Data continuously replicates to the secondary region — how far behind it can be is your RPO.'],[2,'On failover, traffic shifts to the secondary region — how long that takes is your RTO.']]]};
+function flow(el){
+  const [N,S]=FLOWS[el.dataset.flow],v=document.createElement('div');v.innerHTML=`<div class="flow">${N.map(n=>`<div>${n}</div>`).join('')}<i></i></div><p class="cap" aria-live="polite"></p>`;
+  const f=$('.flow',v),b=$$('.flow>div',v),d=$('i',v),p=$('.cap',v);let cur=0;
+  const put=()=>{const x=b[cur];d.style.transform=`translate(${x.offsetLeft+x.offsetWidth/2-9}px,${x.offsetTop-9}px)`};
+  player(el,v,S.length,i=>{cur=S[i][0];b.forEach((x,k)=>x.classList.toggle('on',k===cur));put();p.innerHTML=S[i][1]},3600);
+  const ro=new ResizeObserver(put);ro.observe(f)}
+/* terminal */
+const TERMS={
+gcloudcompute:[['u','$ gcloud compute instance-groups managed describe web-mig --zone=us-central1-a'],['t','targetSize: 1\nautoscalingPolicy: (none)'],['o','Only one instance, and no autoscaling policy is attached — that explains the pegged CPU.'],['u','$ gcloud compute instance-groups managed set-autoscaling web-mig --max-num-replicas=10 --target-cpu-utilization=0.6 --zone=us-central1-a'],['t','Updated [web-mig].'],['o','Autoscaling is attached. New instances will join automatically as CPU rises.']],
+gcloudiam:[['u','$ gcloud projects get-iam-policy my-project --flatten="bindings[].members" --filter="bindings.members:user:dev@example.com"'],['t','role: roles/viewer'],['o','This user only has Viewer — that\'s why the deploy command was denied.'],['u','$ gcloud projects add-iam-policy-binding my-project --member="user:dev@example.com" --role="roles/run.developer"'],['t','Updated IAM policy for project [my-project].'],['o','Granted exactly the role needed for this job — not Editor, not Owner.']],
+bq:[['u','$ bq query --use_legacy_sql=false "SELECT project.id, SUM(cost) FROM billing_export.gcp_billing_export_v1 GROUP BY 1 ORDER BY 2 DESC LIMIT 5"'],['t','project.id          f0_\nplayground-dev      4123.56\nprod-web              812.10'],['o','One dev project is costing five times more than production — exactly where to look next.']],
+terraform:[['u','$ terraform plan'],['t','  # google_compute_instance.web will be created\n  + machine_type = "e2-standard-4"'],['o','The plan shows exactly one new resource — nothing existing is touched. Safe to apply.'],['u','$ terraform apply -auto-approve'],['t','google_compute_instance.web: Creation complete after 24s'],['o','Applied. The same plan, run again, would show "no changes" — that\'s idempotency.']]};
+function term(el){const S=TERMS[el.dataset.term],v=div('term');v.tabIndex=0;player(el,v,S.length,i=>{const h=s=>`<div class="${s[0]}">${s[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</div>`;if(i&&v.children.length===i)v.insertAdjacentHTML('beforeend',h(S[i]));else v.innerHTML=S.slice(0,i+1).map(h).join('');v.scrollTop=v.scrollHeight},1900)}
+$$('.play').forEach(e=>{const d=e.dataset;d.loop?loop(e):d.flow?flow(e):term(e)});
+
+/* choice buttons */
+const choose=(box,items,fn,start=0)=>{box.innerHTML=items.map(t=>`<button aria-pressed="false">${t}</button>`).join('');const b=$$('button',box),go=i=>{b.forEach((x,k)=>x.setAttribute('aria-pressed',k===i));fn(i)};b.forEach((x,i)=>x.onclick=()=>go(i));go(start)};
+const CW=[['Lift-and-shift a legacy app that needs a specific OS kernel module','<b>Compute Engine.</b> Full control over the OS — the only option when you need kernel-level customization.'],['A stateless HTTP API with spiky traffic, team wants minimal ops','<b>Cloud Run.</b> Scales to zero, no servers to patch, pay only while handling requests.'],['A complex microservices platform needing custom scheduling and multi-cloud portability','<b>GKE.</b> Full Kubernetes control, portable across clouds, worth the added operational cost.'],['A simple internal CRUD app, small team, no container experience','<b>App Engine.</b> Fully managed, deploys straight from source, least new tooling to learn.']];
+choose($('#computepick'),CW.map(w=>w[0]),i=>$('#computeout').innerHTML=CW[i][1]);
+const DW=[['Strongly consistent, globally distributed relational data, 99.999% target','<b>Cloud Spanner.</b> The only managed relational database that scales horizontally across regions with strong consistency.'],['A mobile app that needs realtime sync and offline support','<b>Firestore.</b> Built-in realtime listeners and offline persistence for mobile/web clients.'],['Ad-hoc analytics over billions of rows of historical events','<b>BigQuery.</b> A columnar warehouse built for scanning huge datasets, not transactional updates.'],['A simple regional web app\'s relational backend, team knows MySQL','<b>Cloud SQL.</b> Managed MySQL/PostgreSQL — the simplest fit when Spanner\'s scale isn\'t needed.'],['Infrequently accessed backups kept for 7 years for compliance','<b>Cloud Storage, Archive class.</b> Lowest cost per GB for data you rarely, if ever, read back.']];
+choose($('#datapick'),DW.map(w=>w[0]),i=>$('#dataout').innerHTML=DW[i][1]);
+
+/* final checklist, saved */
+{const F=['I can map a scenario sentence to a non-functional requirement','I can justify a compute and a storage choice in one sentence each','I know what shifts and what never shifts in the shared responsibility model','I can tell RPO and RTO apart without hesitating','I got at least 8 of 10 on the mixed practice exam'];done._fin=done._fin||[];
+$('#fin').innerHTML=F.map((f,i)=>`<label style="display:flex;gap:12px;align-items:center;min-height:44px"><input type="checkbox" id="fin${i}" style="width:22px;height:22px;flex:none;accent-color:var(--on)"${done._fin[i]?' checked':''}><span>${f}</span></label>`).join('');
+const d=()=>{const n=$$('#fin input').filter(x=>x.checked).length;$('#finout').innerHTML=n===F.length?'<b>You\'re in good shape.</b> Re-read the official case studies once, then book the exam.':`${n} of ${F.length} complete.`};
+$('#fin').onchange=()=>{done._fin=$$('#fin input').map(x=>x.checked);save();d()};d()}
+
+/* copy, quizzes */
+$$('article pre.ask:not(#built),article pre.cmd').forEach(p=>{const r=div('row copy');r.style.marginBottom='18px';r.innerHTML=`<button>Copy${p.matches('.ask')?' prompt':''}</button>`;p.after(r);const b=$('button',r),t=b.textContent;
+b.onclick=async()=>{try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied'}catch(e){const s=getSelection();s.selectAllChildren(p);b.textContent='Selected, now press Ctrl+C or Cmd+C'}setTimeout(()=>b.textContent=t,2200)}});
+$$('.quiz').forEach(q=>{const b=$$('button',q),a=+q.dataset.a,w=$('.why',q);w.setAttribute('aria-live','polite');const txt=w.innerHTML;b.forEach((x,i)=>x.onclick=()=>{x.classList.add(i===a?'yes':'no');w.hidden=false;w.innerHTML=i===a?'<b>Correct.</b> '+txt:'<b>Not quite.</b> Try another answer.'})});
+
+/* navigation */
+arts.forEach((a,i)=>{const c=document.createElement('p');c.className='crumb';c.textContent=`Chapter ${+a.dataset.ch+1}: ${CH[a.dataset.ch][0]}`;a.prepend(c);$('h2',a).tabIndex=-1;
+const n=div('next');n.innerHTML=(i?'<button>Previous</button>':'<span></span>')+`<button class="main">${i<arts.length-1?'Mark done and continue':'Finish the course'}</button>`;a.append(n);
+if(i)$('button',n).onclick=()=>location.hash=arts[i-1].id;$('.main',n).onclick=()=>{done[a.id]=1;save();nav();location.hash=i<arts.length-1?arts[i+1].id:''}});
+const links=(c,cur)=>arts.filter(a=>+a.dataset.ch===c).map(a=>[a,`<a href="#${a.id}"${done[a.id]?' class="ok"':''}${a.id===cur?' aria-current="page"':''}><span class="tick"></span><span>${a.dataset.t}${done[a.id]?'<span style="position:absolute;clip-path:inset(50%)"> (done)</span>':''}</span></a>`][1]);
+function setCollapseLabel(){const b=$('#collapseAll');if(!b)return;const allOpen=$$('#side details').every(d=>d.open);b.textContent=allOpen?'▾':'▸';const label=allOpen?'Collapse all chapters':'Expand all chapters';b.title=label;b.setAttribute('aria-label',label)}
+function nav(){const cur=location.hash.slice(1);done._collapsed=done._collapsed||[];
+$('#side').innerHTML='<div class="side-head"><strong>Contents</strong><span class="row"><button id="collapseAll" type="button"></button><button id="sideClose" type="button" title="Close" aria-label="Close contents menu">✕</button></span></div>'
++CH.map((c,i)=>`<details data-i="${i}"${done._collapsed.includes(i)?'':' open'}><summary>${i+1}. ${c[0]}</summary>${links(i,cur).join('')}</details>`).join('');
+$('#map').innerHTML=CH.map((c,i)=>`<section><div><h3>${i+1}. ${c[0]}</h3><p>${c[1]}</p></div><ul>${links(i).map(l=>`<li>${l}</li>`).join('')}</ul></section>`).join('');
+const n=arts.filter(a=>done[a.id]).length;$('#ptxt').textContent=innerWidth<520?`${n}/${arts.length}`:`${n} of ${arts.length} done`;$('#prog b').style.width=n/arts.length*100+'%';
+const nx=arts.find(a=>!done[a.id]);$('#start').textContent=n===0?'Start lesson one':nx?'Continue: '+nx.dataset.t:'Start again from lesson one';$('#start').onclick=()=>location.hash=(nx||arts[0]).id;
+$$('#side details').forEach(d=>d.ontoggle=()=>{const i=+d.dataset.i;done._collapsed=done._collapsed.filter(x=>x!==i);if(!d.open)done._collapsed.push(i);save();setCollapseLabel()});
+$('#collapseAll').onclick=()=>{const allOpen=$$('#side details').every(d=>d.open);$$('#side details').forEach(d=>d.open=!allOpen);done._collapsed=allOpen?CH.map((_,i)=>i):[];save();setCollapseLabel()};
+setCollapseLabel();
+$('#sideClose').onclick=closeSide}
+const menu=$('#menu'),side=$('#side'),course=$('#course'),reopen=$('#reopen'),shut=()=>{side.classList.remove('open');menu.setAttribute('aria-expanded',false)};
+menu.onclick=()=>menu.setAttribute('aria-expanded',side.classList.toggle('open'));
+side.onclick=e=>{if(e.target.closest('a'))shut()};
+function closeSide(){if(innerWidth<900){shut();return}course.classList.add('side-closed');side.classList.add('closed');reopen.hidden=false}
+function openSide(){course.classList.remove('side-closed');side.classList.remove('closed');reopen.hidden=true}
+reopen.onclick=openSide;
+function route(first){const a=arts.find(x=>x.id===location.hash.slice(1));
+$('#home').hidden=!!a;$('#lessons').hidden=!a;$('#course').style.gridTemplateColumns=a?'':'0 0';side.style.visibility=a||innerWidth<900?'':'hidden';$('#course').style.height=a?'':'0';$('#course').style.overflow=a?'':'hidden';
+arts.forEach(x=>x.hidden=x!==a);$$('.play').forEach(p=>p.api.stop());nav();shut();
+const p=$('.play',a||$('#home'));if(p)p.api.start();
+if(!first){const up=()=>scrollTo(0,0);up();requestAnimationFrame(up);if(a)$('h2',a).focus({preventScroll:true});}
+const c=$('#side [aria-current]');if(c&&innerWidth>=900)side.scrollTop=Math.max(0,c.offsetTop-200)}
+addEventListener('hashchange',()=>route());route(true);
+}
+</script>
+</body></html>
