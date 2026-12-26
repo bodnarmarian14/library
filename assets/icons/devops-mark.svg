@@ -1,12 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Three connected nodes, representing networked systems">
-  <g stroke="#d97757" stroke-width="14" stroke-linecap="round" fill="none">
-    <path d="M100 48 L45 142"/>
-    <path d="M100 48 L155 142"/>
-    <path d="M45 142 L155 142"/>
-  </g>
-  <g fill="#d97757">
-    <circle cx="100" cy="40" r="26"/>
-    <circle cx="38" cy="150" r="26"/>
-    <circle cx="162" cy="150" r="26"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" role="img" aria-label="An infinity loop, representing the continuous DevOps cycle">
+  <text x="100" y="50" text-anchor="middle" dominant-baseline="central"
+        font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900"
+        font-size="130" fill="#d97757">∞</text>
 </svg>
