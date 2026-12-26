@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="A continuous delivery cycle, two arrows chasing each other">
+  <g fill="none" stroke="#d97757" stroke-width="18" stroke-linecap="round">
+    <path d="M44 72 A56 56 0 0 1 150 56"/>
+    <path d="M156 128 A56 56 0 0 1 50 144"/>
+  </g>
+  <g fill="#d97757">
+    <path d="M150 56 l26 -14 l2 30 z"/>
+    <path d="M50 144 l-26 14 l-2 -30 z"/>
+  </g>
+</svg>

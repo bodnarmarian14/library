@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>DevOps Advanced: Production Kubernetes & SRE</title>
+<meta name="claude:search" content="An advanced, interactive course on running production platforms: Kubernetes at production scale with Helm, RBAC, Ingress, autoscaling and StatefulSets; observability with Prometheus, Grafana, centralized logging and distributed tracing; Kubernetes networking and service mesh; DevSecOps with policy as code and supply chain security; SRE practices including on-call, incident management, postmortems and chaos engineering; platform engineering and golden paths; and a certification/learning roadmap. A continuation of DevOps Foundations and DevOps Intermediate.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0a);--ink:light-dark(#0a0a0a,#f2f2f2);--field:light-dark(#fbe3d6,#2a1710);--on:light-dark(#0a0a0a,#f3a983);--soft:light-dark(#f2f2f2,#191919);--mute:light-dark(#555,#adadad);--line:light-dark(#d4d4d4,#363636);--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--head:'Space Grotesk',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0;text-wrap:balance}
+p,ul,ol{margin:0 0 1em;max-width:88ch}li{margin-bottom:.4em}a{color:inherit;text-underline-offset:3px}
+button{font:600 15px/1.2 Inter,system-ui,sans-serif;color:inherit;background:none;border:1.5px solid var(--ink);border-radius:8px;padding:0 16px;min-height:44px;cursor:pointer}
+button[aria-pressed=true],button.main{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+code{font-family:var(--mono);font-size:.88em;background:var(--soft);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}
+pre{font:14px/1.55 var(--mono);background:var(--soft);padding:16px;border-radius:8px;margin:0 0 1em;overflow-x:auto}
+pre.ask{white-space:pre-wrap;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#top{min-height:65px;display:flex;gap:16px;align-items:center;padding:10px max(4vw,16px);border-bottom:1.5px solid var(--ink);position:sticky;top:0;background:var(--bg);z-index:5}
+#top a{font:700 18px var(--head);text-decoration:none;white-space:nowrap}
+#toLibrary{font:600 14px Inter,system-ui,sans-serif!important;color:var(--mute);padding-right:16px;margin-right:2px;border-right:1px solid var(--line)}
+#toLibrary:hover{color:var(--ink)}
+#prog{flex:1;display:flex;gap:10px;align-items:center;justify-content:flex-end;font-size:14px;color:var(--mute);white-space:nowrap}
+#prog i{display:block;width:min(160px,22vw);height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+#prog b{display:block;height:100%;width:0;background:var(--ink);transition:width .4s}
+#home .hero{background:var(--field);color:var(--on);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:4vw;align-items:center;padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.hero h1{font-size:clamp(34px,5vw,52px);margin-bottom:18px}.hero p{font-size:18px;max-width:44ch}
+.loop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.loop svg{width:100%;height:auto;display:block}.loop .log{margin:0;padding:0;list-style:none;font:14px/1.45 var(--mono);height:300px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.loop .log li{margin:0;padding:7px 0;border-top:1px solid currentColor;animation:in .35s}.loop .log b{display:block;font-family:Inter,sans-serif}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.loop circle,.loop text{transition:fill .3s}.loop .orb{transform-origin:200px 200px;transition:transform .8s cubic-bezier(.6,0,.3,1)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:14px}.ctl button{border-color:currentColor}.ctl button.main{background:var(--on);color:var(--field);border-color:var(--on)}
+@media(max-width:820px){#home .hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.loop{grid-template-columns:minmax(0,1fr)}.loop svg{max-width:300px;margin:auto}.loop .log{height:180px}}
+</style>
+<header id="top"><a id="toLibrary" href="../../index.html" title="Back to Library">← Library</a><a href="#">DevOps Advanced</a><span id="prog"><span id="ptxt"></span><i><b></b></i></span><button id="menu" aria-expanded="false">Lessons</button></header>
+<button id="reopen" hidden aria-label="Open contents menu">☰ Contents</button>
+
+<main id="home">
+<section class="hero"><div><h1>Production Kubernetes, observability and SRE</h1>
+<p>The step after Foundations and Intermediate: packaging and scaling Kubernetes workloads for real, a full observability stack, service mesh, policy as code and supply chain security, SRE practice (on-call, incidents, postmortems, chaos), platform engineering, and a roadmap for what to master next.</p>
+<div class="row"><button class="main" id="start">Start lesson one</button></div></div>
+<div class="play" data-loop="alertnoise"></div></section>
+<style>
+.map{padding:clamp(32px,5vw,64px) max(4vw,16px);max-width:1320px;margin:auto}.map h2{font-size:32px;margin-bottom:8px}
+.map section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 32px;border-top:2px solid var(--ink);padding:20px 0}
+.map h3{font-size:22px}.map section p{color:var(--mute);margin:6px 0 0;font-size:15.5px}
+.map ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:0 24px;max-width:none}
+.map li{margin:0}.map li a{display:flex;min-height:44px;align-items:center;text-decoration:none;gap:10px}.map li a:hover{text-decoration:underline}
+.tick{flex:none;width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%}.ok .tick{background:currentColor;box-shadow:inset 0 0 0 3px var(--bg)}
+@media(max-width:640px){.map section{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="map"><h2>What you will learn</h2><p>This continues from DevOps Foundations and DevOps Intermediate. Progress is saved in this browser.</p><div id="map"></div></div>
+</main>
+
+<style>
+#course{display:grid;grid-template-columns:280px minmax(0,1fr)}
+#course.side-closed{grid-template-columns:0 minmax(0,1fr)!important}
+#side{grid-column:1;border-right:1px solid var(--line);padding:16px 12px 60px max(2vw,16px);position:sticky;top:65px;height:calc(100vh - 65px);overflow-y:auto;font-size:15px}
+#lessons{grid-column:2}
+#side.closed{display:none}
+#side .side-head{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+#side .side-head strong{font:700 13px var(--head);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+#side .side-head .row{gap:6px}
+#side .side-head button{height:28px;width:28px;padding:0;font-size:14px;line-height:1;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:7px;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s,border-color .15s}
+#side .side-head button:hover{background:var(--soft);color:var(--ink);border-color:var(--mute)}
+#side details{margin:0}
+#side summary{list-style:none;cursor:pointer;font-weight:700;font-size:15px;min-height:36px;display:flex;align-items:center;gap:8px;padding:5px 4px;border-radius:6px}
+#side summary::-webkit-details-marker{display:none}
+#side summary::before{content:"▸";font-size:12px;flex:none;transition:transform .15s}
+#side details[open]>summary::before{transform:rotate(90deg)}
+#side summary:hover{background:var(--soft)}
+#side h3{font-size:15px;margin:18px 0 4px}#side a{display:flex;gap:10px;align-items:center;min-height:38px;padding:5px 8px 5px 26px;text-decoration:none;border-radius:6px;line-height:1.3}#side .tick{width:14px;height:14px}
+#side a:hover{background:var(--soft)}#side a[aria-current]{background:var(--field);color:var(--on);font-weight:600}
+#reopen{position:fixed;top:78px;left:0;z-index:4;border-radius:0 8px 8px 0;border-left:0;background:var(--bg)}
+article{padding:clamp(24px,4vw,52px) max(4vw,16px) 72px;max-width:1240px;margin-inline:auto}
+article>h2{font-size:clamp(32px,4.4vw,46px);margin-bottom:16px}article>h2:focus-visible{outline:0}article{scroll-margin-top:200px}article .lead{font-size:19px;line-height:1.5}article h3{font-size:23px;margin:34px 0 12px}
+.crumb{color:var(--mute);font-size:15px;margin-bottom:10px}
+.stage{background:var(--field);color:var(--on);border-radius:12px;padding:clamp(16px,3vw,28px);margin:26px 0}.stage h3{margin:0 0 14px;font-size:20px}.stage p{margin:12px 0 0}.stage .note{font-size:14px}.stage button{border-color:currentColor}.stage button[aria-pressed=true]{background:var(--on);color:var(--field)}
+.stage code{background:none;padding:0}
+.flow{position:relative;display:flex;gap:clamp(10px,3vw,36px)}.flow>div{flex:1;border:1.5px solid currentColor;border-radius:8px;padding:14px 8px;text-align:center;font-weight:600;font-size:15px;line-height:1.25;display:flex;align-items:center;justify-content:center;min-height:76px;transition:background .3s,color .3s}
+.flow>div.on{background:var(--on);color:var(--field)}.flow>i{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--on);border:3px solid var(--field);left:0;top:0;transition:transform .7s cubic-bezier(.6,0,.3,1)}
+.cap{min-height:3.3em;font-size:16.5px}@media(max-width:560px){.cap{min-height:5em}}
+.term{background:#0a0a0a;color:#eee;font:14px/1.6 var(--mono);border-radius:8px;padding:16px;height:300px;overflow:auto}.term div{animation:in .3s;white-space:pre-wrap;overflow-wrap:anywhere}.term .u{color:#f3a983;font-weight:600}.term .t{color:#a5a5a5}
+.bar{display:grid;grid-template-columns:minmax(84px,130px) minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:15px}.bar i{display:block;height:20px;border-radius:4px;background:var(--on);transition:width .6s;min-width:3px}.bar span:last-child{font-variant-numeric:tabular-nums}
+.ex{border:2px solid var(--ink);border-radius:12px;padding:clamp(16px,3vw,28px);margin:36px 0 24px}.ex h3{margin:0 0 6px}.ex .where{font-size:15px;color:var(--mute)}details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}summary::before{content:"+";font:700 22px var(--head);margin-right:10px}details[open] summary::before{content:"–"}
+.quiz{background:var(--soft);border-radius:12px;padding:clamp(16px,3vw,28px)}.quiz h3{margin:0 0 6px}.quiz button{display:block;width:100%;text-align:left;padding:10px 14px;margin-top:8px;font-weight:500;line-height:1.4;background:var(--bg);border-color:var(--line)}.quiz .yes{background:var(--field);color:var(--on);border-color:currentColor}.quiz .no{text-decoration:line-through;color:var(--mute)}.quiz .why{margin:14px 0 0}
+.next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px 28px}.two h4{margin:0 0 6px;font:700 18px var(--head)}
+.tbl{overflow-x:auto;margin-bottom:1em}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.stage th,.stage td{border-color:currentColor}
+.copy{margin:-4px 0 0}
+.note-box{background:var(--soft);border-radius:10px;padding:14px 18px;font-size:15px;margin:0 0 1em}
+input[type=range]{width:100%;height:44px;accent-color:var(--on)}
+#menu{display:none}
+@media(max-width:899px){#course{grid-template-columns:minmax(0,1fr)}#menu{display:block}#reopen{display:none}#side{display:none;grid-column:1}#lessons{grid-column:1}#side.open{display:block;position:fixed;inset:65px 0 0;height:auto;background:var(--bg);z-index:4;border:0;padding-right:16px}#side a{min-height:44px}#prog i{display:none}}
+@media(max-width:560px){.flow{flex-direction:column;gap:14px}.flow>div{min-height:50px;padding:10px}.bar{grid-template-columns:78px minmax(0,1fr) auto}table{font-size:14px}}
+</style>
+<div id="course"><nav id="side" aria-label="Lessons"></nav><div id="lessons">
+
+<article id="k8s-helm" data-ch="0" data-t="Packaging with Helm">
+<h2>Packaging with Helm</h2>
+<p class="lead">Hand-writing every YAML file for every environment doesn't scale. Helm packages Kubernetes manifests into something reusable.</p>
+<div class="play" data-flow="helmflow"></div>
+<div class="play" data-term="helminstall"></div>
+<p>A <b>chart</b> is a templated set of manifests; a <b>values file</b> fills in the specifics (image tag, replica count, resource limits) per environment. <code>helm install</code> renders the templates with those values and applies the result — one chart, many environments.</p>
+<div class="quiz" data-a="1">
+<h3>Staging and production need the same application, different replica counts and resource limits. With Helm, what differs between them?</h3>
+<button>Two separate charts, mostly duplicated</button>
+<button>One chart, two different values files</button>
+<p class="why" hidden>The whole point of templating is that the shape stays in one chart — only the values (replica count, limits, etc.) differ per environment.</p>
+</div>
+</article>
+
+<article id="k8s-rbac" data-ch="0" data-t="RBAC and multi-tenancy">
+<h2>RBAC and multi-tenancy</h2>
+<p class="lead">A shared cluster with multiple teams needs more access control than "everyone has admin."</p>
+<div class="play" data-flow="rbacflow"></div>
+<h3>The pieces</h3>
+<p>A <b>Role</b> (or <b>ClusterRole</b>) defines a set of permitted actions on resources. A <b>RoleBinding</b> (or <b>ClusterRoleBinding</b>) grants that role to a user, group, or service account. Namespaces are the usual tenancy boundary — a team's Role is scoped to their namespace, not the whole cluster.</p>
+<div class="quiz" data-a="0">
+<h3>A team should be able to manage Deployments in their own namespace, but nothing in anyone else's. What's the right scope?</h3>
+<button>A Role + RoleBinding scoped to their namespace</button>
+<button>A ClusterRole + ClusterRoleBinding, cluster-wide</button>
+<p class="why" hidden>A namespace-scoped Role and RoleBinding grant exactly that — access within one namespace, not cluster-wide, matching the actual requirement.</p>
+</div>
+</article>
+
+<article id="k8s-ingress" data-ch="0" data-t="Ingress controllers and traffic routing">
+<h2>Ingress controllers and traffic routing</h2>
+<p class="lead">Exposing dozens of services without a Load Balancer per service is what Ingress is for.</p>
+<p>An <b>Ingress</b> resource declares routing rules (host/path → service). An <b>Ingress controller</b> (nginx-ingress, a cloud-managed one, etc.) actually implements them — watching Ingress resources and configuring a real load balancer or proxy accordingly. Without a controller running, Ingress resources do nothing.</p>
+<div class="quiz" data-a="1">
+<h3>You create an Ingress resource for a new domain, but requests still 404. First thing to check?</h3>
+<button>Whether the Service exists</button>
+<button>Both — but first confirm an Ingress controller is actually running and watching that Ingress class</button>
+<p class="why" hidden>An Ingress resource with no controller watching it is inert. Confirming the controller is running (and that the Ingress uses the right class) comes before debugging the backend Service.</p>
+</div>
+</article>
+
+<article id="k8s-autoscaling" data-ch="0" data-t="Scaling at every layer">
+<h2>Scaling at every layer</h2>
+<p class="lead">"Autoscaling" in Kubernetes is really three different mechanisms, each solving a different layer of the problem.</p>
+<div class="tbl"><table><tr><th>Mechanism</th><th>Scales</th></tr>
+<tr><td>HPA (Horizontal Pod Autoscaler)</td><td>Number of Pod replicas, based on a metric like CPU or a custom metric</td></tr>
+<tr><td>VPA (Vertical Pod Autoscaler)</td><td>CPU/memory requests and limits of existing Pods</td></tr>
+<tr><td>Cluster Autoscaler</td><td>The number of underlying nodes, when Pods can't be scheduled anywhere</td></tr>
+</table></div>
+<div class="play" data-term="hpadescribe"></div>
+<div class="quiz" data-a="1">
+<h3>HPA wants to add 5 more Pod replicas, but there isn't enough node capacity in the cluster to schedule them. What resolves this?</h3>
+<button>HPA will wait forever — nothing else can help</button>
+<button>Cluster Autoscaler adds more nodes so the new Pods can be scheduled</button>
+<p class="why" hidden>HPA only controls replica count — it has no concept of node capacity. Cluster Autoscaler is the layer that reacts to unschedulable Pods by adding nodes.</p>
+</div>
+</article>
+
+<article id="k8s-statefulsets" data-ch="0" data-t="Stateful workloads">
+<h2>Stateful workloads</h2>
+<p class="lead">Most of Kubernetes assumes Pods are disposable and interchangeable. Databases and queues are neither.</p>
+<h3>StatefulSets</h3>
+<p>A <b>StatefulSet</b> gives each Pod a stable, predictable name and network identity (<code>app-0</code>, <code>app-1</code>...) and, paired with a <b>PersistentVolumeClaim</b> template, its own durable storage that follows it across restarts — unlike a Deployment, where any Pod is as good as any other.</p>
+<div class="quiz" data-a="0">
+<h3>A 3-node database cluster needs each node to keep its own identity and disk across restarts. Deployment or StatefulSet?</h3>
+<button>StatefulSet</button>
+<button>Deployment</button>
+<p class="why" hidden>Stable identity and per-Pod durable storage across restarts is exactly what StatefulSets are for — a plain Deployment treats all its Pods as interchangeable.</p>
+</div>
+</article>
+
+<article id="k8s-exercise" data-ch="0" data-t="Exercise: package and scale a service">
+<h2>Exercise: package and scale a service</h2>
+<p class="lead">Bring the chapter together.</p>
+<div class="ex"><h3>Exercise</h3>
+<p>Design the Kubernetes setup for a public web API: packaged with Helm, exposed via Ingress, scaled automatically under load, with a team-scoped RBAC boundary.</p>
+<details><summary>Hint</summary><p>Five separate pieces here — don't try to solve autoscaling and RBAC with the same object.</p></details>
+<details><summary>Check your answer</summary><p>A Helm chart with a values file per environment; an Ingress resource (with a controller already running) routing the public domain to the Service; an HPA targeting CPU or request rate on the Deployment; Cluster Autoscaler handling node capacity if needed; and a namespace-scoped Role/RoleBinding so the owning team can manage it without touching other namespaces.</p></details>
+</div>
+</article>
+
+<article id="metrics-prometheus" data-ch="1" data-t="Metrics and Prometheus">
+<h2>Metrics and Prometheus</h2>
+<p class="lead">Prometheus is the dominant metrics system in the Kubernetes ecosystem, built on one distinctive design choice.</p>
+<h3>The pull model</h3>
+<p>Instead of applications pushing metrics somewhere, Prometheus <b>scrapes</b> a <code>/metrics</code> endpoint on each target at a regular interval. This keeps instrumentation simple (just expose the endpoint) and makes Prometheus itself the one thing responsible for knowing what to collect and how often.</p>
+<div class="play" data-term="prometheusquery"></div>
+<div class="quiz" data-a="1">
+<h3>A new service exposes a <code>/metrics</code> endpoint but Prometheus has no data for it. What's most likely missing?</h3>
+<button>The application needs to push metrics to Prometheus directly</button>
+<button>A scrape target/config telling Prometheus this endpoint exists</button>
+<p class="why" hidden>Prometheus only collects from endpoints it's configured to scrape — exposing the endpoint isn't enough on its own, Prometheus must be told to pull from it.</p>
+</div>
+</article>
+
+<article id="dashboards-grafana" data-ch="1" data-t="Dashboards with Grafana">
+<h2>Dashboards with Grafana</h2>
+<p class="lead">Metrics without a way to see them are nearly useless day to day — Grafana is the near-universal visualization layer on top of Prometheus (and other sources).</p>
+<p>A good production dashboard answers a specific question at a glance — "is this service healthy right now" — rather than showing every metric that exists. The classic starting set for any service: request rate, error rate, and latency (often called the "RED" method), plus resource usage.</p>
+<div class="quiz" data-a="0">
+<h3>A team's main dashboard has 40 panels, and nobody can tell at a glance if the service is healthy. What's the likely fix?</h3>
+<button>A small, curated top-level view (request rate/error rate/latency) with the other 40 panels one click deeper</button>
+<button>Add even more panels for completeness</button>
+<p class="why" hidden>A dashboard that tries to show everything shows nothing clearly. A focused top-level view, with depth available on demand, is what actually gets glanced at during an incident.</p>
+</div>
+</article>
+
+<article id="logging-stack" data-ch="1" data-t="Centralized logging">
+<h2>Centralized logging</h2>
+<p class="lead">In a system with dozens of Pods that can be rescheduled at any time, <code>kubectl logs</code> on one Pod isn't a logging strategy.</p>
+<h3>Why centralize</h3>
+<p>Tools like Loki or the ELK stack collect logs from every container and make them searchable in one place, correlated by labels (service, namespace, Pod) — so a log line survives even after the Pod that wrote it is gone.</p>
+<h3>Structured logs</h3>
+<p>A log line like <code>{"level":"error","service":"checkout","order_id":123,"msg":"timeout"}</code> can be filtered and aggregated precisely. A free-text line saying roughly the same thing in prose can't be queried nearly as reliably.</p>
+<div class="quiz" data-a="1">
+<h3>Why prefer structured (JSON-style) logs over free-text log lines in a production system?</h3>
+<button>They're more readable by a human scrolling through them</button>
+<button>They can be reliably filtered and aggregated by field, across thousands of lines</button>
+<p class="why" hidden>Structured fields let a logging system filter and aggregate precisely (all errors for this order ID, across every service) — something free text makes unreliable.</p>
+</div>
+</article>
+
+<article id="tracing" data-ch="1" data-t="Distributed tracing">
+<h2>Distributed tracing</h2>
+<p class="lead">Metrics tell you something is slow. Logs tell you what one service said. Tracing tells you where the time actually went across a whole request.</p>
+<div class="play" data-flow="tracingflow"></div>
+<p>A <b>trace</b> represents one request's full journey; each hop (a service call) is a <b>span</b>, with a start time and duration. <b>OpenTelemetry</b> is the dominant vendor-neutral standard for producing this data, regardless of which backend eventually stores and displays it.</p>
+<div class="play" data-term="otelspan"></div>
+<div class="quiz" data-a="0">
+<h3>A request is slow, and five services were involved. Which tool pinpoints exactly which hop took the most time?</h3>
+<button>Distributed tracing — the spans show time spent per service in that one request</button>
+<button>A CPU metrics dashboard</button>
+<p class="why" hidden>Aggregate CPU metrics can't tell you about one specific slow request's path — tracing's per-request span breakdown is built exactly for this.</p>
+</div>
+</article>
+
+<article id="slo-practice" data-ch="1" data-t="Turning SLOs into real alerts">
+<h2>Turning SLOs into real alerts</h2>
+<p class="lead">An SLO written in a document and an SLO wired into actual alerting are very different things.</p>
+<p>A practical SLO-based alert doesn't just fire "error rate is above X right now" — it fires when the error budget is burning fast enough to exhaust it before the period ends (a "burn rate" alert). This distinguishes a brief blip from something that will actually breach the SLO if it continues.</p>
+<div class="quiz" data-a="1">
+<h3>Error rate spiked for 90 seconds and then returned to normal. Should this page someone, for a 30-day 99.9% SLO?</h3>
+<button>Yes, any error rate spike should page immediately</button>
+<button>Probably not — a well-tuned burn-rate alert accounts for a brief blip against a 30-day budget</button>
+<p class="why" hidden>A short blip barely dents a 30-day error budget. Burn-rate alerting is specifically designed to avoid paging for noise while still catching genuinely budget-threatening trends.</p>
+</div>
+</article>
+
+<article id="observability-exercise" data-ch="1" data-t="Exercise: design an observability stack">
+<h2>Exercise: design an observability stack</h2>
+<p class="lead">Put metrics, logs and traces together for one scenario.</p>
+<div class="ex"><h3>Exercise</h3>
+<p>A checkout service spans three microservices. Design how you'd detect, localize and diagnose a sudden latency increase.</p>
+<details><summary>Hint</summary><p>Each of the three signal types (metrics/logs/traces) answers a different one of "is something wrong," "what did it say," and "where exactly in the chain."</p></details>
+<details><summary>Check your answer</summary><p>A Grafana dashboard on request latency/error rate (backed by Prometheus) is how you'd first notice it. Distributed tracing narrows down which of the three services is actually slow. Centralized, structured logs for that specific service around that time window explain what it was doing. All three together, not any one alone, answer "is something wrong, where, and why."</p></details>
+</div>
+</article>
+
+<article id="cni-networking" data-ch="2" data-t="Kubernetes networking model">
+<h2>Kubernetes networking model</h2>
+<p class="lead">Kubernetes defines a networking model; a <b>CNI</b> (Container Network Interface) plugin actually implements it.</p>
+<p>The model's core rule: every Pod gets its own IP, and any Pod can reach any other Pod's IP directly, without NAT — regardless of which node either is on. Different CNI plugins (Calico, Cilium, and others) implement this with different underlying mechanisms, and some add network policy enforcement on top.</p>
+<div class="quiz" data-a="0">
+<h3>You want to restrict which Pods can talk to which other Pods, by label. What enforces this?</h3>
+<button>A NetworkPolicy, enforced by a CNI plugin that supports it</button>
+<button>This isn't possible in Kubernetes</button>
+<p class="why" hidden>NetworkPolicy resources declare the rule; a CNI plugin that supports NetworkPolicy enforcement is what actually applies it — not every CNI plugin does.</p>
+</div>
+</article>
+
+<article id="service-mesh" data-ch="2" data-t="What a service mesh adds">
+<h2>What a service mesh adds</h2>
+<p class="lead">A service mesh (Istio, Linkerd) sits on top of Kubernetes networking, adding capabilities per-service without changing application code.</p>
+<div class="play" data-flow="meshflow"></div>
+<h3>What it actually gives you</h3>
+<ul>
+<li><b>mTLS between services</b>, automatically, without each service implementing it.</li>
+<li><b>Fine-grained traffic shaping</b> — canary percentages, retries, timeouts, circuit breaking — at the infrastructure layer.</li>
+<li><b>Uniform observability</b> across every service that's part of the mesh, for free.</li>
+</ul>
+<h3>Do you need one</h3>
+<div class="row" id="meshpick"></div>
+<p id="meshout" class="cap" aria-live="polite"></p>
+<div class="quiz" data-a="1">
+<h3>A 4-service internal system with simple, stable traffic patterns is considering a service mesh. Worth it?</h3>
+<button>Yes, always adopt a service mesh for any microservices system</button>
+<button>Maybe not yet — the operational cost of a mesh is real, and the benefits matter most at higher service counts or more complex traffic needs</button>
+<p class="why" hidden>A service mesh adds real operational complexity. For a small, simple system, that cost can outweigh benefits that matter more once you have many services or complex traffic/security requirements.</p>
+</div>
+</article>
+
+<article id="mesh-exercise" data-ch="2" data-t="Exercise: decide if a mesh is warranted">
+<h2>Exercise: decide if a mesh is warranted</h2>
+<p class="lead">Apply the "do you need one" judgment to a specific case.</p>
+<div class="ex"><h3>Exercise</h3>
+<p>A platform has grown to 30 microservices across several teams, with a new compliance requirement that all internal traffic must be encrypted, and frequent canary releases.</p>
+<details><summary>Hint</summary><p>Count how many of the mesh's specific benefits (encryption, canary traffic shaping, uniform observability at scale) this scenario actually needs.</p></details>
+<details><summary>Check your answer</summary><p>This is a strong case for a service mesh: automatic mTLS satisfies the encryption requirement without each team implementing it individually, built-in traffic shaping supports the canary workflow, and uniform observability helps at 30 services across multiple teams — exactly the scale and requirements where a mesh's cost is justified.</p></details>
+</div>
+</article>
+
+<article id="shift-left-security" data-ch="3" data-t="Shifting security left">
+<h2>Shifting security left</h2>
+<p class="lead">Finding a vulnerability in production is far more expensive to fix than catching it before it's ever deployed.</p>
+<p>"Shift left" means moving security checks earlier: dependency and image scanning in CI (covered in DevOps Intermediate), and — the focus of this chapter — guardrails that block a bad configuration from ever being applied to a cluster in the first place.</p>
+<div class="quiz" data-a="1">
+<h3>Which is cheaper to fix: a container running a known-critical CVE in production, or the same CVE caught by a scan before merge?</h3>
+<button>About the same cost either way</button>
+<button>Catching it before merge — no incident, no rollback, no production exposure window</button>
+<p class="why" hidden>The entire premise of shifting left is that the cost of a problem grows the later it's caught — pre-merge is cheapest, production incident is most expensive.</p>
+</div>
+</article>
+
+<article id="policy-as-code" data-ch="3" data-t="Policy as code">
+<h2>Policy as code</h2>
+<p class="lead">"Don't deploy containers running as root" is a rule. Policy as code makes it an automatically enforced one.</p>
+<h3>OPA and Kyverno</h3>
+<p>Tools like <b>OPA/Gatekeeper</b> and <b>Kyverno</b> intercept requests to the Kubernetes API (via an admission webhook) and can reject a manifest that violates a policy — before it's ever scheduled, not after.</p>
+<div class="play" data-term="opaeval"></div>
+<div class="quiz" data-a="0">
+<h3>A manifest requesting a privileged container is submitted to a cluster with a policy against it. What happens?</h3>
+<button>The admission webhook rejects the request before the Pod is created</button>
+<button>It's created, and someone needs to notice and delete it later</button>
+<p class="why" hidden>Policy as code via an admission webhook blocks the violating request at creation time — the whole advantage over manually auditing what's already running.</p>
+</div>
+</article>
+
+<article id="supply-chain" data-ch="3" data-t="Supply chain security">
+<h2>Supply chain security</h2>
+<p class="lead">"Is this exact artifact what we think it is, and where did it really come from" is its own category of risk, separate from scanning its known vulnerabilities.</p>
+<div class="tbl"><table><tr><th>Concept</th><th>What it addresses</th></tr>
+<tr><td>SBOM (Software Bill of Materials)</td><td>A complete list of what's actually inside an artifact — every dependency, down the tree</td></tr>
+<tr><td>Image signing</td><td>Cryptographic proof an image came from a trusted build, and wasn't tampered with after</td></tr>
+<tr><td>Admission policy requiring signed images</td><td>Enforces that only signed, trusted images can run in the cluster at all</td></tr>
+</table></div>
+<div class="quiz" data-a="1">
+<h3>An attacker who compromises an image registry could try to swap a legitimate image for a malicious one with the same tag. What specifically defends against this?</h3>
+<button>An SBOM</button>
+<button>Image signing, verified by an admission policy before anything runs</button>
+<p class="why" hidden>An SBOM tells you what's inside an image, but doesn't prove it's the untampered image you built. Signing plus verification is what detects a swapped artifact.</p>
+</div>
+</article>
+
+<article id="devsecops-exercise" data-ch="3" data-t="Exercise: add a policy gate">
+<h2>Exercise: add a policy gate</h2>
+<p class="lead">A concrete DevSecOps design task.</p>
+<div class="ex"><h3>Exercise</h3>
+<p>Design one admission policy and one CI check that together ensure only scanned, signed images, never running as root, reach your cluster.</p>
+<details><summary>Hint</summary><p>Split this cleanly: what CI checks before the image is pushed, versus what the cluster itself refuses to run regardless of what CI did.</p></details>
+<details><summary>Check your answer</summary><p>CI: scan the image for known vulnerabilities and fail the build above a severity threshold, then sign the image after it passes. Cluster: an admission policy that rejects any image without a valid signature, and a separate policy rejecting any Pod spec running as root — the second one as a backstop even if CI is somehow bypassed.</p></details>
+</div>
+</article>
+
+<article id="oncall" data-ch="4" data-t="On-call, escalation, and alert fatigue">
+<h2>On-call, escalation, and alert fatigue</h2>
+<p class="lead">A rotation that pages someone for things they can't act on burns people out, fast — and trains them to ignore pages, which is worse.</p>
+<h3>What a healthy on-call setup has</h3>
+<ul>
+<li><b>Actionable alerts only.</b> If there's nothing a human can do about it right now, it shouldn't page — it should be a dashboard or a ticket.</li>
+<li><b>Clear escalation</b> — who gets paged next if the primary doesn't respond, and how long to wait.</li>
+<li><b>A runbook</b> linked from the alert itself, not buried in someone's memory.</li>
+</ul>
+<div class="quiz" data-a="1">
+<h3>A team is getting paged nightly for an alert nobody can act on until business hours anyway. What should happen to that alert?</h3>
+<button>Keep paging — better safe than sorry</button>
+<button>Downgrade it to a non-paging notification (dashboard/ticket), since paging for it achieves nothing</button>
+<p class="why" hidden>A page that can't be acted on only costs sleep and trains people to ignore pages — exactly the alert fatigue that makes the next real incident slower to notice.</p>
+</div>
+</article>
+
+<article id="incident-mgmt" data-ch="4" data-t="Incident management in practice">
+<h2>Incident management in practice</h2>
+<p class="lead">A declared incident needs clear roles, not just "everyone jump in the same channel."</p>
+<div class="play" data-flow="incidentflow"></div>
+<div class="tbl"><table><tr><th>Role</th><th>Job</th></tr>
+<tr><td>Incident commander</td><td>Coordinates the response, makes the call on major decisions — doesn't necessarily fix it themselves</td></tr>
+<tr><td>Responder(s)</td><td>Actually investigates and mitigates</td></tr>
+<tr><td>Communications lead</td><td>Keeps stakeholders and status pages updated, so responders aren't interrupted to give status</td></tr>
+</table></div>
+<div class="quiz" data-a="0">
+<h3>During a major incident, the person actively debugging the issue keeps getting pulled away to answer "any updates?" from stakeholders. What role is missing?</h3>
+<button>A dedicated communications lead, separate from the responder</button>
+<button>Nothing — this is normal during incidents</button>
+<p class="why" hidden>Separating communication from hands-on-keyboard response is exactly why the communications lead role exists — so responders can stay focused.</p>
+</div>
+</article>
+
+<article id="postmortems" data-ch="4" data-t="Blameless postmortems">
+<h2>Blameless postmortems</h2>
+<p class="lead">The point of a postmortem is to find out why the <i>system</i> allowed the failure, not to find out who to blame.</p>
+<p>"An engineer ran a destructive command" is rarely the real finding — the more useful one is "the system allowed a destructive command to run on production without confirmation or a dry-run option." Blameless postmortems focus on the second kind of finding, because it's the one that actually prevents a recurrence.</p>
+<div class="quiz" data-a="1">
+<h3>A postmortem's main conclusion is "the engineer should be more careful next time." Is that a good postmortem finding?</h3>
+<button>Yes, that's the root cause</button>
+<button>No — it identifies no systemic fix, and will recur with a different engineer eventually</button>
+<p class="why" hidden>"Be more careful" isn't an action the system can enforce. A good finding changes a process, a guardrail, or a tool — not just an individual's intentions.</p>
+</div>
+</article>
+
+<article id="chaos-eng" data-ch="4" data-t="Chaos engineering in practice">
+<h2>Chaos engineering in practice</h2>
+<p class="lead">DevOps Foundations introduced breaking things on purpose. At production scale, this becomes a deliberate, scheduled practice.</p>
+<h3>A real chaos experiment</h3>
+<ul>
+<li>Start with a clear hypothesis: "if the payments service's primary database fails over, checkout latency stays under 2 seconds."</li>
+<li>Run it in a controlled way, with an easy abort switch, often in a lower environment first.</li>
+<li>Compare the actual result to the hypothesis — a failed hypothesis is the valuable outcome, not a failed experiment.</li>
+</ul>
+<div class="quiz" data-a="0">
+<h3>A chaos experiment reveals the system behaves worse than expected during a dependency failure. Was the experiment a failure?</h3>
+<button>No — finding this before a real incident did is the whole point</button>
+<button>Yes, the hypothesis should have been correct</button>
+<p class="why" hidden>A chaos experiment that disproves a hypothesis safely, in a controlled setting, is a success — it's exactly the gap you'd rather find on purpose than during a real outage.</p>
+</div>
+</article>
+
+<article id="sre-exercise" data-ch="4" data-t="Exercise: run a mini postmortem">
+<h2>Exercise: run a mini postmortem</h2>
+<p class="lead">Practice the blameless framing on a short scenario.</p>
+<div class="ex"><h3>Exercise</h3>
+<p>A deploy script ran against production instead of staging because both environments shared the same credentials file. Write one blameless finding and one concrete prevention.</p>
+<details><summary>Hint</summary><p>The finding should name a systemic gap, not a person's mistake.</p></details>
+<details><summary>Check your answer</summary><p>Finding: the deploy tooling had no safeguard preventing the same credentials from targeting either environment, so a routine mistake had production-wide blast radius. Prevention: separate credentials per environment, and/or a deploy script that requires explicitly confirming the target environment before running against anything matching "production."</p></details>
+</div>
+</article>
+
+<article id="what-is-platform-eng" data-ch="5" data-t="What platform engineering is">
+<h2>What platform engineering is</h2>
+<p class="lead">Platform engineering is a specific answer to "every team is solving the same infrastructure problems independently."</p>
+<p>Instead of every team learning Terraform, Kubernetes RBAC, and CI/CD from scratch, a platform team builds an internal product — paved paths, templates, and self-service tools — that other engineers use without needing that same depth of infrastructure knowledge.</p>
+<div class="quiz" data-a="1">
+<h3>What's the main difference between a traditional ops team and a platform engineering team?</h3>
+<button>Platform engineering is just a rebrand with no real difference</button>
+<button>A platform team treats internal infrastructure as a product for other engineers, not just a service they operate on request</button>
+<p class="why" hidden>The product mindset — self-service, documented, designed for other engineers as users — is the real distinction, not just terminology.</p>
+</div>
+</article>
+
+<article id="golden-paths" data-ch="5" data-t="Golden paths and internal developer platforms">
+<h2>Golden paths and internal developer platforms</h2>
+<p class="lead">A "golden path" is the officially supported, easy way to do something common — with the understanding that going off it is possible, just unsupported.</p>
+<p>Tools like <b>Backstage</b> provide a catalog and templates so a new service can be scaffolded (repo, CI pipeline, Kubernetes manifests, monitoring dashboard, all pre-wired) in minutes, following the platform team's established patterns, instead of every team reinventing them.</p>
+<div class="quiz" data-a="0">
+<h3>A new team wants to stand up a new microservice. What does a golden path give them that a wiki page doesn't?</h3>
+<button>A working, scaffolded starting point they can run immediately — not just instructions to follow manually</button>
+<button>Nothing meaningfully different</button>
+<p class="why" hidden>A golden path is executable — a template that produces a working result — which is a different (and far less error-prone) thing than documentation describing the steps.</p>
+</div>
+</article>
+
+<article id="self-service" data-ch="5" data-t="Self-service infrastructure">
+<h2>Self-service infrastructure</h2>
+<p class="lead">If every new database or environment requires filing a ticket to an ops team, the platform becomes the bottleneck it was meant to remove.</p>
+<p>Self-service means an engineer can provision a standard, pre-approved piece of infrastructure (a database, a new environment) themselves, through a guardrailed interface or pipeline — fast for the common case, with the platform team's expertise baked into the guardrails rather than required for every request.</p>
+<div class="quiz" data-a="1">
+<h3>A platform team wants to reduce how often they're a bottleneck for routine requests. What's the self-service answer?</h3>
+<button>Hire more people to process the same tickets faster</button>
+<button>Let engineers provision standard, pre-approved infrastructure themselves through guardrailed tooling</button>
+<p class="why" hidden>Self-service addresses the actual bottleneck — being the required human in the loop for routine, well-understood requests — rather than just scaling the queue.</p>
+</div>
+</article>
+
+<article id="platform-exercise" data-ch="5" data-t="Exercise: design a golden path">
+<h2>Exercise: design a golden path</h2>
+<p class="lead">Apply the idea to a concrete case.</p>
+<div class="ex"><h3>Exercise</h3>
+<p>Design a golden path for "a team wants to stand up a new internal API service," pulling together what this course has covered: Terraform modules, a CI/CD pipeline, Kubernetes packaging, and observability.</p>
+<details><summary>Hint</summary><p>Think of it as one template/scaffold that wires together several things this course covered separately.</p></details>
+<details><summary>Check your answer</summary><p>A template (e.g. via Backstage) that scaffolds: a repo from a standard service skeleton, a Terraform module call for its infrastructure, a CI/CD pipeline pre-configured with the standard stages, a Helm chart with sane default values, and a pre-built Grafana dashboard — so a team gets a deployed, observable, RBAC-scoped service without assembling all five pieces by hand.</p></details>
+</div>
+</article>
+
+<article id="cert-roadmap" data-ch="6" data-t="Certification and learning roadmap">
+<h2>Certification and learning roadmap</h2>
+<p class="lead">A practical map of where to go next, now that Foundations, Intermediate and this course are behind you.</p>
+<div class="tbl"><table><tr><th>Area</th><th>A well-known certification to aim at</th></tr>
+<tr><td>Kubernetes</td><td>CKA (administration) and/or CKAD (application development)</td></tr>
+<tr><td>Infrastructure as code</td><td>HashiCorp Certified: Terraform Associate</td></tr>
+<tr><td>A specific cloud</td><td>That provider's associate/professional architect or DevOps engineer track</td></tr>
+<tr><td>Security</td><td>A cloud security or Kubernetes security specialty, once the fundamentals above are solid</td></tr>
+</table></div>
+<p>Certifications are a useful forcing function for structured study, not a substitute for having actually built and broken things — which is exactly what this course series has been doing.</p>
+</article>
+
+<article id="final-project" data-ch="6" data-t="Final project">
+<h2>Final project</h2>
+<p class="lead">One end-to-end design pulling together this entire course.</p>
+<h3>Stage 1: package and scale</h3>
+<pre class="ask">Design the Kubernetes setup for a 3-service system: Helm charts, an Ingress, HPA for the stateless services, and a StatefulSet for its database.</pre>
+<h3>Stage 2: observe it</h3>
+<pre class="ask">Design the observability stack for this system: what Prometheus/Grafana dashboards, what gets traced, and one SLO-based alert with its burn-rate threshold.</pre>
+<h3>Stage 3: secure it</h3>
+<pre class="ask">Add one admission policy and one supply-chain control (signing or SBOM) that would catch a real, specific risk in this system.</pre>
+<h3>Stage 4: operate it</h3>
+<pre class="ask">Write a one-paragraph on-call runbook entry for the most likely failure mode in this system, and describe what a blameless postmortem finding would look like if it happened.</pre>
+</article>
+
+<article id="checklist" data-ch="6" data-t="Final checklist">
+<h2>Final checklist</h2>
+<p class="lead">A short list to confirm what's actually stuck.</p>
+<div class="stage"><h3>Have you...</h3><div id="fin"></div><p class="cap" id="finout" aria-live="polite"></p></div>
+<h3>Go further</h3>
+<ul>
+<li><a href="https://kubernetes.io/docs/concepts/">Kubernetes concepts documentation</a></li>
+<li><a href="https://sre.google/books/">Google's SRE books</a>, free to read online</li>
+<li><a href="https://academy.claude.com/">Claude Academy</a>, with free courses such as Claude Code 101</li>
+</ul>
+</article>
+
+</div></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const CH=[['Kubernetes for production','Helm, RBAC, Ingress, autoscaling and stateful workloads.'],['Observability in production','Metrics, dashboards, centralized logging, tracing, and SLO-based alerting.'],['Networking and service mesh','The Kubernetes networking model, and when a service mesh earns its cost.'],['DevSecOps','Shifting left, policy as code, and supply chain security.'],['SRE practices','On-call, incident management, blameless postmortems and chaos engineering.'],['Platform engineering','Golden paths, internal developer platforms, and self-service infrastructure.'],['Roadmap and final project','What to learn next, and one end-to-end project.']];
+const arts=$$('article'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const KEY='devops-advanced-v1';let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+
+function player(el,view,n,draw,ms=2600,loop=false){
+  let i=0,t=0;const c=document.createElement('div');c.className='ctl';
+  c.innerHTML='<button class="main">Play</button><button>Next step</button><span></span>';
+  el.append(view,c);const [p,nx]=$$('button',c),s=$('span',c);
+  const show=k=>{i=k;draw(i);s.textContent=`Step ${i+1} of ${n}`;if(!t)p.textContent=i===n-1?'Replay':'Play'};
+  const stop=()=>{clearInterval(t);t=0;p.textContent=i===n-1?'Replay':'Play'};
+  const play=()=>{if(i===n-1)show(0);t=setInterval(()=>{if(i===n-1){if(loop)return show(0);return stop()}show(i+1);if(i===n-1&&!loop)stop()},ms);p.textContent='Pause'};
+  p.onclick=()=>t?stop():play();nx.onclick=()=>{stop();show((i+1)%n)};
+  show(0);el.api={start(){show(0);if(!calm&&!t)play()},stop};
+}
+const div=(c)=>{const d=document.createElement('div');d.className=c;return d};
+
+const LOOPS={
+alertnoise:{g:'Fix alert fatigue',s:['On-call has been paged 12 times this week for the same alert. Check it.','Read the alert definition and the last few incidents it fired for.','It fires on a metric blip that self-resolves within a minute, every time.','Found the cause, not fixed yet.','Nobody can act on it in under a minute anyway — it shouldn\'t page.','Change it to a non-paging notification, add a real burn-rate alert instead.','Pages drop to zero for this alert; the real burn-rate alert stays silent because nothing\'s actually wrong.','Fixed. On-call gets to sleep, and the next real issue won\'t be lost in the noise.']},
+podsecurity:{g:'Investigate a blocked deployment',s:['A team\'s deploy is failing at the cluster, not in CI. Check the error.','Read the admission controller\'s rejection message.','The manifest requests a privileged container, which policy disallows.','Found the cause, not fixed yet.','The team didn\'t actually need privileged mode — it was copied from an old example.','Remove the privileged flag, request only the capability actually needed.','The manifest is admitted and the Pod starts normally.','Fixed. The policy did its job — catching this before it ever ran.']}};
+function loop(el){
+  const D=LOOPS[el.dataset.loop],N=[['Think',200,70],['Act',330,200],['Observe',200,330],['Done?',70,200]];
+  const v=div('loop');v.innerHTML=`<svg viewBox="0 0 400 400" role="img" aria-label="A loop: think, act, observe, check if done"><circle cx="200" cy="200" r="130" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><g class="orb"><circle cx="200" cy="70" r="66" fill="none" stroke="currentColor" stroke-width="4"/></g>${N.map(a=>`<circle class="n" cx="${a[1]}" cy="${a[2]}" r="55" stroke="currentColor" stroke-width="3"/><text x="${a[1]}" y="${a[2]+7}" text-anchor="middle" font-size="21" font-weight="600">${a[0]}</text>`).join('')}<text x="200" y="192" text-anchor="middle" font-size="16" fill="currentColor">Goal</text><text x="200" y="216" text-anchor="middle" font-size="19" font-weight="600" fill="currentColor">${D.g}</text></svg><ul class="log"></ul>`;
+  const c=$$('.n',v),t=$$('text',v),l=$('.log',v),o=$('.orb',v);
+  player(el,v,D.s.length,i=>{o.style.transform=`rotate(${i*90}deg)`;c.forEach((x,k)=>{const on=k===i%4;x.style.fill=on?'var(--on)':'var(--field)';t[k].style.fill=on?'var(--field)':'var(--on)'});
+    if(i&&l.children.length===i)l.insertAdjacentHTML('beforeend',`<li><b>${N[i%4][0]}</b>${D.s[i]}</li>`);
+    else l.innerHTML=D.s.slice(0,i+1).map((s,k)=>`<li><b>${N[k%4][0]}</b>${s}</li>`).join('')},2300,true);
+}
+const FLOWS={
+helmflow:[['Chart + templates','Values file','Render','kubectl apply'],[[0,'A chart holds templated Kubernetes manifests, with placeholders for things that vary.'],[1,'A values file supplies the actual numbers/strings for one environment.'],[2,'helm install/upgrade renders the templates with those values into real manifests.'],[3,'The rendered manifests are applied to the cluster — the same chart, different values, every environment.']]],
+rbacflow:[['User / ServiceAccount','RoleBinding','Role','Resource'],[[0,'A user or service account makes a request to the API server.'],[1,'A RoleBinding connects that identity to a specific Role.'],[2,'The Role defines exactly which actions are allowed, on which resource types.'],[3,'If the action matches, it\'s permitted on the resource — otherwise it\'s denied.']]],
+tracingflow:[['Request','Service A span','Service B span','Trace'],[[0,'A request enters the system and gets a unique trace ID.'],[1,'Service A\'s span records how long its own work took, and passes the trace ID onward.'],[2,'Service B\'s span does the same for its portion of the work.'],[3,'All spans, stitched together by the shared trace ID, show exactly where the total time went.']]],
+meshflow:[['Service A','Sidecar proxy','Sidecar proxy','Service B'],[[0,'Service A sends a request, unaware anything special is happening.'],[1,'Its sidecar proxy intercepts the call — this is where mTLS, retries and routing rules apply.'],[2,'The destination\'s sidecar proxy receives it, decrypts, and applies its own policies.'],[3,'Service B receives a plain request — the mesh\'s work was invisible to both application\'s code.']]],
+incidentflow:[['Detect','Declare','Mitigate','Resolve'],[[0,'An alert fires or a user reports impact.'],[1,'Someone declares an incident, assigning an incident commander — this is a deliberate, not automatic, step.'],[2,'Responders work the mitigation (often a rollback) while a comms lead keeps stakeholders updated.'],[3,'Service is restored; the incident is formally resolved, and a postmortem is scheduled.']]]};
+function flow(el){
+  const [N,S]=FLOWS[el.dataset.flow],v=document.createElement('div');v.innerHTML=`<div class="flow">${N.map(n=>`<div>${n}</div>`).join('')}<i></i></div><p class="cap" aria-live="polite"></p>`;
+  const f=$('.flow',v),b=$$('.flow>div',v),d=$('i',v),p=$('.cap',v);let cur=0;
+  const put=()=>{const x=b[cur];d.style.transform=`translate(${x.offsetLeft+x.offsetWidth/2-9}px,${x.offsetTop-9}px)`};
+  player(el,v,S.length,i=>{cur=S[i][0];b.forEach((x,k)=>x.classList.toggle('on',k===cur));put();p.innerHTML=S[i][1]},3600);
+  const ro=new ResizeObserver(put);ro.observe(f)}
+const TERMS={
+helminstall:[['u','$ helm upgrade --install checkout ./chart -f values-staging.yaml'],['t','Release "checkout" has been upgraded.\nREVISION: 4'],['o','The same chart, pointed at staging\'s values file — a new revision, not a new chart.']],
+hpadescribe:[['u','$ kubectl get hpa checkout'],['t','NAME      REFERENCE            TARGETS   MINPODS  MAXPODS  REPLICAS\ncheckout  Deployment/checkout  78%/60%   2        10       6'],['o','CPU is above target, so HPA has already scaled from 2 up to 6 replicas.'],['u','$ kubectl get events --field-selector reason=FailedScheduling'],['t','0/6 nodes available: insufficient cpu'],['o','Replicas want to go higher, but nodes are full — this is where Cluster Autoscaler needs to add capacity.']],
+prometheusquery:[['u','> rate(http_requests_total{status="500"}[5m])'],['t','{service="checkout"} 0.42'],['o','0.42 failing requests per second, averaged over the last 5 minutes — a rate, not a raw count, so it\'s comparable over time.']],
+otelspan:[['u','trace_id=9f3a... span="checkout.charge_card" duration=1840ms'],['t','  └─ span="payments.authorize" duration=1690ms'],['o','Almost all 1840ms is inside the single call to payments.authorize — that\'s where to look, not in checkout\'s own code.']],
+opaeval:[['u','$ kubectl apply -f risky-pod.yaml'],['t','Error from server: admission webhook denied the request:\nprivileged containers are not allowed'],['o','The policy engine rejected it before the Pod was ever created — no cleanup needed, nothing ran.']]};
+function term(el){const S=TERMS[el.dataset.term],v=div('term');v.tabIndex=0;player(el,v,S.length,i=>{const h=s=>`<div class="${s[0]}">${s[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</div>`;if(i&&v.children.length===i)v.insertAdjacentHTML('beforeend',h(S[i]));else v.innerHTML=S.slice(0,i+1).map(h).join('');v.scrollTop=v.scrollHeight},1900)}
+$$('.play').forEach(e=>{const d=e.dataset;d.loop?loop(e):d.flow?flow(e):term(e)});
+
+const choose=(box,items,fn,start=0)=>{box.innerHTML=items.map(t=>`<button aria-pressed="false">${t}</button>`).join('');const b=$$('button',box),go=i=>{b.forEach((x,k)=>x.setAttribute('aria-pressed',k===i));fn(i)};b.forEach((x,i)=>x.onclick=()=>go(i));go(start)};
+const MW=[['4 services, simple traffic, one team','<b>Probably not yet.</b> The operational cost of a mesh likely outweighs the benefit at this scale.'],['30+ services, multiple teams, a new encryption-everywhere requirement','<b>Strong case for one.</b> Automatic mTLS and uniform observability earn their cost here.'],['A handful of services, but frequent canary releases need precise traffic splitting','<b>Worth considering</b> for the traffic-shaping feature alone, even at modest scale.'],['A single monolith with no internal service-to-service calls','<b>No.</b> There\'s no inter-service traffic for a mesh to sit in front of.']];
+choose($('#meshpick'),MW.map(w=>w[0]),i=>$('#meshout').innerHTML=MW[i][1]);
+
+{const F=['I can explain what each of HPA, VPA and Cluster Autoscaler actually scales','I can name the three observability signal types and what each answers','I can describe one concrete benefit a service mesh adds','I can state the difference between a policy-as-code gate and a CI scan','I can describe the four incident-response roles/stages','I have a one-sentence answer for "what is platform engineering"'];done._fin=done._fin||[];
+$('#fin').innerHTML=F.map((f,i)=>`<label style="display:flex;gap:12px;align-items:center;min-height:44px"><input type="checkbox" id="fin${i}" style="width:22px;height:22px;flex:none;accent-color:var(--on)"${done._fin[i]?' checked':''}><span>${f}</span></label>`).join('');
+const d=()=>{const n=$$('#fin input').filter(x=>x.checked).length;$('#finout').innerHTML=n===F.length?'<b>You\'ve covered the full path.</b> Foundations, Intermediate, and this — genuinely production-ready territory.':`${n} of ${F.length} complete.`};
+$('#fin').onchange=()=>{done._fin=$$('#fin input').map(x=>x.checked);save();d()};d()}
+
+$$('article pre.ask:not(#built),article pre.cmd').forEach(p=>{const r=div('row copy');r.style.marginBottom='18px';r.innerHTML=`<button>Copy${p.matches('.ask')?' prompt':''}</button>`;p.after(r);const b=$('button',r),t=b.textContent;
+b.onclick=async()=>{try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied'}catch(e){const s=getSelection();s.selectAllChildren(p);b.textContent='Selected, now press Ctrl+C or Cmd+C'}setTimeout(()=>b.textContent=t,2200)}});
+$$('.quiz').forEach(q=>{const b=$$('button',q),a=+q.dataset.a,w=$('.why',q);w.setAttribute('aria-live','polite');const txt=w.innerHTML;b.forEach((x,i)=>x.onclick=()=>{x.classList.add(i===a?'yes':'no');w.hidden=false;w.innerHTML=i===a?'<b>Correct.</b> '+txt:'<b>Not quite.</b> Try another answer.'})});
+
+arts.forEach((a,i)=>{const c=document.createElement('p');c.className='crumb';c.textContent=`Chapter ${+a.dataset.ch+1}: ${CH[a.dataset.ch][0]}`;a.prepend(c);$('h2',a).tabIndex=-1;
+const n=div('next');n.innerHTML=(i?'<button>Previous</button>':'<span></span>')+`<button class="main">${i<arts.length-1?'Mark done and continue':'Finish the course'}</button>`;a.append(n);
+if(i)$('button',n).onclick=()=>location.hash=arts[i-1].id;$('.main',n).onclick=()=>{done[a.id]=1;save();nav();location.hash=i<arts.length-1?arts[i+1].id:''}});
+const links=(c,cur)=>arts.filter(a=>+a.dataset.ch===c).map(a=>[a,`<a href="#${a.id}"${done[a.id]?' class="ok"':''}${a.id===cur?' aria-current="page"':''}><span class="tick"></span><span>${a.dataset.t}${done[a.id]?'<span style="position:absolute;clip-path:inset(50%)"> (done)</span>':''}</span></a>`][1]);
+function setCollapseLabel(){const b=$('#collapseAll');if(!b)return;const allOpen=$$('#side details').every(d=>d.open);b.textContent=allOpen?'▾':'▸';const label=allOpen?'Collapse all chapters':'Expand all chapters';b.title=label;b.setAttribute('aria-label',label)}
+function nav(){const cur=location.hash.slice(1);done._collapsed=done._collapsed||[];
+$('#side').innerHTML='<div class="side-head"><strong>Contents</strong><span class="row"><button id="collapseAll" type="button"></button><button id="sideClose" type="button" title="Close" aria-label="Close contents menu">✕</button></span></div>'
++CH.map((c,i)=>`<details data-i="${i}"${done._collapsed.includes(i)?'':' open'}><summary>${i+1}. ${c[0]}</summary>${links(i,cur).join('')}</details>`).join('');
+$('#map').innerHTML=CH.map((c,i)=>`<section><div><h3>${i+1}. ${c[0]}</h3><p>${c[1]}</p></div><ul>${links(i).map(l=>`<li>${l}</li>`).join('')}</ul></section>`).join('');
+const n=arts.filter(a=>done[a.id]).length;$('#ptxt').textContent=innerWidth<520?`${n}/${arts.length}`:`${n} of ${arts.length} done`;$('#prog b').style.width=n/arts.length*100+'%';
+const nx=arts.find(a=>!done[a.id]);$('#start').textContent=n===0?'Start lesson one':nx?'Continue: '+nx.dataset.t:'Start again from lesson one';$('#start').onclick=()=>location.hash=(nx||arts[0]).id;
+$$('#side details').forEach(d=>d.ontoggle=()=>{const i=+d.dataset.i;done._collapsed=done._collapsed.filter(x=>x!==i);if(!d.open)done._collapsed.push(i);save();setCollapseLabel()});
+$('#collapseAll').onclick=()=>{const allOpen=$$('#side details').every(d=>d.open);$$('#side details').forEach(d=>d.open=!allOpen);done._collapsed=allOpen?CH.map((_,i)=>i):[];save();setCollapseLabel()};
+setCollapseLabel();
+$('#sideClose').onclick=closeSide}
+const menu=$('#menu'),side=$('#side'),course=$('#course'),reopen=$('#reopen'),shut=()=>{side.classList.remove('open');menu.setAttribute('aria-expanded',false)};
+menu.onclick=()=>menu.setAttribute('aria-expanded',side.classList.toggle('open'));
+side.onclick=e=>{if(e.target.closest('a'))shut()};
+function closeSide(){if(innerWidth<900){shut();return}course.classList.add('side-closed');side.classList.add('closed');reopen.hidden=false}
+function openSide(){course.classList.remove('side-closed');side.classList.remove('closed');reopen.hidden=true}
+reopen.onclick=openSide;
+function route(first){const a=arts.find(x=>x.id===location.hash.slice(1));
+$('#home').hidden=!!a;$('#lessons').hidden=!a;$('#course').style.gridTemplateColumns=a?'':'0 0';side.style.visibility=a||innerWidth<900?'':'hidden';$('#course').style.height=a?'':'0';$('#course').style.overflow=a?'':'hidden';
+arts.forEach(x=>x.hidden=x!==a);$$('.play').forEach(p=>p.api.stop());nav();shut();
+const p=$('.play',a||$('#home'));if(p)p.api.start();
+if(!first){const up=()=>scrollTo(0,0);up();requestAnimationFrame(up);if(a)$('h2',a).focus({preventScroll:true});}
+const c=$('#side [aria-current]');if(c&&innerWidth>=900)side.scrollTop=Math.max(0,c.offsetTop-200)}
+addEventListener('hashchange',()=>route());route(true);
+}
+</script>
+</body></html>

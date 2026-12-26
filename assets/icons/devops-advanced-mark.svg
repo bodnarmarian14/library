@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="A gauge dial, representing observability and reliability">
+  <circle cx="100" cy="100" r="78" fill="none" stroke="#d97757" stroke-width="16"/>
+  <path d="M100 100 L144 62" stroke="#d97757" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="100" cy="100" r="14" fill="#d97757"/>
+</svg>

@@ -34,5 +34,23 @@
     "chapters": 6,
     "path": "courses/bb-agentic-ide/index.html",
     "icon": "assets/icons/bb-mark.png"
+  },
+  {
+    "slug": "devops-intermediate-iac-cicd",
+    "title": "DevOps Intermediate: IaC, CI/CD & GitOps",
+    "description": "A continuation of DevOps Foundations: Terraform modules and remote state, Ansible and Packer, production CI/CD pipeline design, artifact registries, GitOps delivery with ArgoCD/Flux, environment promotion, and secrets management with Vault and External Secrets Operator.",
+    "tags": ["devops", "terraform", "ansible", "ci/cd", "gitops", "argocd", "vault", "iac"],
+    "chapters": 6,
+    "path": "courses/devops-intermediate-iac-cicd/index.html",
+    "icon": "assets/icons/devops-intermediate-mark.svg"
+  },
+  {
+    "slug": "devops-advanced-production",
+    "title": "DevOps Advanced: Production Kubernetes & SRE",
+    "description": "Production-grade platform engineering: Kubernetes with Helm, RBAC, Ingress, autoscaling and StatefulSets; a full observability stack (Prometheus, Grafana, logging, tracing); service mesh; DevSecOps with policy as code and supply chain security; SRE practice (on-call, incidents, postmortems, chaos engineering); platform engineering and golden paths; and a certification roadmap.",
+    "tags": ["devops", "kubernetes", "sre", "observability", "platform engineering", "devsecops", "helm", "service mesh"],
+    "chapters": 7,
+    "path": "courses/devops-advanced-production/index.html",
+    "icon": "assets/icons/devops-advanced-mark.svg"
   }
 ]
