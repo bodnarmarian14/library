@@ -7,5 +7,14 @@
     "chapters": 7,
     "path": "courses/claude-for-engineers/index.html",
     "icon": "assets/icons/claude-mark.png"
+  },
+  {
+    "slug": "devops-foundations",
+    "title": "DevOps Foundations",
+    "description": "Become proficient in DevOps from first principles: Linux, networking, real troubleshooting method, Docker and Kubernetes — plus how to use Claude safely for operations work. Includes a ready-to-run Docker practice environment with faults you can plant and fix.",
+    "tags": ["devops", "linux", "networking", "docker", "kubernetes", "troubleshooting", "claude"],
+    "chapters": 7,
+    "path": "courses/devops-foundations/index.html",
+    "icon": "assets/icons/devops-mark.svg"
   }
 ]

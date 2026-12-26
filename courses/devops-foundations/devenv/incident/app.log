@@ -1,0 +1,12 @@
+2026-11-03 10:01:47 INFO  checkout: request received order_id=88213
+2026-11-03 10:01:47 INFO  checkout: calling payments-service
+2026-11-03 10:01:49 WARN  checkout: payments-service response took 2104ms (usually ~80ms)
+2026-11-03 10:01:49 INFO  checkout: request completed order_id=88213 status=200
+2026-11-03 10:02:11 INFO  checkout: request received order_id=88214
+2026-11-03 10:02:11 INFO  checkout: calling payments-service
+2026-11-03 10:02:14 ERROR checkout: timeout waiting for payments-service (3000ms)
+2026-11-03 10:02:14 INFO  checkout: request completed order_id=88214 status=504
+2026-11-03 10:02:30 INFO  checkout: request received order_id=88215
+2026-11-03 10:02:30 INFO  checkout: calling payments-service
+2026-11-03 10:02:33 ERROR checkout: timeout waiting for payments-service (3000ms)
+2026-11-03 10:02:33 INFO  checkout: request completed order_id=88215 status=504

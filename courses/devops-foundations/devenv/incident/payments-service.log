@@ -1,0 +1,9 @@
+2026-11-03 09:58:02 INFO  pool: db connection pool size=10 in_use=4
+2026-11-03 10:00:58 INFO  pool: db connection pool size=10 in_use=9
+2026-11-03 10:01:49 WARN  pool: db connection pool size=10 in_use=10 (exhausted)
+2026-11-03 10:01:49 INFO  query: SELECT * FROM transactions WHERE order_id=88213 (queued 2019ms for a connection)
+2026-11-03 10:02:09 WARN  pool: db connection pool size=10 in_use=10 (exhausted)
+2026-11-03 10:02:09 ERROR query: SELECT * FROM transactions WHERE order_id=88214 (queue timeout after 5000ms)
+2026-11-03 10:02:28 WARN  pool: db connection pool size=10 in_use=10 (exhausted)
+2026-11-03 10:02:28 ERROR query: SELECT * FROM transactions WHERE order_id=88215 (queue timeout after 5000ms)
+2026-11-03 10:02:30 INFO  deploy: no deploys in the last 6 hours

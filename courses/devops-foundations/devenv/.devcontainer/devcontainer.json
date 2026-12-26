@@ -1,0 +1,8 @@
+{
+  "name": "DevOps Foundations practice",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "practice",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "student",
+  "postCreateCommand": "break.sh reset"
+}

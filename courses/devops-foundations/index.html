@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>DevOps Foundations</title>
+<meta name="claude:search" content="A beginner-friendly interactive course on becoming proficient in DevOps: Linux fundamentals, networking, troubleshooting method, Docker, Kubernetes, and how to use Claude safely for operations work. Seven chapters of short lessons with step-through animations, copyable practice prompts, quick quizzes, saved progress, and a ready-to-run Docker practice environment with planted faults to diagnose and fix.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0a);--ink:light-dark(#0a0a0a,#f2f2f2);--field:light-dark(#fbe3d6,#2a1710);--on:light-dark(#0a0a0a,#f3a983);--soft:light-dark(#f2f2f2,#191919);--mute:light-dark(#555,#adadad);--line:light-dark(#d4d4d4,#363636);--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--head:'Space Grotesk',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0;text-wrap:balance}
+p,ul,ol{margin:0 0 1em;max-width:88ch}li{margin-bottom:.4em}a{color:inherit;text-underline-offset:3px}
+button{font:600 15px/1.2 Inter,system-ui,sans-serif;color:inherit;background:none;border:1.5px solid var(--ink);border-radius:8px;padding:0 16px;min-height:44px;cursor:pointer}
+button[aria-pressed=true],button.main{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+code{font-family:var(--mono);font-size:.88em;background:var(--soft);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}
+pre{font:14px/1.55 var(--mono);background:var(--soft);padding:16px;border-radius:8px;margin:0 0 1em;overflow-x:auto}
+pre.ask{white-space:pre-wrap;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#top{min-height:65px;display:flex;gap:16px;align-items:center;padding:10px max(4vw,16px);border-bottom:1.5px solid var(--ink);position:sticky;top:0;background:var(--bg);z-index:5}
+#top a{font:700 18px var(--head);text-decoration:none;white-space:nowrap}
+#prog{flex:1;display:flex;gap:10px;align-items:center;justify-content:flex-end;font-size:14px;color:var(--mute);white-space:nowrap}
+#prog i{display:block;width:min(160px,22vw);height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+#prog b{display:block;height:100%;width:0;background:var(--ink);transition:width .4s}
+#home .hero{background:var(--field);color:var(--on);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:4vw;align-items:center;padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.hero h1{font-size:clamp(34px,5vw,52px);margin-bottom:18px}.hero p{font-size:18px;max-width:44ch}
+.loop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.loop svg{width:100%;height:auto;display:block}.loop .log{margin:0;padding:0;list-style:none;font:14px/1.45 var(--mono);height:300px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.loop .log li{margin:0;padding:7px 0;border-top:1px solid currentColor;animation:in .35s}.loop .log b{display:block;font-family:Inter,sans-serif}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.loop circle,.loop text{transition:fill .3s}.loop .orb{transform-origin:200px 200px;transition:transform .8s cubic-bezier(.6,0,.3,1)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:14px}.ctl button{border-color:currentColor}.ctl button.main{background:var(--on);color:var(--field);border-color:var(--on)}
+@media(max-width:820px){#home .hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.loop{grid-template-columns:minmax(0,1fr)}.loop svg{max-width:300px;margin:auto}.loop .log{height:180px}}
+</style>
+<header id="top"><a href="#">DevOps Foundations</a><span id="prog"><span id="ptxt"></span><i><b></b></i></span><button id="menu" aria-expanded="false">Lessons</button></header>
+<button id="reopen" hidden aria-label="Open contents menu">☰ Contents</button>
+
+<main id="home">
+<section class="hero"><div><h1>Become proficient in DevOps, from first principles</h1>
+<p>Seven chapters on Linux, networking, real troubleshooting method, Docker and Kubernetes — plus how to use Claude for all of it. Every lesson has something to practise in a ready-to-run Docker sandbox with faults you can plant and fix.</p>
+<div class="row"><button class="main" id="start">Start lesson one</button></div></div>
+<div class="play" data-loop="crash"></div></section>
+<style>
+.map{padding:clamp(32px,5vw,64px) max(4vw,16px);max-width:1320px;margin:auto}.map h2{font-size:32px;margin-bottom:8px}
+.map section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 32px;border-top:2px solid var(--ink);padding:20px 0}
+.map h3{font-size:22px}.map section p{color:var(--mute);margin:6px 0 0;font-size:15.5px}
+.map ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:0 24px;max-width:none}
+.map li{margin:0}.map li a{display:flex;min-height:44px;align-items:center;text-decoration:none;gap:10px}.map li a:hover{text-decoration:underline}
+.tick{flex:none;width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%}.ok .tick{background:currentColor;box-shadow:inset 0 0 0 3px var(--bg)}
+@media(max-width:640px){.map section{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="map"><h2>What you will learn</h2><p>Go in order if you are new to DevOps. Jump to any lesson if you are not. Progress is saved in this browser.</p><div id="map"></div></div>
+</main>
+
+<style>
+#course{display:grid;grid-template-columns:280px minmax(0,1fr)}
+#course.side-closed{grid-template-columns:0 minmax(0,1fr)!important}
+#side{grid-column:1;border-right:1px solid var(--line);padding:16px 12px 60px max(2vw,16px);position:sticky;top:65px;height:calc(100vh - 65px);overflow-y:auto;font-size:15px}
+#lessons{grid-column:2}
+#side.closed{display:none}
+#side .side-head{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+#side .side-head strong{font:700 13px var(--head);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+#side .side-head .row{gap:6px}
+#side .side-head button{height:28px;width:28px;padding:0;font-size:14px;line-height:1;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:7px;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s,border-color .15s}
+#side .side-head button:hover{background:var(--soft);color:var(--ink);border-color:var(--mute)}
+#side details{margin:0}
+#side summary{list-style:none;cursor:pointer;font-weight:700;font-size:15px;min-height:36px;display:flex;align-items:center;gap:8px;padding:5px 4px;border-radius:6px}
+#side summary::-webkit-details-marker{display:none}
+#side summary::before{content:"▸";font-size:12px;flex:none;transition:transform .15s}
+#side details[open]>summary::before{transform:rotate(90deg)}
+#side summary:hover{background:var(--soft)}
+#side h3{font-size:15px;margin:18px 0 4px}#side a{display:flex;gap:10px;align-items:center;min-height:38px;padding:5px 8px 5px 26px;text-decoration:none;border-radius:6px;line-height:1.3}#side .tick{width:14px;height:14px}
+#side a:hover{background:var(--soft)}#side a[aria-current]{background:var(--field);color:var(--on);font-weight:600}
+#reopen{position:fixed;top:78px;left:0;z-index:4;border-radius:0 8px 8px 0;border-left:0;background:var(--bg)}
+article{padding:clamp(24px,4vw,52px) max(4vw,16px) 72px;max-width:1240px;margin-inline:auto}
+article>h2{font-size:clamp(32px,4.4vw,46px);margin-bottom:16px}article>h2:focus-visible{outline:0}article{scroll-margin-top:200px}article .lead{font-size:19px;line-height:1.5}article h3{font-size:23px;margin:34px 0 12px}
+.crumb{color:var(--mute);font-size:15px;margin-bottom:10px}
+.stage{background:var(--field);color:var(--on);border-radius:12px;padding:clamp(16px,3vw,28px);margin:26px 0}.stage h3{margin:0 0 14px;font-size:20px}.stage p{margin:12px 0 0}.stage .note{font-size:14px}.stage button{border-color:currentColor}.stage button[aria-pressed=true]{background:var(--on);color:var(--field)}
+.stage code{background:none;padding:0}
+.flow{position:relative;display:flex;gap:clamp(10px,3vw,36px)}.flow>div{flex:1;border:1.5px solid currentColor;border-radius:8px;padding:14px 8px;text-align:center;font-weight:600;font-size:15px;line-height:1.25;display:flex;align-items:center;justify-content:center;min-height:76px;transition:background .3s,color .3s}
+.flow>div.on{background:var(--on);color:var(--field)}.flow>i{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--on);border:3px solid var(--field);left:0;top:0;transition:transform .7s cubic-bezier(.6,0,.3,1)}
+.cap{min-height:3.3em;font-size:16.5px}@media(max-width:560px){.cap{min-height:5em}}
+.term{background:#0a0a0a;color:#eee;font:14px/1.6 var(--mono);border-radius:8px;padding:16px;height:300px;overflow:auto}.term div{animation:in .3s;white-space:pre-wrap;overflow-wrap:anywhere}.term .u{color:#f3a983;font-weight:600}.term .t{color:#a5a5a5}
+.bar{display:grid;grid-template-columns:minmax(84px,130px) minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:15px}.bar i{display:block;height:20px;border-radius:4px;background:var(--on);transition:width .6s;min-width:3px}.bar span:last-child{font-variant-numeric:tabular-nums}
+.ex{border:2px solid var(--ink);border-radius:12px;padding:clamp(16px,3vw,28px);margin:36px 0 24px}.ex h3{margin:0 0 6px}.ex .where{font-size:15px;color:var(--mute)}details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}summary::before{content:"+";font:700 22px var(--head);margin-right:10px}details[open] summary::before{content:"–"}
+.quiz{background:var(--soft);border-radius:12px;padding:clamp(16px,3vw,28px)}.quiz h3{margin:0 0 6px}.quiz button{display:block;width:100%;text-align:left;padding:10px 14px;margin-top:8px;font-weight:500;line-height:1.4;background:var(--bg);border-color:var(--line)}.quiz .yes{background:var(--field);color:var(--on);border-color:currentColor}.quiz .no{text-decoration:line-through;color:var(--mute)}.quiz .why{margin:14px 0 0}
+.next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px 28px}.two h4{margin:0 0 6px;font:700 18px var(--head)}
+.tbl{overflow-x:auto;margin-bottom:1em}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.stage th,.stage td{border-color:currentColor}
+.copy{margin:-4px 0 0}
+input[type=range]{width:100%;height:44px;accent-color:var(--on)}
+#menu{display:none}
+@media(max-width:899px){#course{grid-template-columns:minmax(0,1fr)}#menu{display:block}#reopen{display:none}#side{display:none;grid-column:1}#lessons{grid-column:1}#side.open{display:block;position:fixed;inset:65px 0 0;height:auto;background:var(--bg);z-index:4;border:0;padding-right:16px}#side a{min-height:44px}#prog i{display:none}}
+@media(max-width:560px){.flow{flex-direction:column;gap:14px}.flow>div{min-height:50px;padding:10px}.bar{grid-template-columns:78px minmax(0,1fr) auto}table{font-size:14px}}
+</style>
+<div id="course"><nav id="side" aria-label="Lessons"></nav><div id="lessons">
+
+<article id="lx-shell" data-ch="0" data-t="The shell and filesystem">
+<h2>The shell and filesystem</h2>
+<p class="lead">Almost everything you do as a DevOps engineer starts in a terminal, often on a machine you've never touched before. These ideas get you oriented fast.</p>
+<h3>Where you are, what you can touch</h3>
+<p><code>pwd</code> shows where you are. <code>ls -la</code> shows everything, including dotfiles (<code>.bashrc</code>, <code>.ssh/</code>) that plain <code>ls</code> hides. <code>cd -</code> jumps back to wherever you just were.</p>
+<p>Paths are either absolute (<code>/etc/nginx/nginx.conf</code>, always unambiguous) or relative to wherever you currently are (<code>../logs/app.log</code>). When a command "can't find" a file, check which kind of path you gave it first.</p>
+<h3>Permissions, in one picture</h3>
+<p><code>ls -l</code> shows something like <code>-rw-r--r--</code>: a file type, then three groups of <b>r</b>ead/<b>w</b>rite/e<b>x</b>ecute for the owner, the group, and everyone else. <code>chmod 644 file</code> sets exactly that. <code>chown user:group file</code> changes who owns it.</p>
+<div class="quiz" data-a="1">
+<h3>A file shows <code>-rw-r--r--</code>, owned by <code>deploy</code>. You're logged in as <code>deploy</code>. You try to append a line to it and it fails. What's the most likely reason?</h3>
+<button>Linux doesn't allow appending, only full rewrites</button>
+<button>Something else — check the directory's permissions, not just the file's</button>
+<button>The file is corrupted</button>
+<p class="why" hidden>To write into a directory entry you also need write permission on the <i>directory</i> that contains the file — a very common trap. <code>ls -ld .</code> on the parent folder is worth checking before anything else.</p>
+</div>
+<h3>Finding things</h3>
+<p><code>find /etc -name '*.conf'</code> searches by name; <code>grep -r "listen" /etc/nginx</code> searches by content. <code>which docker</code> tells you which binary actually runs when you type <code>docker</code> — useful when two versions are installed.</p>
+<p>In the practice environment: try <code>ls -la /srv</code> and <code>find / -xdev -name '*.log' 2&gt;/dev/null</code> right now, just to get comfortable before anything is "broken."</p>
+</article>
+
+<article id="lx-processes" data-ch="0" data-t="Processes, services and logs">
+<h2>Processes, services and logs</h2>
+<p class="lead">Services crash. Your job is to find out why, fast, without guessing — and the first three tools you reach for are always the same.</p>
+<h3>Processes</h3>
+<p><code>ps aux</code> or <code>htop</code> shows what's running. <code>kill &lt;pid&gt;</code> sends <code>SIGTERM</code> — "please stop" — and most programs clean up and exit. <code>kill -9</code> sends <code>SIGKILL</code>, which can't be caught or ignored; reach for it only when <code>SIGTERM</code> didn't work, since it skips any cleanup.</p>
+<h3>Services</h3>
+<p>On a real Linux host, <code>systemd</code> manages long-running services: <code>systemctl status nginx</code>, <code>systemctl restart nginx</code>, <code>systemctl enable nginx</code> (start it on boot). Unit files live under <code>/etc/systemd/system/</code>.</p>
+<p>In this course's practice container, <code>supervisord</code> plays that role instead (real <code>systemd</code> doesn't run cleanly as PID 1 inside a plain container) — see the devenv tour in Chapter 7 for the exact commands. The ideas are identical either way.</p>
+<h3>Logs</h3>
+<p>On a real host: <code>journalctl -u nginx --since "10 min ago"</code>. Add <code>-f</code> to follow new lines live, the way <code>tail -f</code> follows a plain file.</p>
+<div class="play" data-term="linuxlogs"></div>
+<p>What you just watched: a service that looks fine on its own (<code>active (running)</code>) can still be failing for its users — the real signal was in the logs, and it pointed at a different service entirely.</p>
+<h3>What this means for you</h3>
+<ul>
+<li><b>"Running" isn't "working."</b> Always check logs even when status looks green.</li>
+<li><b>Prefer <code>SIGTERM</code> first.</b> Give a process a chance to shut down cleanly.</li>
+<li><b>Logs usually point sideways.</b> The service that's complaining often isn't the one that's broken.</li>
+</ul>
+</article>
+
+<article id="lx-users-disks" data-ch="0" data-t="Users, packages and disks">
+<h2>Users, packages and disks</h2>
+<p class="lead">Three more fundamentals that come up in almost every incident: who can do what, what's installed, and whether there's room left to work with.</p>
+<h3>Users and groups</h3>
+<p><code>/etc/passwd</code> lists users; <code>id</code> shows your own uid/gid and group memberships. <code>sudo</code> runs one command as another user (usually root) and logs that it happened — prefer it over <code>su</code>, which drops you into a whole root shell with no record of what you did there.</p>
+<p>Principle of least privilege: a service account should be able to do exactly what its job requires, and nothing else. An app that only reads a database doesn't need write access, and definitely doesn't need to run as root.</p>
+<h3>Installing software</h3>
+<p>On Debian/Ubuntu: <code>sudo apt-get update</code> (refresh the package index) <i>then</i> <code>apt-get install &lt;pkg&gt;</code> — skipping the update step is the #1 reason "it worked yesterday" installs fail today. Pin versions in anything reproducible (a Dockerfile, a provisioning script) instead of always taking "latest."</p>
+<h3>Disks and space</h3>
+<p><code>df -h</code> shows space per filesystem; <code>du -sh /var/log/*</code> shows what's using it, folder by folder. A classic trap: <code>df</code> says 100% full, but <code>du</code>'s numbers don't add up to that — usually a process is still holding a file open after it was deleted, and the space won't free until that process restarts.</p>
+<div class="play" data-loop="disk"></div>
+<div class="quiz" data-a="1">
+<h3><code>df -h /var</code> reports 100% full, but <code>du -sh /var/*</code> only accounts for 40% of that space. What do you check next?</h3>
+<button>Run <code>df</code> again — it must be a bug</button>
+<button>Look for deleted-but-open files with <code>lsof +L1</code></button>
+<button>Reformat the disk</button>
+<p class="why" hidden>A process can keep writing to a file after it's been <code>rm</code>'d — the space isn't released until every process holding it open closes it or exits. <code>lsof +L1</code> lists exactly those files.</p>
+</div>
+</article>
+
+<article id="lx-exercise" data-ch="0" data-t="Exercise: a broken permission">
+<h2>Exercise: a broken permission</h2>
+<p class="lead">Time to use the practice environment for real. Nothing here is theoretical from this point on.</p>
+<div class="ex"><h3>Exercise: fix the permission error</h3>
+<p class="where" data-w="code"></p>
+<p>In the practice container, run <code>break.sh perm</code>. An app directory now belongs to the wrong user. Find out exactly why writes are failing, fix it the right way (not with <code>chmod 777</code>), and prove it's fixed.</p>
+<pre class="ask">Run break.sh perm in this container, then find out why /srv/app isn't writable by the student user.
+Fix the ownership properly (don't just chmod 777 it), and show me the command that proves it's fixed.</pre>
+</div>
+<h3>What this means for you</h3>
+<ul>
+<li><b>Diagnose before you fix.</b> <code>ls -ld</code> the directory before touching anything.</li>
+<li><b>Fix the actual cause.</b> <code>chmod 777</code> "fixes" almost anything, and quietly creates a bigger problem than the one you started with.</li>
+<li><b>Prove it.</b> Re-run whatever failed and show the successful output — "should work now" isn't proof.</li>
+</ul>
+</article>
+
+<article id="net-packets" data-ch="1" data-t="How packets find their way">
+<h2>How packets find their way</h2>
+<p class="lead">Before you can troubleshoot a network problem, you need a mental model of what "the network" actually does.</p>
+<h3>Addresses and subnets</h3>
+<p>An IPv4 address like <code>10.0.0.5</code> plus a prefix like <code>/24</code> tells you which part identifies the network and which part identifies the host on it. <code>10.0.0.5/24</code> and <code>10.0.1.9/24</code> are on <i>different</i> /24 networks — the third number differs, and with a /24 prefix the first three numbers have to match.</p>
+<h3>Routing</h3>
+<p>Every machine has a routing table. For any destination, the kernel asks: "is this on a network I'm directly connected to, or do I send it to my default gateway?" <code>ip route</code> shows that table.</p>
+<div class="play" data-flow="packet"></div>
+<div class="quiz" data-a="0">
+<h3>Your laptop is on <code>192.168.1.0/24</code>. You try to reach <code>192.168.1.50</code>. Does the packet need the default gateway?</h3>
+<button>No — it's on the same subnet, delivered directly</button>
+<button>Yes — all traffic goes through the gateway</button>
+<p class="why" hidden>Same-subnet traffic is delivered directly on the local network (via ARP, under the hood). The gateway is only needed for destinations <i>outside</i> your subnet.</p>
+</div>
+</article>
+
+<article id="net-dns" data-ch="1" data-t="DNS and name resolution">
+<h2>DNS and name resolution</h2>
+<p class="lead">"It's always DNS" is a cliché because name resolution sits quietly underneath almost everything, and fails in ways that look like other problems.</p>
+<h3>The resolution flow</h3>
+<div class="play" data-flow="dnsflow"></div>
+<h3>What actually gets asked</h3>
+<p>An <b>A record</b> maps a name to an IPv4 address; a <b>CNAME</b> maps a name to another name. Every answer comes with a <b>TTL</b> — how long resolvers are allowed to cache it. A short TTL means changes propagate fast but you pay more lookups; a long one is the opposite, and it's why DNS changes can take a while to "take."</p>
+<div class="play" data-term="dig"></div>
+<p>Notice the method: a <i>local</i> lookup failed, but a lookup against a known-good public resolver succeeded — that single comparison instantly narrows the problem to "something specific to our own DNS," not "DNS in general" or "the network."</p>
+</article>
+
+<article id="net-ports" data-ch="1" data-t="Ports, sockets and firewalls">
+<h2>Ports, sockets and firewalls</h2>
+<p class="lead">"Connection refused" and "connection timed out" are not the same failure, and the difference tells you where to look.</p>
+<h3>Who's actually listening</h3>
+<p><code>ss -ltnp</code> lists every TCP port something is listening on, and which process owns it. If nothing's listed for your port, nothing can possibly be serving requests on it — no firewall rule will fix that.</p>
+<h3>Firewalls</h3>
+<p><code>iptables</code>, <code>ufw</code>, and cloud "security groups" are the same idea at different layers: a list of rules that allow or drop traffic by port/source. A <b>dropped</b> packet gets no reply at all, so the client eventually times out. A <b>refused</b> connection gets an explicit rejection, so the client fails immediately. That timing difference is a real diagnostic clue.</p>
+<div class="play" data-loop="conn"></div>
+<div class="quiz" data-a="1">
+<h3>Which command tells you whether anything is actually listening on port 8080, right now?</h3>
+<button><code>ping 8080</code></button>
+<button><code>ss -ltnp | grep 8080</code></button>
+<button><code>traceroute 8080</code></button>
+<p class="why" hidden><code>ping</code> and <code>traceroute</code> work with ICMP/hosts, not TCP ports. Only something that inspects sockets — like <code>ss</code> — can tell you what's listening.</p>
+</div>
+</article>
+
+<article id="net-exercise" data-ch="1" data-t="Exercise: I can't reach the server">
+<h2>Exercise: I can't reach the server</h2>
+<p class="lead">The classic ticket: "the server is down." It rarely means what it says.</p>
+<div class="ex"><h3>Exercise: find the broken layer</h3>
+<p class="where" data-w="code"></p>
+<p>In the practice environment, the <code>web</code> container can't reach <code>broken-api</code> on port 8080. Before changing anything, work out <i>which layer</i> is broken: DNS, routing, the port, or the application itself.</p>
+<pre class="ask">From inside the practice container, check whether the web service can resolve, route to, and connect on port 8080 to broken-api.
+Use dig/getent, then ss or docker inspect, then curl — in that order — and tell me which single layer is actually broken before suggesting any fix.</pre>
+</div>
+<h3>What this means for you</h3>
+<ul>
+<li><b>Isolate before you fix.</b> "The server is down" could mean four different things at four different layers.</li>
+<li><b>Cheapest check first.</b> Name resolution is faster to rule out than a full connection attempt.</li>
+</ul>
+</article>
+
+<article id="ts-loop" data-ch="2" data-t="The isolate, reproduce, fix loop">
+<h2>The isolate, reproduce, fix loop</h2>
+<p class="lead">Good troubleshooting isn't a flash of insight — it's a small loop, repeated until the evidence runs out.</p>
+<div class="row" id="pick"></div>
+<div class="play" id="loop2" data-loop="perm"></div>
+<h3>Why the loop works</h3>
+<p>Each pass through <b>think → act → observe → done?</b> changes exactly one thing and checks the result. That discipline is what separates troubleshooting from guessing: every step either confirms a theory or rules one out.</p>
+<div class="quiz" data-a="0">
+<h3>You changed two things at once, restarted the service, and the error is gone. What's wrong with that?</h3>
+<button>You don't actually know which change fixed it</button>
+<button>Nothing — it's fixed, that's what matters</button>
+<p class="why" hidden>If either change alone would have fixed it, you've just lost that information — and next time, you'll "fix" it the same noisy way instead of the one line that actually mattered.</p>
+</div>
+</article>
+
+<article id="ts-logs" data-ch="2" data-t="Reading logs and metrics">
+<h2>Reading logs and metrics</h2>
+<p class="lead">One log file rarely tells the whole story. The cause and the symptom are usually in two different places.</p>
+<h3>Correlate timestamps, not just error text</h3>
+<p>Searching for the word "error" finds where something complained. It doesn't find where the problem actually started. Line up timestamps across services, and look a few seconds <i>before</i> the first error, not just at it.</p>
+<div class="play" data-term="correlate"></div>
+<p>A classic trap: comparing logs across machines in different timezones. If timestamps don't line up, check <code>timedatectl</code> (or whether one log is UTC and the other local) before you conclude the events are unrelated.</p>
+<h3>What this means for you</h3>
+<ul>
+<li><b>Search outward from the error</b>, not just for it.</li>
+<li><b>A cause slightly earlier in time beats a coincidence</b> at the exact same second — but confirm it, don't assume it.</li>
+</ul>
+</article>
+
+<article id="ts-break" data-ch="2" data-t="Break it on purpose, safely">
+<h2>Break it on purpose, safely</h2>
+<p class="lead">The fastest way to get good at fixing things is to break them on purpose — in a sandbox, never anywhere shared.</p>
+<h3>Rules for safe practice</h3>
+<ul>
+<li>Only ever in the practice container or an equivalent throwaway sandbox — never on shared or production infrastructure.</li>
+<li>Always know the undo before you break anything (this course's <code>break.sh reset</code> is exactly that).</li>
+<li>Change one thing at a time, so you know what you're actually testing.</li>
+</ul>
+<p>This is also precisely what a chaos-engineering practice (deliberately injecting failures into a live system, with guardrails) does at a much bigger scale — the habit you're building here is the same one, just smaller and safer.</p>
+<div class="ex"><h3>Exercise: diagnose a mystery fault</h3>
+<p class="where" data-w="code"></p>
+<p>Have someone else (or your future self, tomorrow) run one of <code>break.sh perm</code>, <code>dns</code>, <code>disk</code>, or <code>conn</code> without telling you which. Diagnose it from symptoms alone, using only what you've covered so far.</p>
+<pre class="ask">One of break.sh's faults (perm, dns, disk or conn) has been planted in this container, but I'm not telling you which.
+Diagnose which one it is from symptoms alone — show your reasoning at each step — then fix it and prove the fix worked.</pre>
+</div>
+</article>
+
+<article id="dk-basics" data-ch="3" data-t="Images, containers and the Dockerfile">
+<h2>Images, containers and the Dockerfile</h2>
+<p class="lead">Containers make "it works on my machine" mostly irrelevant — if you understand what's actually being packaged.</p>
+<h3>Image vs. container</h3>
+<div class="play" data-flow="dockerbuild"></div>
+<p>An <b>image</b> is a read-only stack of layers plus metadata (the recipe). A <b>container</b> is a running instance of that image, with a thin writable layer on top. You can start many containers from one image; each gets its own writable layer.</p>
+<h3>A minimal Dockerfile</h3>
+<pre><code>FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+CMD ["python3", "app.py"]</code></pre>
+<p>Order matters for caching: Docker reuses a layer only if nothing above it changed. <code>requirements.txt</code> is copied and installed <i>before</i> the rest of the code, so editing your code doesn't force a slow reinstall of every dependency — only editing <code>requirements.txt</code> does.</p>
+<div class="quiz" data-a="1">
+<h3>You move <code>COPY . .</code> above <code>RUN pip install -r requirements.txt</code>. What happens to build speed?</h3>
+<button>No change — Docker is smart about this automatically</button>
+<button>Every code change now invalidates the install layer, so builds get slower</button>
+<p class="why" hidden>Docker caches layers in order from the top. Once anything above the install step changes — which now includes every code edit — every layer below it, including the slow install, has to rerun.</p>
+</div>
+</article>
+
+<article id="dk-network" data-ch="3" data-t="Networking and volumes">
+<h2>Networking and volumes</h2>
+<p class="lead">Two things trip people up constantly: how containers find each other, and where their data actually lives.</p>
+<h3>User-defined networks</h3>
+<div class="play" data-flow="dockernet"></div>
+<p>On a user-defined Docker network (what <code>docker compose</code> creates for you by default), containers can resolve each other <i>by service name</i> — Docker runs an embedded DNS server for exactly this. <code>localhost</code> inside one container never reaches another container; the service name does.</p>
+<h3>Volumes vs. bind mounts</h3>
+<p>A named <b>volume</b> is data Docker manages for you, outside any single container's writable layer — it survives <code>docker rm</code>. A <b>bind mount</b> maps a path on the host straight into the container. Anything written only to the container's own writable layer, with no volume or mount, disappears the moment you <code>docker rm</code> it.</p>
+</article>
+
+<article id="dk-debug" data-ch="3" data-t="Debugging a container">
+<h2>Debugging a container</h2>
+<p class="lead">A container that exits immediately, or behaves strangely, has four tools worth reaching for before anything else.</p>
+<div class="play" data-term="dockerdebug"></div>
+<h3>The four</h3>
+<p><code>docker ps -a</code> (is it even running, what's its exit code), <code>docker logs &lt;name&gt;</code> (what did it print before it died), <code>docker inspect &lt;name&gt;</code> (env vars, mounts, exact command), and <code>docker exec -it &lt;name&gt; sh</code> (a shell inside a <i>running</i> container, for anything the logs didn't explain).</p>
+<div class="quiz" data-a="1">
+<h3>A container exits a second after <code>docker run</code>. Where do you look first?</h3>
+<button><code>docker exec -it ... sh</code></button>
+<button><code>docker logs &lt;name&gt;</code></button>
+<p class="why" hidden>You can't <code>exec</code> into a container that isn't running. <code>logs</code> works even after it's exited, and usually shows exactly why.</p>
+</div>
+</article>
+
+<article id="dk-exercise" data-ch="3" data-t="Exercise: fix a crashing container">
+<h2>Exercise: fix a crashing container</h2>
+<p class="lead">This one is already broken, right now, in your practice environment — on purpose.</p>
+<div class="ex"><h3>Exercise: fix broken-api</h3>
+<p class="where" data-w="code"></p>
+<p><code>docker compose up broken-api</code> fails. Find out exactly why using <code>logs</code> and <code>inspect</code>, then fix <code>docker-compose.yml</code> — not the application code — and confirm the container stays up.</p>
+<pre class="ask">docker compose up broken-api is exiting immediately in this practice environment.
+Use docker compose logs and docker inspect to find the exact missing configuration, fix docker-compose.yml (not app.py), and show me it staying up.</pre>
+</div>
+</article>
+
+<article id="k8s-model" data-ch="4" data-t="Pods, deployments and services">
+<h2>Pods, deployments and services</h2>
+<p class="lead">Kubernetes has a reputation for complexity, but the core mental model is four ideas, stacked.</p>
+<div class="play" data-flow="podmodel"></div>
+<h3>The four ideas</h3>
+<p>You declare desired state in a <b>Deployment</b> ("3 replicas of this image"). It manages a <b>ReplicaSet</b>, which keeps exactly that many <b>Pods</b> running. Each Pod gets its own IP — which changes every time it's replaced, so nothing should hard-code it. A <b>Service</b> gives a stable name and address in front of the Pods, so the rest of the system never needs to track restarts.</p>
+<div class="quiz" data-a="1">
+<h3>A Pod restarts and gets a new IP. What should other services use to keep reaching it reliably?</h3>
+<button>The old IP, updated by hand each time</button>
+<button>A Service, which stays stable across restarts</button>
+<p class="why" hidden>That's exactly the problem a Service solves — a fixed name/address in front of Pods whose individual IPs come and go.</p>
+</div>
+</article>
+
+<article id="k8s-config" data-ch="4" data-t="ConfigMaps, secrets and rollouts">
+<h2>ConfigMaps, secrets and rollouts</h2>
+<p class="lead">Configuration and code shouldn't be baked into the same image — Kubernetes gives you a clean way to keep them apart.</p>
+<h3>ConfigMaps and Secrets</h3>
+<p>A <b>ConfigMap</b> holds non-sensitive config (feature flags, a <code>config.yaml</code>); a <b>Secret</b> holds sensitive values (API keys, passwords) — the same shape, different handling. Either can be mounted as files into a Pod or exposed as environment variables. Mount as a file when a program expects to <i>read</i> a config file; use env vars for simple values.</p>
+<h3>Rollouts</h3>
+<div class="play" data-flow="rollout"></div>
+<p><code>kubectl rollout status deploy/api</code> watches a rollout in progress; <code>kubectl rollout undo deploy/api</code> rolls straight back to the previous version if the new one is bad — often the fastest "fix" during an incident, bought with zero investigation time.</p>
+</article>
+
+<article id="k8s-debug" data-ch="4" data-t="Debugging a pod">
+<h2>Debugging a pod</h2>
+<p class="lead">"The pod is crashing" has a short, reliable checklist before you touch anything.</p>
+<div class="play" data-term="k8sdebug"></div>
+<h3>describe vs. logs vs. logs --previous</h3>
+<p><code>kubectl describe pod &lt;name&gt;</code> shows events — scheduling failures, failed mounts, probe failures — often the fastest route to a cause. <code>kubectl logs &lt;name&gt;</code> shows the <i>current</i> container's output; if it already crashed and restarted, that's the new attempt. <code>kubectl logs &lt;name&gt; --previous</code> shows the attempt that actually failed.</p>
+<div class="quiz" data-a="0">
+<h3>A Pod shows <code>0/1 Ready</code>, no restarts. <code>logs</code> shows nothing unusual. What do you check next?</h3>
+<button><code>kubectl describe pod</code> — the readiness probe is probably failing</button>
+<button>Delete the Pod and hope a new one works</button>
+<p class="why" hidden>Zero restarts means the container itself hasn't crashed — so the problem is almost always a readiness probe that never passes, and <code>describe</code>'s events will show exactly that.</p>
+</div>
+</article>
+
+<article id="k8s-exercise" data-ch="4" data-t="Exercise: CrashLoopBackOff triage">
+<h2>Exercise: CrashLoopBackOff triage</h2>
+<p class="lead">Same discipline as every exercise so far: find the exact cause before you touch the fix.</p>
+<div class="ex"><h3>Exercise: find and fix the CrashLoopBackOff</h3>
+<p class="where" data-w="code"></p>
+<p>With the practice <code>kind</code> cluster up (see Chapter 7's devenv tour), run <code>break.sh k8s</code>. It removes a ConfigMap a Deployment depends on. Diagnose it the right way, then fix it.</p>
+<pre class="ask">In the practice kind cluster, a Deployment in the practice namespace is in CrashLoopBackOff after running break.sh k8s.
+Use kubectl describe and kubectl logs --previous to find the exact cause before changing anything, then fix it and confirm the Pod becomes Ready.</pre>
+</div>
+</article>
+
+<article id="cl-cost" data-ch="5" data-t="Context, models and cost">
+<h2>Context, models and cost</h2>
+<p class="lead">Operations work tends to generate huge amounts of text — logs, manifests, Terraform plans. None of it is free to hand to a model.</p>
+<h3>Which Claude surface fits the job</h3>
+<div class="row" id="where"></div>
+<p id="whereout" class="cap" aria-live="polite"></p>
+<h3>The context window fills up fast with ops data</h3>
+<div class="bar" id="ctx"></div>
+<p id="ctxout" class="cap" aria-live="polite"></p>
+<div class="row" id="ctxb"></div>
+<h3>Picking a model for the job</h3>
+<div class="row" id="jobs"></div>
+<div id="models"></div>
+<p id="modelout" class="cap" aria-live="polite"></p>
+<h3>Effort level</h3>
+<input type="range" id="eff" min="0" max="4" value="1" aria-label="Effort level">
+<p><b id="effn"></b> — <span id="effout"></span></p>
+<h3>Rough cost for a task</h3>
+<div class="row"><label>Input tokens (thousands) <input type="range" id="tin" min="1" max="200" value="20"></label></div>
+<div class="row"><label>Output tokens (thousands) <input type="range" id="tout" min="1" max="50" value="5"></label></div>
+<p>Input: <b id="tinn"></b> tokens · Output: <b id="toutn"></b> tokens</p>
+<div id="cost"></div>
+</article>
+
+<article id="cl-prompt" data-ch="5" data-t="Writing a good incident prompt">
+<h2>Writing a good incident prompt</h2>
+<p class="lead">The same five parts that make any Claude prompt good matter even more under incident pressure, when it's tempting to skip straight to "just fix it."</p>
+<div class="row" id="parts"></div>
+<pre class="cap" id="built"></pre>
+<p id="builtout" class="cap" aria-live="polite"></p>
+<h3>What this means for you</h3>
+<ul>
+<li><b>Goal</b> — what you actually need to know or decide.</li>
+<li><b>Context</b> — the real setup: what it runs on, what changed recently.</li>
+<li><b>Limits</b> — read-only first, nothing applied without you approving it.</li>
+<li><b>Format</b> — timeline, then cause, then the next command.</li>
+<li><b>Proof</b> — the exact log line or metric behind the conclusion.</li>
+</ul>
+</article>
+
+<article id="cl-guardrails" data-ch="5" data-t="Guardrails: permissions and rules">
+<h2>Guardrails: permissions and rules</h2>
+<p class="lead">The riskier the environment, the more it matters to control exactly what an agent is allowed to do without asking.</p>
+<h3>Permission modes</h3>
+<div class="row" id="modes"></div>
+<div id="perm"></div>
+<p id="permout" class="cap" aria-live="polite"></p>
+<h3>Where does a rule belong?</h3>
+<p id="ruleq" class="cap"></p>
+<div class="row" id="ruleb"></div>
+<p id="ruleout" class="cap" aria-live="polite"></p>
+</article>
+
+<article id="cl-exercise" data-ch="5" data-t="Exercise: triage a log bundle">
+<h2>Exercise: triage a log bundle</h2>
+<p class="lead">Put the last three lessons together on a real (if small) incident.</p>
+<div class="ex"><h3>Exercise: find the root cause, read-only</h3>
+<p class="where" data-w="code"></p>
+<p>The practice environment's <code>devenv/incident/</code> folder has two short log files from a slow-checkout incident. Ask Claude Code to read them — read-only — and build a timeline before concluding anything.</p>
+<pre class="ask">Read devenv/incident/app.log and devenv/incident/payments-service.log, read-only, and build a short timeline of what happened.
+Give me one most-likely root cause, and quote the exact log line that supports it. Don't change anything yet.</pre>
+</div>
+</article>
+
+<article id="env-tour" data-ch="6" data-t="Tour of the practice environment">
+<h2>Tour of the practice environment</h2>
+<p class="lead">Everything in this course's exercises runs in one disposable Docker setup, included with the course.</p>
+<h3>Starting it</h3>
+<pre class="cmd">cd devenv
+docker compose up -d
+docker compose exec practice bash</pre>
+<p>Or open <code>devenv/</code> in VS Code or Claude Code and choose "Reopen in Container" — it uses the same <code>docker-compose.yml</code>.</p>
+<h3>What's inside</h3>
+<div class="tbl"><table><tr><th>Tool</th><th>Why it's there</th></tr>
+<tr><td>Standard Linux CLI tools</td><td><code>ip</code>, <code>ss</code>, <code>dig</code>, <code>traceroute</code>, <code>tcpdump</code>, <code>nmap</code>, <code>strace</code>, <code>lsof</code>, <code>htop</code></td></tr>
+<tr><td><code>supervisord</code></td><td>stands in for <code>systemctl</code>/<code>journalctl</code> — see Chapter 1's caveat</td></tr>
+<tr><td>Docker CLI (socket-mounted)</td><td><code>docker build/run/logs/inspect</code> against sibling containers</td></tr>
+<tr><td><code>kubectl</code> + <code>kind</code></td><td>a real, disposable Kubernetes cluster</td></tr>
+<tr><td><code>break.sh</code></td><td>plants, and undoes, one fault at a time</td></tr>
+</table></div>
+<p><code>break.sh perm|dns|disk|conn|k8s|final|reset</code> — see <code>devenv/README.md</code> for exactly what each one does. Every exercise in this course tells you which one to run.</p>
+</article>
+
+<article id="env-project" data-ch="6" data-t="Final project: fix three planted faults">
+<h2>Final project: fix three planted faults</h2>
+<p class="lead">Everything from this course, in one pass: isolate, reproduce, fix, then make sure it can't silently happen again.</p>
+<p>Work in the practice container with Claude Code. You don't need the Kubernetes cluster for this one — just the base container.</p>
+<h3>Stage 1: explore</h3>
+<pre class="ask">Run break.sh final in this container. Three faults are now planted across permissions, DNS and networking.
+Without fixing anything yet, build me an inventory of every symptom you can find and which layer each one points to.</pre>
+<h3>Stage 2: fix</h3>
+<pre class="ask">Now fix the three faults one at a time. After each one, show me the exact command that proves it's actually fixed before moving to the next.</pre>
+<h3>Stage 3: prevent</h3>
+<pre class="ask">For each of the three faults, suggest one concrete guardrail that would have caught it automatically (a monitor, a check in a deploy script, or a Claude Code hook/deny rule).
+I don't need code for all of them — a one-line description of each is enough.</pre>
+<h3>Stage 4: review</h3>
+<pre class="ask">Use a subagent to review your own fixes against the original three symptoms from Stage 1. Did every symptom get a real root-cause fix, or did any just get papered over?</pre>
+<div class="stage"><h3>Are you finished?</h3><div id="fin"></div><p class="cap" id="finout" aria-live="polite"></p></div>
+</article>
+
+<article id="env-done" data-ch="6" data-t="Are you finished?">
+<h2>Are you finished?</h2>
+<p class="lead">You went from "what is a path" to planting and fixing real, multi-layer faults, with an agent helping — and staying in control.</p>
+<h3>Keep these close</h3>
+<div class="tbl"><table><tr><th>When</th><th>Do</th></tr>
+<tr><td>Something's "down"</td><td>Isolate the layer before touching anything</td></tr>
+<tr><td>About to run a destructive command</td><td>Read-only check first, then ask before applying</td></tr>
+<tr><td>Two changes, one restart</td><td>Separate them — you need to know which one mattered</td></tr>
+<tr><td>Same incident twice</td><td>That's a guardrail you're missing, not bad luck</td></tr>
+<tr><td>Must never happen again</td><td>A monitor, a hook, or a deny rule — not a note to "remember"</td></tr>
+</table></div>
+<h3>Go further</h3>
+<ul>
+<li><a href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a></li>
+<li><a href="https://kubernetes.io/docs/tasks/debug/debug-application/">Kubernetes: debugging applications</a></li>
+<li><a href="https://academy.claude.com/">Claude Academy</a>, with free courses such as Claude Code 101</li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Prompting best practices</a></li>
+</ul>
+</article>
+
+</div></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const CH=[['Linux foundations','The shell, processes, services and disks — mastering the basics.'],['Networking foundations','Packets, DNS, ports and firewalls, from first principles.'],['Troubleshooting like a pro','A real method: isolate, reproduce, fix — then prevent.'],['Containers with Docker','Images, containers, networking and debugging.'],['Orchestration with Kubernetes','Pods, deployments, services, and how to debug them.'],['Using Claude for DevOps work','Context, prompts, models and guardrails for operations work.'],['Practice environment and final project','Run it yourself, break it on purpose, then fix it for real.']];
+const arts=$$('article'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const KEY='devops-course-v1';let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+
+/* step player shared by all animations */
+function player(el,view,n,draw,ms=2600,loop=false){
+  let i=0,t=0;const c=document.createElement('div');c.className='ctl';
+  c.innerHTML='<button class="main">Play</button><button>Next step</button><span></span>';
+  el.append(view,c);const [p,nx]=$$('button',c),s=$('span',c);
+  const show=k=>{i=k;draw(i);s.textContent=`Step ${i+1} of ${n}`;if(!t)p.textContent=i===n-1?'Replay':'Play'};
+  const stop=()=>{clearInterval(t);t=0;p.textContent=i===n-1?'Replay':'Play'};
+  const play=()=>{if(i===n-1)show(0);t=setInterval(()=>{if(i===n-1){if(loop)return show(0);return stop()}show(i+1);if(i===n-1&&!loop)stop()},ms);p.textContent='Pause'};
+  p.onclick=()=>t?stop():play();nx.onclick=()=>{stop();show((i+1)%n)};
+  show(0);el.api={start(){show(0);if(!calm&&!t)play()},stop};
+}
+const div=(c)=>{const d=document.createElement('div');d.className=c;return d};
+
+/* troubleshooting loop: think / act / observe / done? */
+const LOOPS={
+perm:{g:'Fix the permission error',s:['"Permission denied" writing to /srv/app. Check ownership.','ls -ld /srv/app','Owned by root, but the app runs as student.','Found the mismatch, not fixed yet.','A deploy script once ran with sudo and left root-owned files.','chown -R student:student /srv/app','The app writes its cache file with no error','Fixed. Add a check so the deploy script can\'t do that again.']},
+dns:{g:'Fix the DNS lookup',s:['"host not found" for api.internal. Check resolution.','dig api.internal +short, or getent hosts api.internal','No answer — or the wrong address comes back.','Found the gap, not fixed yet.','A teammate (or break.sh) changed the record during cleanup.','Correct the record, then re-check.','The lookup now returns the right address.','Resolution works again. Note down who owns this record.']},
+disk:{g:'Fix the full disk',s:['Deploy failed with "no space left". Check usage.','df -h /var/log','/var/log is 100% full. One file is huge.','Found the cause, not fixed yet.','Debug logging was left on and one log grew to several GB.','Rotate/remove the file, turn off debug logging, redeploy.','df -h shows healthy free space again.','Fixed. Add a logrotate rule so it can\'t happen again.']},
+conn:{g:'Fix the connection',s:['Client gets a timeout on port 9000. Check the listener.','ss -ltnp | grep 9000','Something IS listening — so this isn\'t a crashed service.','Found a clue, not fixed yet.','A firewall rule is silently dropping that port.','Remove the bad iptables rule, show the diff.','curl now returns 200 instead of timing out.','Connection restored. Report back what rule caused it.']},
+crash:{g:'Fix the crashing pod',s:['Pod is in CrashLoopBackOff. Check its state.','kubectl describe pod api-0','Last state: config file not found — a mounted file is missing.','Found the cause, not fixed yet.','The ConfigMap it depends on was deleted.','Recreate the ConfigMap, show the diff.','kubectl get pods shows Running, 0 restarts for 2 minutes.','Pod is healthy. Report back.']}};
+function loop(el){
+  const D=LOOPS[el.dataset.loop],N=[['Think',200,70],['Act',330,200],['Observe',200,330],['Done?',70,200]];
+  const v=div('loop');v.innerHTML=`<svg viewBox="0 0 400 400" role="img" aria-label="A loop: think, act, observe, check if done"><circle cx="200" cy="200" r="130" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><g class="orb"><circle cx="200" cy="70" r="66" fill="none" stroke="currentColor" stroke-width="4"/></g>${N.map(a=>`<circle class="n" cx="${a[1]}" cy="${a[2]}" r="55" stroke="currentColor" stroke-width="3"/><text x="${a[1]}" y="${a[2]+7}" text-anchor="middle" font-size="21" font-weight="600">${a[0]}</text>`).join('')}<text x="200" y="192" text-anchor="middle" font-size="16" fill="currentColor">Goal</text><text x="200" y="216" text-anchor="middle" font-size="19" font-weight="600" fill="currentColor">${D.g}</text></svg><ul class="log"></ul>`;
+  const c=$$('.n',v),t=$$('text',v),l=$('.log',v),o=$('.orb',v);
+  player(el,v,D.s.length,i=>{o.style.transform=`rotate(${i*90}deg)`;c.forEach((x,k)=>{const on=k===i%4;x.style.fill=on?'var(--on)':'var(--field)';t[k].style.fill=on?'var(--field)':'var(--on)'});
+    if(i&&l.children.length===i)l.insertAdjacentHTML('beforeend',`<li><b>${N[i%4][0]}</b>${D.s[i]}</li>`);
+    else l.innerHTML=D.s.slice(0,i+1).map((s,k)=>`<li><b>${N[k%4][0]}</b>${s}</li>`).join('')},2300,true);
+}
+/* flows */
+const FLOWS={
+packet:[['Your app','Your OS','The network','The server'],[[0,'Your app calls connect() to an IP and port.'],[1,'The OS checks: is the destination on this subnet, or does it need the default gateway?'],[2,'Routers forward the packet, each one a little closer to the destination.'],[3,'The server\'s OS delivers it to whatever process is listening on that port.']]],
+dnsflow:[['Browser','Resolver','Root / TLD','Authoritative'],[[0,'You type a hostname. The browser asks the OS resolver.'],[1,'The resolver checks its cache first — if it\'s cached, resolution ends right here.'],[2,'If not cached, it asks a root server, then a TLD server, where the authoritative server is.'],[3,'The authoritative server answers with the address, which gets cached along the way back.']]],
+dockerbuild:[['Dockerfile','Build','Image','Container'],[[0,'Each instruction (FROM, RUN, COPY) becomes one layer.'],[1,'docker build reuses cached layers that haven\'t changed — only new or changed steps rerun.'],[2,'The result is an image: a read-only stack of layers plus metadata.'],[3,'docker run adds one thin writable layer on top — that\'s a container.']]],
+dockernet:[['Container A','Docker network','Container B'],[[0,'Container A looks up "db" by name, not by IP.'],[1,'Docker\'s embedded DNS on the network answers with B\'s current address.'],[2,'Traffic goes straight to Container B over the virtual network.']]],
+podmodel:[['Deployment','ReplicaSet','Pod','Service'],[[0,'You declare desired state: "3 replicas of this image."'],[1,'The Deployment manages a ReplicaSet that keeps exactly that many Pods alive.'],[2,'Each Pod gets its own IP — which changes if the Pod is replaced.'],[3,'A Service gives a stable name and address in front of the Pods.']]],
+rollout:[['Old ReplicaSet','New ReplicaSet','Traffic'],[[0,'Before a rollout, all traffic goes to the old version.'],[1,'Kubernetes creates new Pods on the new ReplicaSet, one at a time.'],[2,'Traffic shifts gradually as new Pods become Ready and old ones terminate.']]]};
+function flow(el){
+  const [N,S]=FLOWS[el.dataset.flow],v=document.createElement('div');v.innerHTML=`<div class="flow">${N.map(n=>`<div>${n}</div>`).join('')}<i></i></div><p class="cap" aria-live="polite"></p>`;
+  const f=$('.flow',v),b=$$('.flow>div',v),d=$('i',v),p=$('.cap',v);let cur=0;
+  const put=()=>{const x=b[cur];d.style.transform=`translate(${x.offsetLeft+x.offsetWidth/2-9}px,${x.offsetTop-9}px)`};
+  player(el,v,S.length,i=>{cur=S[i][0];b.forEach((x,k)=>x.classList.toggle('on',k===cur));put();p.innerHTML=S[i][1]},3600);
+  const ro=new ResizeObserver(put);ro.observe(f)}
+/* terminal */
+const TERMS={
+linuxlogs:[['u','$ systemctl status web'],['t','● web.service - loaded, active (running)'],['u','$ journalctl -u web --since "10 min ago"'],['t','Oct 12 10:02:14 web[2291]: ECONNREFUSED connecting to db:5432'],['o','The web service itself is up — but it can\'t reach the database on port 5432.'],['u','$ nc -zv db 5432'],['t','nc: connect to db port 5432 (tcp) failed: Connection refused'],['o','Confirmed: nothing is listening on db:5432. Check the database service next.']],
+correlate:[['u','$ grep ERROR app.log | tail -5'],['t','10:02:11 ERROR db timeout'],['u','$ grep "10:02" db.log'],['t','10:02:09 WARN connection pool exhausted'],['o','The pool ran out two seconds before the app saw a timeout — almost certainly the root cause, not a coincidence.']],
+dig:[['u','$ dig api.internal +short'],['t','(no answer, or the wrong address)'],['o','This name isn\'t resolving correctly.'],['u','$ dig @8.8.8.8 example.com +short'],['t','93.184.216.34'],['o','Public DNS works fine, so the problem is specific to this one internal name, not DNS in general.']],
+dockerdebug:[['u','$ docker ps -a'],['t','CONTAINER ID   STATUS                      NAMES\nd2f1a9         Exited (1) 12 seconds ago   broken-api'],['u','$ docker logs broken-api --tail 20'],['t','Error: DATABASE_URL is not set'],['o','The container exits immediately because a required environment variable is missing.'],['u',"$ docker inspect broken-api --format '{{.Config.Env}}'"],['t','[PATH=/usr/local/sbin:... PORT=8080]'],['o','Confirmed — DATABASE_URL really is missing from the container\'s environment.']],
+k8sdebug:[['u','$ kubectl get pods -n practice'],['t','api-7d9f9   0/1   CrashLoopBackOff   5   4m'],['u','$ kubectl logs api-7d9f9 -n practice --previous'],['t','panic: config file not found: /etc/api/config.yaml'],['o','The previous container exited because a mounted config file is missing.'],['u','$ kubectl describe pod api-7d9f9 -n practice'],['t','Warning  FailedMount  configmap "api-config" not found'],['o','The ConfigMap this Pod expects was deleted. That\'s the real cause.']]};
+function term(el){const S=TERMS[el.dataset.term],v=div('term');v.tabIndex=0;player(el,v,S.length,i=>{const h=s=>`<div class="${s[0]}">${s[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</div>`;if(i&&v.children.length===i)v.insertAdjacentHTML('beforeend',h(S[i]));else v.innerHTML=S.slice(0,i+1).map(h).join('');v.scrollTop=v.scrollHeight},1900)}
+$$('.play').forEach(e=>{const d=e.dataset;d.loop?loop(e):d.flow?flow(e):term(e)});
+
+/* choice buttons */
+const choose=(box,items,fn,start=0)=>{box.innerHTML=items.map(t=>`<button aria-pressed="false">${t}</button>`).join('');const b=$$('button',box),go=i=>{b.forEach((x,k)=>x.setAttribute('aria-pressed',k===i));fn(i)};b.forEach((x,i)=>x.onclick=()=>go(i));go(start)};
+choose($('#pick'),['Permission error','DNS failure','Full disk'],i=>{const e=$('#loop2');const live=e.api;live.stop();e.innerHTML='';e.dataset.loop=['perm','dns','disk'][i];loop(e);if(location.hash==='#ts-loop')e.api.start()});
+const W=[['Explain a cryptic kubectl error','<b>Claude app.</b> Paste the output and ask. No setup needed.'],['Add a /healthz check across 40 services','<b>Claude Code.</b> It can find every service, edit them consistently, and run the tests.'],['Auto-triage alerts every night','<b>Claude Code in a script,</b> with <code>claude -p</code>. Move to the API if it becomes a real service.'],['Decide between two architectures','<b>Claude app.</b> Talk it through, then bring the decision into your project.'],['Add anomaly detection to your product','<b>Claude API.</b> Your own code calls it, so your users get the feature.']];
+choose($('#where'),W.map(w=>w[0]),i=>$('#whereout').innerHTML=W[i][1]);
+
+/* context */
+{const T=[['Paste a service log',14],['Paste a full Terraform plan',28],['Paste a Kubernetes manifest',6],['Paste an incident timeline',10]];let c=[['CLAUDE.md',4]];
+const box=$('#ctx'),out=$('#ctxout');
+const draw=m=>{const s=c.reduce((a,x)=>a+x[1],0);box.innerHTML=c.map((x,i)=>`<div title="${x[0]}" style="width:${x[1]}%;background:var(--on);opacity:${x[0]==='Summary'?1:.45+.18*(i%3)};border-right:2px solid var(--field)"></div>`).join('');out.innerHTML=`<b>${s}% full.</b> `+(m||(s<35?'Plenty of room. Claude can focus.':s<70?'Getting busy. Is all of this still useful?':'Crowded. Important details are easy to miss, and every message costs more.'))};
+const bs=[...T.map(t=>[t[0],()=>{let m;if(c.reduce((a,x)=>a+x[1],0)+t[1]>100){c=[['CLAUDE.md',4],['Summary',12],t];m='It was full, so old messages were squeezed into a summary. Small details may be lost.'}else c.push(t);draw(m)}]),['/compact',()=>{c=[['CLAUDE.md',4],['Summary',10]];draw('The history is now a short summary. The task can continue.')}],['/clear',()=>{c=[['CLAUDE.md',4]];draw('A clean desk. Only the project notes are loaded.')}]];
+$('#ctxb').innerHTML=bs.map(b=>`<button>${b[0]}</button>`).join('');$$('#ctxb button').forEach((b,i)=>b.onclick=bs[i][1]);draw()}
+
+/* models */
+const M=[['Haiku 5.5',.1,.5,'Fastest'],['Sonnet 5.6',2,10,'Fast'],['Opus 5.6',4,20,'Moderate'],['Fable 5.2',8,40,'Moderate']];
+const J=[['Explain a cryptic kubectl error',2,'Good at long diagnostic work, and the usual starting point.'],['Label thousands of log lines by severity',0,'Each item is small and simple. Speed and price matter most.'],['Write a small backup script',1,'Clear and well defined. Sonnet is quick and strong enough.'],['Replan a multi-region migration',3,'Very long and demanding work. Try Opus first, use Fable if it falls short.'],['Review a Terraform plan before apply',2,'Missing a real risk costs more than the review.'],['Write a systemd unit file',1,'Follows existing patterns. Move up to Opus if the logic is subtle.']];
+choose($('#jobs'),J.map(j=>j[0]),i=>{const k=J[i][1];$('#models').innerHTML=M.map((m,x)=>`<div class="bar" style="opacity:${x===k?1:.7};font-weight:${x===k?700:400}"><span>${m[0]}</span><i style="width:${m[2]/40*100}%"></i><span>${x?'':'from '}$${m[2]<1?m[2].toFixed(2):m[2]}</span></div>`).join('')+'<p class="note">Price per million output tokens, December 2026.</p>';$('#modelout').innerHTML=`<b>Try ${M[k][0]}.</b> ${J[i][2]} Speed: ${M[k][3].toLowerCase()}.`});
+const E=[['Low','A quick look. Good for simple questions and formatting.'],['Medium','The normal setting for current models in Claude Code. Right for most daily work.'],['High','More careful. Good for tricky incidents and design decisions.'],['Extra high (xhigh)','Long, deep work. Expect to wait and to use many more tokens.'],['Max','The most thinking possible. Keep it for problems that defeated the other levels. In Claude Code it lasts for the current session only.']];
+const eff=$('#eff'),de=()=>{$('#effn').textContent=E[eff.value][0];$('#effout').textContent=E[eff.value][1];eff.setAttribute('aria-valuetext',E[eff.value][0])};eff.oninput=de;de();
+const ti=$('#tin'),to=$('#tout'),dc=()=>{const a=ti.value*1e3,b=to.value*1e3,c=M.map(m=>(a*m[1]+b*m[2])/1e6),x=Math.max(...c);$('#tinn').textContent=a.toLocaleString('en');$('#toutn').textContent=b.toLocaleString('en');$('#cost').innerHTML=M.map((m,i)=>`<div class="bar"><span>${m[0]}</span><i style="width:${c[i]/x*100}%"></i><span>$${c[i].toFixed(c[i]<.1?3:2)}</span></div>`).join('')};ti.oninput=to.oninput=dc;dc();
+
+/* prompt builder */
+{const P=[['Goal','Find out why checkout latency doubled since Tuesday.','the goal'],['Context','A Kubernetes Deployment, 6 replicas, behind an nginx ingress. Nothing deployed since Monday.','your real setup'],['Limits','Read-only commands only. Do not restart anything without asking.','your limits'],['Format','Give me a short timeline, then the single most likely cause, then the command to confirm it.','the shape of the answer'],['Proof','Tell me exactly which log line or metric supports your conclusion.','a way to check it']];const on=[1,0,0,0,0];
+const box=$('#parts');box.innerHTML=P.map((p,i)=>`<button aria-pressed="${!!on[i]}">${p[0]}</button>`).join('');
+const draw=()=>{$('#built').textContent=P.filter((p,i)=>on[i]).map(p=>p[1]).join('\n')||'(empty prompt)';const miss=P.filter((p,i)=>!on[i]).map(p=>p[2]);$('#builtout').innerHTML=miss.length?`<b>Claude must guess:</b> ${miss.join(', ')}.`:'<b>Nothing important is left to guess.</b> Five sentences, and you will probably need only one round.'};
+$$('button',box).forEach((b,i)=>b.onclick=()=>{on[i]^=1;b.setAttribute('aria-pressed',!!on[i]);draw()});draw()}
+
+/* permissions */
+{const A=['Read main.tf','Edit a Kubernetes manifest','Run terraform plan','kubectl delete on production','Read .env (deny rule)'];
+const R=[['Manual',['Runs','Asks you','Asks you','Asks you','Blocked'],'You approve each edit and command. Slow, but good for learning.'],['Accept edits',['Runs','Runs','Asks you','Asks you','Blocked'],'File edits in your project go through. Other commands still ask.'],['Plan',['Runs','Not allowed','Checked first','Not allowed','Blocked'],'Read and research only, until you approve the plan.'],['Auto',['Runs','Runs','Checked first','Usually stopped','Blocked'],'A second model checks actions and stops risky ones. It can be wrong, so keep your deny rules.']];
+choose($('#modes'),R.map(r=>r[0]),i=>{$('#perm').innerHTML='<table>'+A.map((a,k)=>`<tr><td>${a}</td><td><b>${R[i][1][k]}</b></td></tr>`).join('')+'</table>';$('#permout').textContent=R[i][2]})}
+
+/* where a rule belongs */
+{const Q=[['“Our staging cluster context is named staging-eu.”',0,'A short fact needed in most sessions.'],['“Never run kubectl delete on the prod namespace.”',2,'No exceptions — enforce it with a deny rule.'],['“These are the 12 steps of our incident process.”',1,'A long procedure you need only sometimes.'],['“Prefer small, focused commits.”',0,'A preference with exceptions — advice is enough.'],['“Always run terraform fmt before every commit.”',2,'Must happen every time — use a hook.']];let q=0;const O=['CLAUDE.md','A skill','A hook or deny rule'];
+const ask=()=>{$('#ruleq').textContent=Q[q][0];$('#ruleout').textContent='Choose a place.';$('#ruleb').innerHTML=O.map(o=>`<button>${o}</button>`).join('');$$('#ruleb button').forEach((b,i)=>b.onclick=()=>{const ok=i===Q[q][1];$('#ruleout').innerHTML=(ok?'<b>Right.</b> ':`<b>Better: ${O[Q[q][1]]}.</b> `)+Q[q][2];if(!$('#ruleb .nx')){const n=document.createElement('button');n.className='nx';n.textContent='Next rule';n.onclick=()=>{q=(q+1)%Q.length;ask()};$('#ruleb').append(n)}})};ask()}
+
+/* final checklist, saved */
+{const F=['I found all three planted faults before fixing any of them','Each fix was verified with a command, not assumed','I added at least one guardrail so a fault can\'t silently recur','I used read-only commands first on anything resembling production','I can explain each root cause in one sentence'];done._fin=done._fin||[];
+$('#fin').innerHTML=F.map((f,i)=>`<label style="display:flex;gap:12px;align-items:center;min-height:44px"><input type="checkbox" id="fin${i}" style="width:22px;height:22px;flex:none;accent-color:var(--on)"${done._fin[i]?' checked':''}><span>${f}</span></label>`).join('');
+const d=()=>{const n=$$('#fin input').filter(x=>x.checked).length;$('#finout').innerHTML=n===F.length?'<b>Well done.</b> You went from first principles to diagnosing and fixing real, multi-layer faults, with an agent helping and you in control. Now try it on something real.':`${n} of ${F.length} complete.`};
+$('#fin').onchange=()=>{done._fin=$$('#fin input').map(x=>x.checked);save();d()};d()}
+
+/* exercises, copy, quizzes */
+$$('.where').forEach(w=>w.textContent=w.dataset.w==='chat'?'Do this in the Claude app. Copy the prompt into a new chat.':'Do this in Claude Code, inside the practice environment.');
+$$('article pre.ask:not(#built),article pre.cmd').forEach(p=>{const r=div('row copy');r.style.marginBottom='18px';r.innerHTML=`<button>Copy${p.matches('.ask')?' prompt':''}</button>`+(p.closest('.ex')?.querySelector('[data-w=chat]')?'<a href="https://claude.ai/new" style="display:inline-flex;align-items:center;min-height:44px;padding:0 8px">Open Claude</a>':'');p.after(r);const b=$('button',r),t=b.textContent;
+b.onclick=async()=>{try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied'}catch(e){const s=getSelection();s.selectAllChildren(p);b.textContent='Selected, now press Ctrl+C or Cmd+C'}setTimeout(()=>b.textContent=t,2200)}});
+$$('.quiz').forEach(q=>{const b=$$('button',q),a=+q.dataset.a,w=$('.why',q);w.setAttribute('aria-live','polite');const txt=w.innerHTML;b.forEach((x,i)=>x.onclick=()=>{x.classList.add(i===a?'yes':'no');w.hidden=false;w.innerHTML=i===a?'<b>Correct.</b> '+txt:'<b>Not quite.</b> Try another answer.'})});
+
+/* navigation */
+arts.forEach((a,i)=>{const c=document.createElement('p');c.className='crumb';c.textContent=`Chapter ${+a.dataset.ch+1}: ${CH[a.dataset.ch][0]}`;a.prepend(c);$('h2',a).tabIndex=-1;
+const n=div('next');n.innerHTML=(i?'<button>Previous</button>':'<span></span>')+`<button class="main">${i<arts.length-1?'Mark done and continue':'Finish the course'}</button>`;a.append(n);
+if(i)$('button',n).onclick=()=>location.hash=arts[i-1].id;$('.main',n).onclick=()=>{done[a.id]=1;save();nav();location.hash=i<arts.length-1?arts[i+1].id:''}});
+const links=(c,cur)=>arts.filter(a=>+a.dataset.ch===c).map(a=>[a,`<a href="#${a.id}"${done[a.id]?' class="ok"':''}${a.id===cur?' aria-current="page"':''}><span class="tick"></span><span>${a.dataset.t}${done[a.id]?'<span style="position:absolute;clip-path:inset(50%)"> (done)</span>':''}</span></a>`][1]);
+function setCollapseLabel(){const b=$('#collapseAll');if(!b)return;const allOpen=$$('#side details').every(d=>d.open);b.textContent=allOpen?'▾':'▸';const label=allOpen?'Collapse all chapters':'Expand all chapters';b.title=label;b.setAttribute('aria-label',label)}
+function nav(){const cur=location.hash.slice(1);done._collapsed=done._collapsed||[];
+$('#side').innerHTML='<div class="side-head"><strong>Contents</strong><span class="row"><button id="collapseAll" type="button"></button><button id="sideClose" type="button" title="Close" aria-label="Close contents menu">✕</button></span></div>'
++CH.map((c,i)=>`<details data-i="${i}"${done._collapsed.includes(i)?'':' open'}><summary>${i+1}. ${c[0]}</summary>${links(i,cur).join('')}</details>`).join('');
+$('#map').innerHTML=CH.map((c,i)=>`<section><div><h3>${i+1}. ${c[0]}</h3><p>${c[1]}</p></div><ul>${links(i).map(l=>`<li>${l}</li>`).join('')}</ul></section>`).join('');
+const n=arts.filter(a=>done[a.id]).length;$('#ptxt').textContent=innerWidth<520?`${n}/${arts.length}`:`${n} of ${arts.length} done`;$('#prog b').style.width=n/arts.length*100+'%';
+const nx=arts.find(a=>!done[a.id]);$('#start').textContent=n===0?'Start lesson one':nx?'Continue: '+nx.dataset.t:'Start again from lesson one';$('#start').onclick=()=>location.hash=(nx||arts[0]).id;
+$$('#side details').forEach(d=>d.ontoggle=()=>{const i=+d.dataset.i;done._collapsed=done._collapsed.filter(x=>x!==i);if(!d.open)done._collapsed.push(i);save();setCollapseLabel()});
+$('#collapseAll').onclick=()=>{const allOpen=$$('#side details').every(d=>d.open);$$('#side details').forEach(d=>d.open=!allOpen);done._collapsed=allOpen?CH.map((_,i)=>i):[];save();setCollapseLabel()};
+setCollapseLabel();
+$('#sideClose').onclick=closeSide}
+const menu=$('#menu'),side=$('#side'),course=$('#course'),reopen=$('#reopen'),shut=()=>{side.classList.remove('open');menu.setAttribute('aria-expanded',false)};
+menu.onclick=()=>menu.setAttribute('aria-expanded',side.classList.toggle('open'));
+side.onclick=e=>{if(e.target.closest('a'))shut()};
+function closeSide(){if(innerWidth<900){shut();return}course.classList.add('side-closed');side.classList.add('closed');reopen.hidden=false}
+function openSide(){course.classList.remove('side-closed');side.classList.remove('closed');reopen.hidden=true}
+reopen.onclick=openSide;
+function route(first){const a=arts.find(x=>x.id===location.hash.slice(1));
+$('#home').hidden=!!a;$('#lessons').hidden=!a;$('#course').style.gridTemplateColumns=a?'':'0 0';side.style.visibility=a||innerWidth<900?'':'hidden';$('#course').style.height=a?'':'0';$('#course').style.overflow=a?'':'hidden';
+arts.forEach(x=>x.hidden=x!==a);$$('.play').forEach(p=>p.api.stop());nav();shut();
+const p=$('.play',a||$('#home'));if(p)p.api.start();
+if(!first){const up=()=>scrollTo(0,0);up();requestAnimationFrame(up);if(a)$('h2',a).focus({preventScroll:true});}
+const c=$('#side [aria-current]');if(c&&innerWidth>=900)side.scrollTop=Math.max(0,c.offsetTop-200)}
+addEventListener('hashchange',()=>route());route(true);
+}
+</script>
+</body></html>

@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: practice
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: api }
+  template:
+    metadata:
+      labels: { app: api }
+    spec:
+      containers:
+        - name: api
+          image: busybox:stable
+          # Fails fast and loudly if the mounted config is missing —
+          # exactly what break.sh k8s induces by deleting the ConfigMap.
+          command:
+            - sh
+            - -c
+            - |
+              if [ ! -f /etc/api/config.yaml ]; then
+                echo "panic: config file not found: /etc/api/config.yaml" >&2
+                exit 1
+              fi
+              echo "config ok, serving forever"
+              while true; do sleep 3600; done
+          volumeMounts:
+            - name: config
+              mountPath: /etc/api
+      volumes:
+        - name: config
+          configMap:
+            name: api-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  namespace: practice
+spec:
+  selector: { app: api }
+  ports:
+    - port: 80
+      targetPort: 8080

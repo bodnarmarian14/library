@@ -1,0 +1,33 @@
+services:
+  practice:
+    build: .
+    privileged: true # needed for iptables/tc exercises and for kind
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock # docker-outside-of-docker
+      - ..:/workspace:cached
+    networks:
+      practice-net:
+        aliases: [practice]
+    tty: true
+    stdin_open: true
+
+  web:
+    image: nginx:alpine
+    networks:
+      practice-net:
+        aliases: [web]
+
+  # Intentionally broken out of the box: DATABASE_URL is missing.
+  # Chapter 4's exercise is to find that with `docker compose logs` /
+  # `docker inspect`, then fix THIS FILE (not the app code).
+  broken-api:
+    build: ./broken-api
+    environment:
+      PORT: "8080"
+      # DATABASE_URL: "postgres://app:app@db:5432/app"   # <- add this back
+    networks:
+      practice-net:
+        aliases: [broken-api]
+
+networks:
+  practice-net:
