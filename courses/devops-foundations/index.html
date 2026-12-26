@@ -25,6 +25,8 @@ pre.ask{white-space:pre-wrap;overflow-wrap:anywhere}
 <style>
 #top{min-height:65px;display:flex;gap:16px;align-items:center;padding:10px max(4vw,16px);border-bottom:1.5px solid var(--ink);position:sticky;top:0;background:var(--bg);z-index:5}
 #top a{font:700 18px var(--head);text-decoration:none;white-space:nowrap}
+#toLibrary{font:600 14px Inter,system-ui,sans-serif!important;color:var(--mute);padding-right:16px;margin-right:2px;border-right:1px solid var(--line)}
+#toLibrary:hover{color:var(--ink)}
 #prog{flex:1;display:flex;gap:10px;align-items:center;justify-content:flex-end;font-size:14px;color:var(--mute);white-space:nowrap}
 #prog i{display:block;width:min(160px,22vw);height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
 #prog b{display:block;height:100%;width:0;background:var(--ink);transition:width .4s}
@@ -39,7 +41,7 @@ pre.ask{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:820px){#home .hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.loop{grid-template-columns:minmax(0,1fr)}.loop svg{max-width:300px;margin:auto}.loop .log{height:180px}}
 </style>
-<header id="top"><a href="#">DevOps Foundations</a><span id="prog"><span id="ptxt"></span><i><b></b></i></span><button id="menu" aria-expanded="false">Lessons</button></header>
+<header id="top"><a id="toLibrary" href="../../index.html" title="Back to Library">← Library</a><a href="#">DevOps Foundations</a><span id="prog"><span id="ptxt"></span><i><b></b></i></span><button id="menu" aria-expanded="false">Lessons</button></header>
 <button id="reopen" hidden aria-label="Open contents menu">☰ Contents</button>
 
 <main id="home">
