@@ -1,0 +1,10 @@
+[
+  {
+    "slug": "claude-for-engineers",
+    "title": "Claude for engineers",
+    "description": "A beginner-friendly interactive course on using Claude for programming, engineering and DevOps. Seven chapters covering agents, models, prompting, Claude Code, skills/hooks, Terraform, Kubernetes and CI.",
+    "tags": ["claude", "ai", "devops", "claude code", "terraform", "kubernetes", "prompting"],
+    "chapters": 7,
+    "path": "courses/claude-for-engineers/index.html"
+  }
+]
