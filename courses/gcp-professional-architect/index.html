@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Google Cloud Professional Architect</title>
-<meta name="claude:search" content="A beginner-friendly interactive exam-prep course for the Google Cloud Professional Cloud Architect certification. Covers all six exam domains — architecture design, infrastructure provisioning, security and compliance, cost and migration, implementation, and reliability — with scenario-based practice, decision-tree exercises, hints, an original case study, and a mixed practice exam.">
+<meta name="claude:search" content="A comprehensive, beginner-friendly interactive exam-prep course for the Google Cloud Professional Cloud Architect certification. Covers all six exam domains in depth — architecture design, the Well-Architected Framework, networking, load balancing, hybrid connectivity, identity federation, security, compliance, cost, migration, data pipelines, managed AI/ML, CI/CD, API management, reliability, disaster recovery patterns, release management — with scenario-based practice, decision-tree exercises, hints, two original case studies, and a 20-question mixed practice exam.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
@@ -44,7 +44,7 @@ pre.ask{white-space:pre-wrap;overflow-wrap:anywhere}
 
 <main id="home">
 <section class="hero"><div><h1>Prepare for the Google Cloud Professional Architect exam</h1>
-<p>Six exam domains, scenario-based practice, hints when you're stuck, an original case study, and a mixed practice exam at the end.</p>
+<p>All six exam domains, in depth: architecture, networking, identity, security, cost, migration, data, AI/ML, implementation and reliability. Scenario-based practice, hints, two original case studies, and a 20-question practice exam.</p>
 <div class="row"><button class="main" id="start">Start lesson one</button></div></div>
 <div class="play" data-loop="outage"></div></section>
 <style>
@@ -130,6 +130,27 @@ input[type=range]{width:100%;height:44px;accent-color:var(--on)}
 </ul>
 </article>
 
+<article id="arch-framework" data-ch="0" data-t="The Well-Architected Framework">
+<h2>The Well-Architected Framework</h2>
+<p class="lead">Before picking any service, it helps to check a design against the five lenses Google's own framework uses.</p>
+<div class="tbl"><table><tr><th>Pillar</th><th>Asks</th></tr>
+<tr><td>Operational excellence</td><td>Can the team deploy, monitor and recover this smoothly, day to day?</td></tr>
+<tr><td>Security, privacy &amp; compliance</td><td>Is data protected, access controlled, and regulatory obligations met?</td></tr>
+<tr><td>Reliability</td><td>Does it meet its availability targets, including during failures?</td></tr>
+<tr><td>Cost optimization</td><td>Is spend matched to actual value, not just "does it work"?</td></tr>
+<tr><td>Performance optimization</td><td>Does it meet latency/throughput needs, and can it keep doing so as load grows?</td></tr>
+</table></div>
+<div class="quiz" data-a="0">
+<h3>A design is fast and cheap, but nobody on the team can explain how to roll back a bad deploy at 2am. Which pillar is weakest?</h3>
+<button>Operational excellence</button>
+<button>Performance optimization</button>
+<button>Cost optimization</button>
+<p class="why" hidden>Being able to operate, deploy and recover a system confidently — including at 2am — is exactly what operational excellence measures.</p>
+</div>
+<h3>What this means for you</h3>
+<ul><li>Exam scenarios often describe a design that's strong on one pillar and silently weak on another. Naming the weak pillar is frequently the real question underneath the surface one.</li></ul>
+</article>
+
 <article id="arch-compute" data-ch="0" data-t="Choosing compute: VMs, containers, serverless">
 <h2>Choosing compute: VMs, containers, serverless</h2>
 <p class="lead">The exam loves "which compute option fits this scenario" questions. One table gets you most of the way there.</p>
@@ -148,6 +169,21 @@ input[type=range]{width:100%;height:44px;accent-color:var(--on)}
 <button>Compute Engine, self-managed</button>
 <button>App Engine</button>
 <p class="why" hidden>App Engine deploys straight from source with no cluster, no container tooling, and almost no ops — exactly what "no experience, one week" calls for.</p>
+</div>
+</article>
+
+<article id="arch-gke" data-ch="0" data-t="GKE in depth: Autopilot vs Standard">
+<h2>GKE in depth: Autopilot vs Standard</h2>
+<p class="lead">Once a scenario clearly points to Kubernetes, the next question is almost always which GKE mode.</p>
+<div class="tbl"><table><tr><th>Mode</th><th>You manage</th><th>Best fit</th></tr>
+<tr><td>GKE Standard</td><td>Node pools, machine types, scaling policy</td><td>Mixed workloads (e.g. a GPU pool alongside a standard pool), fine-grained control</td></tr>
+<tr><td>GKE Autopilot</td><td>Nothing below the Pod — Google manages nodes</td><td>Teams that want Kubernetes' flexibility with close to zero node management, billed per Pod resource request</td></tr>
+</table></div>
+<div class="quiz" data-a="1">
+<h3>A team wants Kubernetes' flexibility but almost none of the node-management overhead. Which mode?</h3>
+<button>GKE Standard</button>
+<button>GKE Autopilot</button>
+<p class="why" hidden>Autopilot removes node provisioning and management entirely, trading some low-level flexibility for operational simplicity — exactly this team's priority.</p>
 </div>
 </article>
 
@@ -173,6 +209,42 @@ input[type=range]{width:100%;height:44px;accent-color:var(--on)}
 </div>
 </article>
 
+<article id="arch-storage-perf" data-ch="0" data-t="Storage for performance: disks, Filestore, Memorystore">
+<h2>Storage for performance: disks, Filestore, Memorystore</h2>
+<p class="lead">Databases aren't the only storage decision on the exam — raw disk and caching choices show up too.</p>
+<div class="tbl"><table><tr><th>Option</th><th>Best fit</th></tr>
+<tr><td>Persistent Disk (Standard/Balanced/SSD/Extreme)</td><td>Block storage for VMs, chosen by IOPS/throughput need — Extreme for the most demanding databases</td></tr>
+<tr><td>Filestore</td><td>Managed NFS for shared file access across many VMs — render farms, content management, lift-and-shift of file-share-dependent apps</td></tr>
+<tr><td>Memorystore</td><td>Managed Redis/Memcached — a fast cache in front of slower storage, not a durable system of record</td></tr>
+</table></div>
+<div class="quiz" data-a="1">
+<h3>An app has a slow, frequently-repeated database query. What's the fastest way to cut that latency without changing the schema?</h3>
+<button>Switch the database to Cloud Spanner</button>
+<button>Add a Memorystore cache in front of it</button>
+<button>Move the database to Extreme Persistent Disk</button>
+<p class="why" hidden>A cache in front of a hot, repeated read is almost always the fastest win — no migration, no schema change, and it works regardless of which database sits behind it.</p>
+</div>
+</article>
+
+<article id="arch-migration-tools" data-ch="0" data-t="Planning a migration: tools and assessment">
+<h2>Planning a migration: tools and assessment</h2>
+<p class="lead">Before any migration strategy (the "6 Rs," covered later) comes assessment and the actual data move.</p>
+<div class="tbl"><table><tr><th>Tool</th><th>Best fit</th></tr>
+<tr><td>Migration Center</td><td>Assess and plan a migration at the portfolio level — what do we have, what does it cost today</td></tr>
+<tr><td>Migrate for Compute Engine</td><td>Lift-and-shift VMs with minimal downtime</td></tr>
+<tr><td>Database Migration Service</td><td>Managed migration into Cloud SQL/Spanner with minimal downtime</td></tr>
+<tr><td>Storage Transfer Service</td><td>Scheduled, large-scale <i>online</i> transfers (e.g. from another cloud or on-prem, over the network)</td></tr>
+<tr><td>Transfer Appliance</td><td>A physical device for petabyte-scale transfers when bandwidth is the constraint</td></tr>
+</table></div>
+<div class="quiz" data-a="2">
+<h3>A company needs to move 500TB from an on-premises data center with limited internet bandwidth, within a month. Best tool?</h3>
+<button>Storage Transfer Service</button>
+<button>Database Migration Service</button>
+<button>Transfer Appliance</button>
+<p class="why" hidden>At 500TB with constrained bandwidth, an online transfer could take far too long. Transfer Appliance ships the data physically, sidestepping the bandwidth limit entirely.</p>
+</div>
+</article>
+
 <article id="arch-exercise" data-ch="0" data-t="Exercise: pick the right services">
 <h2>Exercise: pick the right services</h2>
 <p class="lead">One scenario, two decisions. Write your answer down before you open the hint.</p>
@@ -187,7 +259,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--on)}
 <h2>VPCs, subnets and connectivity</h2>
 <p class="lead">Networking questions are rarely about packets — they're about which Google Cloud networking primitive matches the requirement.</p>
 <h3>The core pieces</h3>
-<p>A <b>VPC</b> is global; its <b>subnets</b> are regional. Firewall rules are defined at the VPC level and apply by tags/service accounts, not by subnet. <b>VPC Peering</b> connects two VPCs directly (including across projects) without needing a VPN. <b>Cloud NAT</b> lets private instances reach the internet outbound without a public IP. <b>Cloud Interconnect</b>/<b>Cloud VPN</b> connect your on-premises network to a VPC.</p>
+<p>A <b>VPC</b> is global; its <b>subnets</b> are regional. Firewall rules are defined at the VPC level and apply by tags/service accounts, not by subnet. <b>VPC Peering</b> connects two VPCs directly (including across projects) without needing a VPN. <b>Cloud NAT</b> lets private instances reach the internet outbound without a public IP.</p>
 <div class="quiz" data-a="1">
 <h3>A subnet in <code>us-central1</code> and a subnet in <code>europe-west1</code>, in the same VPC — can instances in each reach each other by private IP by default?</h3>
 <button>No, that needs VPC Peering</button>
@@ -201,12 +273,47 @@ input[type=range]{width:100%;height:44px;accent-color:var(--on)}
 </ul>
 </article>
 
+<article id="infra-lb" data-ch="1" data-t="Load balancing, CDN and DNS">
+<h2>Load balancing, CDN and DNS</h2>
+<p class="lead">Just as compute and storage have a decision table, so does load balancing — and the exam tests it just as heavily.</p>
+<div class="row" id="lbpick"></div>
+<p id="lbout" class="cap" aria-live="polite"></p>
+<h3>Caching and DNS</h3>
+<p><b>Cloud CDN</b> caches content at Google's edge, close to users, in front of a global load balancer. <b>Cloud DNS</b> is Google's managed, authoritative DNS — low latency, 100% uptime SLA, and the usual place a custom domain gets configured.</p>
+<div class="quiz" data-a="0">
+<h3>A public website needs its static assets served from locations physically close to users worldwide, without standing up servers in every region. What do you add in front of it?</h3>
+<button>Cloud CDN</button>
+<button>A second Compute Engine instance per region</button>
+<button>VPC Peering</button>
+<p class="why" hidden>Cloud CDN caches content at Google's global edge network — the standard answer whenever a scenario says "serve static content closer to users."</p>
+</div>
+</article>
+
+<article id="infra-hybrid" data-ch="1" data-t="Hybrid and multi-cloud connectivity">
+<h2>Hybrid and multi-cloud connectivity</h2>
+<p class="lead">Scenarios involving an existing data center test whether you know the connectivity options by their actual trade-offs, not just their names.</p>
+<div class="tbl"><table><tr><th>Option</th><th>Best fit</th></tr>
+<tr><td>Cloud VPN (HA VPN)</td><td>Encrypted over the public internet — fastest to set up, lower/variable bandwidth</td></tr>
+<tr><td>Dedicated Interconnect</td><td>A direct physical connection — highest bandwidth, requires presence in a supported colocation facility</td></tr>
+<tr><td>Partner Interconnect</td><td>A direct connection via a supported partner — when you need more than VPN but can't meet Dedicated's requirements</td></tr>
+<tr><td>Shared VPC</td><td>Centralized network administration shared across multiple projects</td></tr>
+</table></div>
+<p>(<b>Anthos</b> extends consistent Kubernetes management across on-premises, other clouds, and Google Cloud — worth knowing by name for multi-cloud scenarios, without needing deep configuration detail.)</p>
+<div class="quiz" data-a="1">
+<h3>A bank needs a direct, high-bandwidth, non-internet connection between its data center and Google Cloud, and already has equipment in a Google-supported colocation facility.</h3>
+<button>Cloud VPN</button>
+<button>Dedicated Interconnect</button>
+<button>Shared VPC</button>
+<p class="why" hidden>Dedicated Interconnect is the direct physical connection option, built for exactly this: high bandwidth, no public internet, and the colocation presence is its specific prerequisite.</p>
+</div>
+</article>
+
 <article id="infra-iam" data-ch="1" data-t="IAM: who can do what, where">
 <h2>IAM: who can do what, where</h2>
 <p class="lead">IAM questions are almost always about the hierarchy and least privilege, not the mechanics of granting a role.</p>
 <div class="play" data-flow="iamflow"></div>
 <h3>The hierarchy</h3>
-<p>Resources sit under <b>projects</b>, which sit under <b>folders</b>, which sit under the <b>organization</b>. IAM allow policies are additive as you go up: a role granted at the folder level applies to every project inside it. There is no way to deny at a lower level what's allowed above it with a basic allow policy — that's what <b>deny policies</b> and <b>org policies</b> are for.</p>
+<p>Resources sit under <b>projects</b>, which sit under <b>folders</b>, which sit under the <b>organization</b>. IAM allow policies are additive as you go up: a role granted at the folder level applies to every project inside it.</p>
 <div class="play" data-term="gcloudiam"></div>
 <div class="quiz" data-a="0">
 <h3>A service account only needs to publish messages to one Pub/Sub topic. What role should it get?</h3>
@@ -214,6 +321,26 @@ input[type=range]{width:100%;height:44px;accent-color:var(--on)}
 <button><code>roles/editor</code> on the project, to avoid permission issues later</button>
 <p class="why" hidden>Least privilege: grant exactly the permission needed, on the narrowest resource that makes sense. <code>Editor</code> on a service account is a very common real-world (and exam) red flag.</p>
 </div>
+</article>
+
+<article id="infra-identity" data-ch="1" data-t="Advanced identity and access controls">
+<h2>Advanced identity and access controls</h2>
+<p class="lead">Beyond basic IAM roles, a handful of named features cover identity and perimeter scenarios the exam tests directly.</p>
+<div class="tbl"><table><tr><th>Feature</th><th>What it solves</th></tr>
+<tr><td>Cloud Identity</td><td>The source of truth for users and groups, independent of any one Google Cloud project</td></tr>
+<tr><td>Workforce Identity Federation</td><td>Employees sign in with an existing external identity provider — no separate Cloud Identity account needed</td></tr>
+<tr><td>Workload Identity Federation</td><td>A workload <i>outside</i> Google Cloud (or a GKE Pod) gets short-lived credentials — no downloaded service account key to leak</td></tr>
+<tr><td>Identity-Aware Proxy (BeyondCorp)</td><td>Context-aware access to internal apps without a VPN</td></tr>
+<tr><td>VPC Service Controls</td><td>A perimeter that blocks data exfiltration even if the caller's IAM credentials are valid</td></tr>
+</table></div>
+<div class="quiz" data-a="1">
+<h3>A workload running in another cloud provider needs to call a Google Cloud API, without storing a long-lived service account key anywhere.</h3>
+<button>Download a service account key and store it as a secret</button>
+<button>Workload Identity Federation</button>
+<p class="why" hidden>Workload Identity Federation issues short-lived credentials based on the external workload's own identity — the modern, key-free way to solve exactly this.</p>
+</div>
+<h3>What this means for you</h3>
+<ul><li>"Stop using downloadable service account keys" is a recurring theme — Workload/Workforce Identity Federation is the answer almost every time it comes up.</li></ul>
 </article>
 
 <article id="infra-iac" data-ch="1" data-t="Infrastructure as code">
@@ -272,18 +399,48 @@ input[type=range]{width:100%;height:44px;accent-color:var(--on)}
 </div>
 </article>
 
+<article id="sec-network-sec" data-ch="2" data-t="Network security patterns">
+<h2>Network security patterns</h2>
+<p class="lead">Beyond basic firewall rules, a few patterns show up whenever a scenario needs centrally enforced or private-by-default access.</p>
+<h3>Hierarchical firewall policies</h3>
+<p>Set at the organization or folder level, these can't be overridden by a more permissive rule lower in the hierarchy — the right tool whenever a requirement says "no exceptions, enforced centrally," unlike a plain VPC firewall rule which any project could loosen.</p>
+<h3>Private access without exposure</h3>
+<p><b>Private Google Access</b> lets instances without external IPs reach Google APIs. <b>Private Service Connect</b> lets a service in one VPC be reached from another VPC without peering and without a public IP — useful for exposing a service to a partner without exposing it to the internet.</p>
+<div class="quiz" data-a="1">
+<h3>A security team wants a rule that no project in a folder can ever open port 22 to the public internet, no exceptions, enforceable centrally.</h3>
+<button>A VPC firewall rule in each project</button>
+<button>A hierarchical firewall policy at the folder level</button>
+<p class="why" hidden>A per-project VPC firewall rule can be changed or overridden by whoever has access to that project. A hierarchical policy at the folder level can't be loosened from below.</p>
+</div>
+</article>
+
 <article id="sec-compliance" data-ch="2" data-t="Compliance and audit">
 <h2>Compliance and audit</h2>
 <p class="lead">Compliance questions are usually really asking: "where is the evidence, and how long is it kept?"</p>
 <h3>Cloud Audit Logs</h3>
 <p><b>Admin Activity logs</b> (who changed what configuration) are captured automatically and can't be disabled. <b>Data Access logs</b> (who read or wrote data) must usually be turned on explicitly, because of their volume. For long retention (years, for an audit), export logs to a <b>log sink</b> — typically BigQuery or Cloud Storage, since the default retention in Cloud Logging itself is much shorter.</p>
 <h3>Data residency</h3>
-<p>Resource location constraints (an org policy) can restrict where resources are allowed to be created at all — useful when a requirement says data must never leave a specific set of regions.</p>
+<p>Resource location constraints (an org policy) can restrict where resources are allowed to be created at all — useful when a requirement says data must never leave a specific set of regions, for data sovereignty or sector-specific regulation.</p>
 <div class="quiz" data-a="0">
 <h3>Auditors need every IAM policy change kept for 7 years. What's missing if you only rely on Cloud Logging's default retention?</h3>
 <button>An export to a long-term sink (BigQuery/Cloud Storage) — default retention is much shorter than 7 years</button>
 <button>Nothing — Cloud Logging keeps everything forever by default</button>
 <p class="why" hidden>Cloud Logging's default retention is measured in weeks, not years. Any multi-year retention requirement needs an explicit export/sink.</p>
+</div>
+</article>
+
+<article id="sec-resilience-test" data-ch="2" data-t="Testing security and resilience">
+<h2>Testing security and resilience</h2>
+<p class="lead">A security or reliability design is a hypothesis until it's actually been tested.</p>
+<h3>Visibility first</h3>
+<p><b>Security Command Center</b> gives centralized visibility into misconfigurations and vulnerabilities across an organization — a common first answer to "how would you even find these problems."</p>
+<h3>Testing resilience on purpose</h3>
+<p>Deliberately simulating failures — a zone outage, a dependency timing out, a sudden traffic spike — on a schedule ("game days") is how teams learn whether a documented failover plan actually works, instead of hoping it does during a real incident.</p>
+<div class="quiz" data-a="1">
+<h3>A team has a documented DR failover procedure that has never actually been run. What's the real risk here?</h3>
+<button>None — a documented plan is sufficient</button>
+<button>The real RTO is unknown until the plan has actually been exercised</button>
+<p class="why" hidden>A plan that has never been tested can hide broken assumptions, missing permissions, or stale steps — you don't actually know your RTO until you've rehearsed it.</p>
 </div>
 </article>
 
@@ -304,6 +461,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--on)}
 <h3>The main levers</h3>
 <ul>
 <li><b>Committed Use Discounts</b> — a discount for committing to steady usage over 1 or 3 years. Fits predictable, 24/7 workloads.</li>
+<li><b>Spot VMs</b> — deep discounts for workloads that tolerate interruption (batch jobs, fault-tolerant pipelines).</li>
 <li><b>Rightsizing</b> — Recommender flags over-provisioned VMs so you can downsize them.</li>
 <li><b>Labels + Budget alerts</b> — label every resource by team/project, set budget alerts, and export billing data to BigQuery to analyze it.</li>
 </ul>
@@ -314,6 +472,21 @@ input[type=range]{width:100%;height:44px;accent-color:var(--on)}
 <button>On-demand pricing, as-is</button>
 <button>Committed Use Discounts</button>
 <p class="why" hidden>Spot VMs fit interruptible, flexible workloads — the opposite of "steady and predictable." Committed Use Discounts are built exactly for stable, long-running usage.</p>
+</div>
+</article>
+
+<article id="opt-business" data-ch="3" data-t="Analyzing business processes">
+<h2>Analyzing business processes</h2>
+<p class="lead">Not every "optimize this" question is technical — some are about people and process, and the exam tests that too.</p>
+<h3>Translating stakeholder language</h3>
+<p>"The site needs to feel fast" isn't actionable until it becomes a concrete latency SLO with a number and a percentile. Part of the architect's job is turning vague business language into a measurable technical requirement — and checking it back with the stakeholder before building anything.</p>
+<h3>Change management</h3>
+<p>A migration isn't finished when the infrastructure is live. If the team operating it hasn't been trained, and runbooks haven't been updated, the project isn't actually done — it's just moved the risk to 3am on launch week.</p>
+<div class="quiz" data-a="1">
+<h3>A completed migration to GKE still causes frequent incidents, because the on-call team has never used <code>kubectl</code> before. What process gap caused this?</h3>
+<button>A technical gap in the Kubernetes manifests</button>
+<button>No training or change-management plan was built into the migration</button>
+<p class="why" hidden>The infrastructure migrated fine — the organizational side of the migration (training the people who operate it) was skipped, and that's exactly domain 4's "business process" angle.</p>
 </div>
 </article>
 
@@ -334,6 +507,41 @@ input[type=range]{width:100%;height:44px;accent-color:var(--on)}
 <button>Refactor</button>
 <p class="why" hidden>A hard deadline with no time for redesign is the textbook case for rehosting — move it as-is, optimize later.</p>
 </div>
+</article>
+
+<article id="opt-data-pipeline" data-ch="3" data-t="Data processing services">
+<h2>Data processing services</h2>
+<p class="lead">Not every data question is "which database" — plenty are "how does the data get processed on the way there."</p>
+<div class="tbl"><table><tr><th>Service</th><th>Best fit</th></tr>
+<tr><td>Pub/Sub</td><td>Ingest high-volume streaming events, decoupling producers from consumers</td></tr>
+<tr><td>Dataflow</td><td>Unified batch and streaming processing pipelines (built on Apache Beam)</td></tr>
+<tr><td>Dataproc</td><td>Managed Spark/Hadoop — for teams migrating existing big-data jobs with minimal rewrite</td></tr>
+<tr><td>Cloud Composer</td><td>Managed Apache Airflow — orchestrating multi-step workflows across services</td></tr>
+<tr><td>BigQuery</td><td>Where it usually all ends up, for ad-hoc analytical querying</td></tr>
+</table></div>
+<div class="quiz" data-a="1">
+<h3>A team already has a large library of existing Apache Spark jobs and wants to move them to Google Cloud with minimal rewrite.</h3>
+<button>Rewrite the jobs for Dataflow</button>
+<button>Dataproc</button>
+<p class="why" hidden>Dataproc runs managed Spark and Hadoop directly, letting existing jobs move with little to no rewrite — Dataflow would mean rewriting them against a different programming model.</p>
+</div>
+</article>
+
+<article id="opt-mlai" data-ch="3" data-t="When to use managed AI and ML">
+<h2>When to use managed AI and ML</h2>
+<p class="lead">AI/ML questions on the exam are rarely about model architecture — they're about whether you need a custom model at all.</p>
+<h3>Pre-trained APIs first</h3>
+<p>Vision, Translation, Speech-to-Text, Natural Language and Document AI solve common tasks (OCR, sentiment, transcription) with a simple API call — no ML team or training data required.</p>
+<h3>Vertex AI when that's not enough</h3>
+<p>When the problem is genuinely specific to your business and a pre-trained API doesn't fit, Vertex AI is the managed platform for training, deploying and monitoring custom models.</p>
+<div class="quiz" data-a="0">
+<h3>A small team with no ML engineers needs to extract text from scanned invoices.</h3>
+<button>A pre-trained API (Document AI / Vision)</button>
+<button>Train a custom model on Vertex AI</button>
+<p class="why" hidden>Document extraction from scans is exactly what a pre-trained API already solves — building a custom model here would be unnecessary cost and risk for a team with no ML expertise.</p>
+</div>
+<h3>What this means for you</h3>
+<ul><li>The real exam question is usually: "does this team have ML expertise and a genuine need for a custom model, or would a pre-trained API already solve it?" Default to the pre-trained API unless the scenario rules it out.</li></ul>
 </article>
 
 <article id="opt-exercise" data-ch="3" data-t="Exercise: cut the bill">
@@ -371,6 +579,53 @@ input[type=range]{width:100%;height:44px;accent-color:var(--on)}
 <button>Pub/Sub, one topic, three subscriptions</button>
 <button>The order service calls each of the three systems directly by API</button>
 <p class="why" hidden>Direct calls couple the order service to the existence and uptime of all three downstream systems. Pub/Sub lets it publish once and stay ignorant of who's listening — exactly what "independent downstream systems" calls for.</p>
+</div>
+</article>
+
+<article id="impl-api" data-ch="4" data-t="API management">
+<h2>API management</h2>
+<p class="lead">Exposing an API isn't a single decision — the right layer in front of it depends on the audience.</p>
+<div class="tbl"><table><tr><th>Option</th><th>Best fit</th></tr>
+<tr><td>Cloud Endpoints</td><td>Lightweight API management bundled naturally with App Engine/GKE backends</td></tr>
+<tr><td>API Gateway</td><td>Fully managed, serverless-first — the simplest fit for Cloud Run/Cloud Functions backends</td></tr>
+<tr><td>Apigee</td><td>Full enterprise API management: monetization, a developer portal, complex traffic policies — built for large external APIs</td></tr>
+</table></div>
+<div class="quiz" data-a="2">
+<h3>A company wants to publish a public API to external partners, with monetization and a developer portal.</h3>
+<button>Cloud Endpoints</button>
+<button>API Gateway</button>
+<button>Apigee</button>
+<p class="why" hidden>Monetization and a developer portal are Apigee's specific, named strengths — the other two are simpler API front doors without that enterprise feature set.</p>
+</div>
+</article>
+
+<article id="impl-sdk" data-ch="4" data-t="Interacting with Google Cloud programmatically">
+<h2>Interacting with Google Cloud programmatically</h2>
+<p class="lead">The exam expects you to know there's more than one way to reach the control plane, and which auth approach is current best practice.</p>
+<h3>Three ways in</h3>
+<p>The <b>gcloud CLI</b>, <b>client libraries</b> (for your programming language), and raw <b>REST/RPC APIs</b> all reach the same underlying services — pick based on whether a human, a script, or an application is doing the calling.</p>
+<h3>Quotas</h3>
+<p>API calls are rate-limited per project/region by quota. A design that scales compute but never checks its API call volume against quota can still hit a wall — quotas are part of capacity planning, not just an afterthought.</p>
+<div class="quiz" data-a="1">
+<h3>An automated deploy script needs to call Google Cloud APIs from a CI runner outside Google Cloud. Best practice for authentication?</h3>
+<button>Download a service account key and store it as a CI secret</button>
+<button>Workload Identity Federation</button>
+<p class="why" hidden>Same principle as the identity lesson: short-lived, federated credentials beat a long-lived downloadable key for any automated caller, including CI.</p>
+</div>
+</article>
+
+<article id="impl-advising" data-ch="4" data-t="Advising teams and managing operations">
+<h2>Advising teams and managing operations</h2>
+<p class="lead">An architecture isn't finished when it's deployed — someone still has to run it, and eventually retire it.</p>
+<h3>Documentation and runbooks</h3>
+<p>A design isn't operationally ready until someone other than its author could run it from the documentation alone. This is also where you advise teams on adopting new patterns, not just hand them a diagram.</p>
+<h3>Capacity planning and decommissioning</h3>
+<p>Forecast growth, not just today's load, when sizing quotas and commitments. When retiring a legacy system, the plan needs more than "delete the VMs" — final backups, data retention obligations, and revoking access all need to happen deliberately.</p>
+<div class="quiz" data-a="0">
+<h3>A legacy system is finally being retired. What's the most commonly forgotten step?</h3>
+<button>Revoking the IAM bindings and service accounts tied to it, not just deleting the resources</button>
+<button>Taking a final backup</button>
+<p class="why" hidden>Both matter, but stale access tied to a "deleted" system is an easy-to-miss security gap long after the resources themselves are gone — a classic decommissioning oversight.</p>
 </div>
 </article>
 
@@ -428,6 +683,53 @@ input[type=range]{width:100%;height:44px;accent-color:var(--on)}
 </div>
 </article>
 
+<article id="rel-dr-patterns" data-ch="5" data-t="DR patterns in depth">
+<h2>DR patterns in depth</h2>
+<p class="lead">RPO and RTO targets map onto a small set of named patterns, each at a different cost.</p>
+<div class="tbl"><table><tr><th>Pattern</th><th>Trade-off</th></tr>
+<tr><td>Backup and restore</td><td>Cheapest, slowest RTO — hours, sometimes longer</td></tr>
+<tr><td>Pilot light</td><td>Minimal standby infrastructure, scaled up on failover</td></tr>
+<tr><td>Warm standby</td><td>A smaller but fully running copy — faster failover than pilot light</td></tr>
+<tr><td>Active-active</td><td>Full capacity running in two or more regions at once — fastest failover, most expensive</td></tr>
+</table></div>
+<div class="quiz" data-a="1">
+<h3>A requirement needs an RTO measured in seconds, and cost is explicitly not the primary constraint. Which pattern?</h3>
+<button>Backup and restore</button>
+<button>Active-active</button>
+<p class="why" hidden>Only active-active, with full capacity already running and serving in multiple regions, can realistically fail over in seconds.</p>
+</div>
+</article>
+
+<article id="rel-release" data-ch="5" data-t="Deployment and release management">
+<h2>Deployment and release management</h2>
+<p class="lead">Beyond blue/green and canary deployments, two more release concepts come up on the exam.</p>
+<h3>Feature flags</h3>
+<p>Ship code dark, and turn it on for a subset of users independent of any deployment. This decouples "the code is live" from "the feature is visible" — a different axis than canary, which is about infrastructure versions, not per-user toggles.</p>
+<h3>Automated rollback</h3>
+<p>A release pipeline that watches the same SLIs an error budget tracks, and rolls itself back automatically on a threshold breach — faster and more reliable than a human watching a dashboard.</p>
+<div class="quiz" data-a="0">
+<h3>A team wants to test a new checkout flow with 1% of users, without doing a separate deployment for it.</h3>
+<button>A feature flag</button>
+<button>A canary deployment</button>
+<p class="why" hidden>A feature flag toggles behavior for a subset of users within the same deployed code — a canary deployment is about routing traffic between two different deployed versions.</p>
+</div>
+</article>
+
+<article id="rel-quality" data-ch="5" data-t="Quality control measures">
+<h2>Quality control measures</h2>
+<p class="lead">"How do you know a release is actually safe" has layers, and the exam expects you to know which layer catches which failure.</p>
+<h3>The testing pyramid</h3>
+<p>Unit tests catch logic errors cheaply and fast. Integration tests catch problems between components. Load tests catch what only shows up under real traffic volume. None of them reliably catch failures that only appear when a <i>dependency</i> misbehaves.</p>
+<h3>Canary analysis</h3>
+<p>Automatically comparing a new version's SLIs against the old version's, before a human decides to proceed — the automated form of the canary deployment's "watch and decide" step.</p>
+<div class="quiz" data-a="1">
+<h3>A bug only appears when one dependency times out intermittently — load testing never caught it. What kind of test would?</h3>
+<button>A larger load test</button>
+<button>Chaos/fault-injection testing</button>
+<p class="why" hidden>Load testing increases volume, not failure conditions. Deliberately injecting a dependency failure (chaos testing) is what surfaces this class of bug.</p>
+</div>
+</article>
+
 <article id="rel-exercise" data-ch="5" data-t="Exercise: design for reliability">
 <h2>Exercise: design for reliability</h2>
 <p class="lead">Put SLOs, observability and DR together into one small design.</p>
@@ -441,7 +743,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--on)}
 <article id="case-howto" data-ch="6" data-t="How the real exam uses case studies">
 <h2>How the real exam uses case studies</h2>
 <p class="lead">The real Professional Cloud Architect exam includes a small number of official, published case studies (fictional companies with detailed requirements), and several questions reference one of them directly.</p>
-<p>Google publishes the real case studies in full ahead of time on the official certification page, so you can and should read them before exam day — there's no advantage to seeing them cold. The next two lessons use an original scenario, written for this course, so you can practice the same skill: extracting requirements from a long narrative and matching them to services.</p>
+<p>Google publishes the real case studies in full ahead of time on the official certification page, so you can and should read them before exam day — there's no advantage to seeing them cold. The next few lessons use two original scenarios, written for this course, so you can practice the same skill: extracting requirements from a long narrative and matching them to services.</p>
 <h3>How to read one under time pressure</h3>
 <ul>
 <li>Read the requirements section first, then skim the narrative — you often don't need every detail.</li>
@@ -494,9 +796,52 @@ input[type=range]{width:100%;height:44px;accent-color:var(--on)}
 </div>
 </article>
 
+<article id="case-study-2" data-ch="6" data-t="Case study: TerraFarm Logistics">
+<h2>Case study: TerraFarm Logistics</h2>
+<p class="lead">A second original scenario, in a different industry — the real exam draws from more than one case study too.</p>
+<div class="case">
+<p><b>Company overview.</b> TerraFarm Logistics tracks a fleet of 50,000 refrigerated delivery trucks using IoT sensors that report temperature and location every 10 seconds.</p>
+<p><b>Requirements.</b></p>
+<ul>
+<li>Ingest and process millions of sensor events per minute without losing data during traffic spikes.</li>
+<li>Dispatchers need a live dashboard with at most a few seconds of delay.</li>
+<li>Historical sensor data must be queryable for up to 3 years for regulatory food-safety audits, at low storage cost.</li>
+<li>The company has an existing on-premises Hadoop cluster and a small data engineering team already skilled in Spark.</li>
+<li>Executives want a monthly report automatically generated and emailed, with no manual steps.</li>
+</ul>
+</div>
+<p>As before: write down one service or pattern per requirement before opening the next lesson.</p>
+</article>
+
+<article id="case-questions-2" data-ch="6" data-t="Case study questions: TerraFarm">
+<h2>Case study questions: TerraFarm</h2>
+<p class="lead">Five more questions, same method as before.</p>
+<div class="ex"><h3>1. Ingesting millions of events per minute</h3>
+<p>What absorbs sudden spikes in sensor traffic without losing events?</p>
+<details><summary>Check your answer</summary><p>Pub/Sub. It decouples the (highly variable) rate of incoming sensor events from the rate downstream processing can keep up with, buffering spikes instead of dropping them.</p></details>
+</div>
+<div class="ex"><h3>2. A live dashboard with only seconds of delay</h3>
+<p>What processes the stream for near-real-time viewing?</p>
+<details><summary>Check your answer</summary><p>Dataflow, consuming from Pub/Sub in streaming mode, writing results somewhere queryable within seconds (e.g. BigQuery via streaming inserts) for the dashboard to read.</p></details>
+</div>
+<div class="ex"><h3>3. Three years of queryable history, low cost</h3>
+<p>How do you keep years of sensor data queryable without years of full-price storage?</p>
+<details><summary>Hint</summary><p>Think about both the query engine and the storage class of older data within it.</p></details>
+<details><summary>Check your answer</summary><p>BigQuery with time-partitioned tables, so queries over recent data stay fast and cheap, while rarely-queried older partitions can move to lower-cost storage automatically.</p></details>
+</div>
+<div class="ex"><h3>4. Existing Spark skills, existing Hadoop cluster</h3>
+<p>How do you migrate existing big-data jobs with minimal rewrite?</p>
+<details><summary>Check your answer</summary><p>Dataproc — managed Spark/Hadoop lets the team lift their existing jobs over with little to no rewrite, reusing the skills they already have.</p></details>
+</div>
+<div class="ex"><h3>5. An automated monthly report, no manual steps</h3>
+<p>How do you schedule a recurring query-and-email job with nobody running it by hand?</p>
+<details><summary>Check your answer</summary><p>Cloud Composer (managed Airflow) or Cloud Scheduler triggering a small job that queries BigQuery and sends the result — either way, a scheduled, unattended pipeline rather than a person running a report.</p></details>
+</div>
+</article>
+
 <article id="practice-exam" data-ch="6" data-t="Practice exam: mixed questions">
 <h2>Practice exam: mixed questions</h2>
-<p class="lead">Ten questions, mixed across all six domains, in exam style. No hints on these — the real thing won't have any either.</p>
+<p class="lead">Twenty questions, mixed across all six domains, in exam style. No hints on these — the real thing won't have any either.</p>
 <div class="quiz" data-a="1">
 <h3>1. Which service is relational, globally distributed, and strongly consistent?</h3>
 <button>Cloud SQL</button>
@@ -564,6 +909,66 @@ input[type=range]{width:100%;height:44px;accent-color:var(--on)}
 <button>A rehost migration</button>
 <p class="why" hidden>Gradual traffic + automatic rollback on a degraded signal is the definition of a canary deployment, distinct from an all-at-once blue/green cutover.</p>
 </div>
+<div class="quiz" data-a="1">
+<h3>11. Which GKE mode removes node management entirely, billing per Pod resource request?</h3>
+<button>GKE Standard</button>
+<button>GKE Autopilot</button>
+<p class="why" hidden>Autopilot is the mode where Google manages nodes for you — Standard still requires you to manage node pools.</p>
+</div>
+<div class="quiz" data-a="0">
+<h3>12. An app has a slow, frequently-repeated database query. The fastest fix without a schema change is:</h3>
+<button>Add a Memorystore cache in front of it</button>
+<button>Switch to BigQuery</button>
+<p class="why" hidden>A cache in front of a hot repeated read is the fastest fix — BigQuery is for analytics, not transactional serving.</p>
+</div>
+<div class="quiz" data-a="1">
+<h3>13. 500TB must move from on-premises with very limited internet bandwidth, fast. Best tool?</h3>
+<button>Storage Transfer Service</button>
+<button>Transfer Appliance</button>
+<p class="why" hidden>With bandwidth as the hard constraint, a physical appliance sidesteps it entirely — an online service can't.</p>
+</div>
+<div class="quiz" data-a="0">
+<h3>14. A workload outside Google Cloud needs to call a Google Cloud API without a downloaded service account key. Use:</h3>
+<button>Workload Identity Federation</button>
+<button>A shared project-wide API key</button>
+<p class="why" hidden>Workload Identity Federation issues short-lived credentials from the external workload's own identity, avoiding any long-lived key.</p>
+</div>
+<div class="quiz" data-a="1">
+<h3>15. A rule must apply to every project in a folder, with no exceptions, enforced centrally. Use:</h3>
+<button>A VPC firewall rule per project</button>
+<button>A hierarchical firewall policy at the folder level</button>
+<p class="why" hidden>Only a hierarchical policy at the folder level can't be loosened by a lower-level allow rule.</p>
+</div>
+<div class="quiz" data-a="1">
+<h3>16. A company wants to publish a monetized external API with a developer portal. Use:</h3>
+<button>Cloud Endpoints</button>
+<button>Apigee</button>
+<p class="why" hidden>Monetization and a developer portal are specifically Apigee's enterprise feature set.</p>
+</div>
+<div class="quiz" data-a="0">
+<h3>17. An RTO measured in seconds is required, and cost is not the primary constraint. Best DR pattern?</h3>
+<button>Active-active</button>
+<button>Backup and restore</button>
+<p class="why" hidden>Only full capacity already running in multiple regions (active-active) can realistically fail over in seconds.</p>
+</div>
+<div class="quiz" data-a="1">
+<h3>18. A bug only appears when a dependency times out intermittently. Load testing never caught it. What would?</h3>
+<button>A larger load test</button>
+<button>Chaos/fault-injection testing</button>
+<p class="why" hidden>Load testing increases traffic, not failure conditions — only deliberately injecting the failure surfaces this class of bug.</p>
+</div>
+<div class="quiz" data-a="0">
+<h3>19. A team with existing Spark jobs and skills wants to move to Google Cloud with minimal rewrite. Use:</h3>
+<button>Dataproc</button>
+<button>Dataflow</button>
+<p class="why" hidden>Dataproc runs managed Spark/Hadoop directly — Dataflow would require rewriting the jobs against Apache Beam.</p>
+</div>
+<div class="quiz" data-a="1">
+<h3>20. A small team with no ML engineers needs to extract text from scanned documents. Best approach?</h3>
+<button>Train a custom model on Vertex AI</button>
+<button>A pre-trained API (Document AI / Vision)</button>
+<p class="why" hidden>This is exactly the common case a pre-trained API already solves, without needing ML expertise or training data.</p>
+</div>
 </article>
 
 <article id="exam-tips" data-ch="6" data-t="Exam-day hints and final checklist">
@@ -594,9 +999,9 @@ Ask me one scenario-based question at a time, don't give the answer until I resp
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const CH=[['Scoping the architecture','Requirements, compute choices and data/storage choices.'],['Provisioning the infrastructure','Networking, IAM and infrastructure as code.'],['Security and compliance','Shared responsibility, data protection and audits.'],['Optimizing cost and process','Cost control and migration strategy, the 6 Rs.'],['Managing implementation','CI/CD and messaging/integration on Google Cloud.'],['Ensuring reliability','SLOs, observability, backup and disaster recovery.'],['Case study and practice exam','A full scenario, a mixed practice exam, and exam-day hints.']];
+const CH=[['Scoping the architecture','Requirements, the Well-Architected Framework, compute, GKE, data/storage and migration planning.'],['Provisioning the infrastructure','Networking, load balancing, hybrid connectivity, IAM, identity federation and infrastructure as code.'],['Security and compliance','Shared responsibility, data protection, network security, compliance and resilience testing.'],['Optimizing cost and process','Cost control, business process analysis, migration strategy, data pipelines and managed AI/ML.'],['Managing implementation','CI/CD, messaging, API management, programmatic access and operations.'],['Ensuring reliability','SLOs, observability, DR patterns, release management and quality control.'],['Case studies and practice exam','Two original scenarios, a 20-question mixed practice exam, and exam-day hints.']];
 const arts=$$('article'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const KEY='gcp-arch-course-v1';let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const KEY='gcp-arch-course-v2';let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
 
 /* step player shared by all animations */
@@ -653,9 +1058,11 @@ const CW=[['Lift-and-shift a legacy app that needs a specific OS kernel module',
 choose($('#computepick'),CW.map(w=>w[0]),i=>$('#computeout').innerHTML=CW[i][1]);
 const DW=[['Strongly consistent, globally distributed relational data, 99.999% target','<b>Cloud Spanner.</b> The only managed relational database that scales horizontally across regions with strong consistency.'],['A mobile app that needs realtime sync and offline support','<b>Firestore.</b> Built-in realtime listeners and offline persistence for mobile/web clients.'],['Ad-hoc analytics over billions of rows of historical events','<b>BigQuery.</b> A columnar warehouse built for scanning huge datasets, not transactional updates.'],['A simple regional web app\'s relational backend, team knows MySQL','<b>Cloud SQL.</b> Managed MySQL/PostgreSQL — the simplest fit when Spanner\'s scale isn\'t needed.'],['Infrequently accessed backups kept for 7 years for compliance','<b>Cloud Storage, Archive class.</b> Lowest cost per GB for data you rarely, if ever, read back.']];
 choose($('#datapick'),DW.map(w=>w[0]),i=>$('#dataout').innerHTML=DW[i][1]);
+const LW=[['Global HTTPS traffic for a public website','<b>Global external Application Load Balancer.</b> Layer 7, global anycast IP, integrates with Cloud CDN and Cloud Armor.'],['A non-HTTP TCP service that must terminate SSL at the edge','<b>SSL Proxy Load Balancer.</b> Terminates TLS for non-HTTP TCP traffic at Google\'s edge.'],['Internal traffic between microservices inside one VPC, no internet exposure','<b>Internal Application Load Balancer.</b> Layer 7 load balancing fully inside your VPC.'],['The absolute lowest-latency pass-through for a custom protocol','<b>Network Load Balancer (passthrough).</b> Preserves the original packet, lowest overhead, no proxying.']];
+choose($('#lbpick'),LW.map(w=>w[0]),i=>$('#lbout').innerHTML=LW[i][1]);
 
 /* final checklist, saved */
-{const F=['I can map a scenario sentence to a non-functional requirement','I can justify a compute and a storage choice in one sentence each','I know what shifts and what never shifts in the shared responsibility model','I can tell RPO and RTO apart without hesitating','I got at least 8 of 10 on the mixed practice exam'];done._fin=done._fin||[];
+{const F=['I can map a scenario sentence to a non-functional requirement','I can justify a compute, storage and networking choice in one sentence each','I know what shifts and what never shifts in the shared responsibility model','I can tell RPO and RTO apart without hesitating','I can name the right tool for identity federation, API management and data pipelines','I got at least 16 of 20 on the mixed practice exam'];done._fin=done._fin||[];
 $('#fin').innerHTML=F.map((f,i)=>`<label style="display:flex;gap:12px;align-items:center;min-height:44px"><input type="checkbox" id="fin${i}" style="width:22px;height:22px;flex:none;accent-color:var(--on)"${done._fin[i]?' checked':''}><span>${f}</span></label>`).join('');
 const d=()=>{const n=$$('#fin input').filter(x=>x.checked).length;$('#finout').innerHTML=n===F.length?'<b>You\'re in good shape.</b> Re-read the official case studies once, then book the exam.':`${n} of ${F.length} complete.`};
 $('#fin').onchange=()=>{done._fin=$$('#fin input').map(x=>x.checked);save();d()};d()}

@@ -20,7 +20,7 @@
   {
     "slug": "gcp-professional-architect",
     "title": "Google Cloud Professional Architect",
-    "description": "Exam prep for the Google Cloud Professional Cloud Architect certification. Covers all six exam domains with scenario-based practice, decision-tree exercises, hints, an original case study, and a mixed practice exam.",
+    "description": "Comprehensive exam prep for the Google Cloud Professional Cloud Architect certification. In-depth coverage of all six exam domains — architecture, networking, identity, security, cost, migration, data pipelines, managed AI/ML, implementation and reliability — with scenario-based practice, decision-tree exercises, hints, two original case studies, and a 20-question practice exam.",
     "tags": ["google cloud", "gcp", "certification", "architecture", "cloud", "exam prep"],
     "chapters": 7,
     "path": "courses/gcp-professional-architect/index.html",
