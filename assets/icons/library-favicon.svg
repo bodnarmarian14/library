@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="A stack of books">
+  <rect x="10" y="40" width="44" height="9" rx="2" fill="#d97757"/>
+  <rect x="13" y="29" width="38" height="9" rx="2" fill="#f3a983" transform="rotate(-2 32 33)"/>
+  <rect x="12" y="18" width="40" height="9" rx="2" fill="#d97757" transform="rotate(1.5 32 22)"/>
+</svg>

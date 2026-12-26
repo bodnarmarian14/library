@@ -5,6 +5,7 @@
 <title>Library</title>
 <meta name="description" content="A library of self-paced courses.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="assets/icons/library-favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0a);--ink:light-dark(#0a0a0a,#f2f2f2);--field:light-dark(#fbe3d6,#2a1710);--on:light-dark(#0a0a0a,#f3a983);--accent:#d97757;--soft:light-dark(#f2f2f2,#191919);--mute:light-dark(#555,#adadad);--line:light-dark(#d4d4d4,#363636);--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--head:'Space Grotesk',system-ui,sans-serif}
@@ -12,8 +13,6 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif}
 h1,h2{font-family:var(--head);line-height:1.1;margin:0}
 a{color:inherit}
-#top{min-height:65px;display:flex;gap:16px;align-items:center;justify-content:center;padding:10px max(4vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
-#top a{font:700 18px var(--head);text-decoration:none}
 .hero{position:relative;overflow:hidden;background:var(--bg);color:var(--ink);padding:clamp(36px,6vw,72px) max(4vw,16px);text-align:center;display:flex;flex-direction:column;align-items:center;border-bottom:1px solid var(--line)}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 75% at 50% 0%,rgba(217,119,87,.16) 0%,transparent 65%)}
 .hero h1{position:relative;font-size:clamp(32px,5vw,48px);margin-bottom:10px}
@@ -37,7 +36,6 @@ main{max-width:1320px;margin:auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 80p
 </style>
 </head>
 <body>
-<header id="top"><a href="./">Library</a></header>
 <section class="hero">
   <h1>Pick a course</h1>
   <p>Self-paced, interactive courses. Search below or just open one.</p>
